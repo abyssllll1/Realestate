@@ -415,7 +415,7 @@ export default function PropertiesView({
           <button
             type="button"
             onClick={clearAllFilters}
-            className="text-[11px] font-bold uppercase tracking-widest text-primary hover:underline cursor-pointer ml-1"
+            className="text-[13px] font-bold text-primary hover:underline cursor-pointer ml-1"
           >
             Clear all
           </button>
