@@ -264,7 +264,7 @@ export default function PropertiesView({
           }}
           className="w-full cursor-pointer"
         />
-        <div className="flex justify-between mt-2 text-[10px] font-bold uppercase tracking-wider text-on-surface-muted">
+        <div className="flex justify-between mt-2 text-[13px] font-bold text-on-surface-muted">
           <span>1 Cr</span>
           <span>45 Cr</span>
         </div>
