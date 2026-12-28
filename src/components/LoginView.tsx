@@ -545,7 +545,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                 
                 {/* Name */}
                 <div className="space-y-1 relative">
-                  <label className="text-[10px] text-slate-500 font-bold tracking-wider uppercase block">Full Name</label>
+                  <label className="text-[13px] text-slate-500 font-bold block">Full Name</label>
                   <div className="relative flex items-center">
                     <User className="absolute left-4 w-4 h-4 text-blue-500 flex-shrink-0" />
                     <input
