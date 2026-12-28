@@ -253,12 +253,12 @@ export default function AdminDashboardView({
             <ProfileImageUploader currentUser={currentUser} onUpdateProfileImage={onUpdateProfileImage} />
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-[10px] font-bold tracking-widest uppercase">
-                  VIP Private Member
+                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-[13px] font-bold ">
+                  Buyer account
                 </span>
               </div>
-              <h1 className="font-sans text-3xl font-extrabold text-slate-800">Welcome, {currentUser?.name}</h1>
-              <p className="text-slate-500 font-sans text-sm mt-1">Examine your custom curated properties, schedule private tours, and write advisor briefings.</p>
+              <h1 className="font-sans text-3xl font-bold text-slate-800">Welcome, {currentUser?.name}</h1>
+              <p className="text-slate-500 font-sans text-sm mt-1">See your saved homes, book tours and leave notes for advisors.</p>
             </div>
           </div>
           
