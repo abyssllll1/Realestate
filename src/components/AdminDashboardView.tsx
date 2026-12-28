@@ -365,13 +365,13 @@ export default function AdminDashboardView({
                           <div className="flex justify-end gap-2">
                             <button
                               onClick={() => setSubmittingCommentId(null)}
-                              className="px-2 py-1 text-[10px] text-on-surface-variant hover:text-on-surface"
+                              className="px-2 py-1 text-[13px] text-on-surface-variant hover:text-on-surface"
                             >
                               Cancel
                             </button>
                             <button
                               onClick={() => handleSaveNote(p.id)}
-                              className="px-3 py-1 text-[10px] bg-primary text-on-primary rounded font-bold uppercase tracking-widest cursor-pointer"
+                              className="px-3 py-1 text-[13px] bg-primary text-on-primary rounded font-bold cursor-pointer"
                             >
                               Save Note
                             </button>
