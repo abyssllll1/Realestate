@@ -215,10 +215,10 @@
   --color-on-error-container: #fecaca;
 
   /* Flip the slate ramp so literal utilities invert with the theme. */
-  --color-slate-50: #121b2c;
-  --color-slate-100: #18243a;
-  --color-slate-200: #273449;
-  --color-slate-300: #3a4a63;
+  --color-slate-50: #11183b;
+  --color-slate-100: #1a2250;
+  --color-slate-200: #2a3364;
+  --color-slate-300: #3d4781;
   --color-slate-400: #64748b;
   --color-slate-500: #94a3b8;
   --color-slate-600: #b4c1d2;
