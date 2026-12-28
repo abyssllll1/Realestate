@@ -470,19 +470,19 @@ export default function AdminDashboardView({
           <ProfileImageUploader currentUser={currentUser} onUpdateProfileImage={onUpdateProfileImage} />
           <div>
             <div className="flex items-center gap-1.5 mb-1">
-              <span className="p-1 px-2.5 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-semibold text-blue-600 uppercase tracking-widest flex items-center gap-1.5">
+              <span className="p-1 px-2.5 rounded-full bg-blue-50 border border-blue-100 text-[13px] font-semibold text-blue-600 flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5 text-blue-500" />
-                {isAgent ? "Licensed Agent Dashboard" : "System Registry Master Control"}
+                {isAgent ? "Agent dashboard" : "Admin dashboard"}
               </span>
             </div>
 
-            <h1 className="font-sans text-3xl font-extrabold text-slate-800">
-              {isAgent ? `Advisor Registry: ${currentUser?.name}` : "System Registry Panel"}
+            <h1 className="font-sans text-3xl font-bold text-slate-800">
+              {isAgent ? `Welcome, ${currentUser?.name}` : "Overview"}
             </h1>
             <p className="text-slate-500 font-sans text-sm mt-1">
               {isAgent 
                 ? `Authorized partner desk under certified professional license ${currentUser?.license || 'LIC7715'}.`
-                : "Real Estate Authority Portal for Lahore & Islamabad holdings."
+                : "Listings, inquiries and payments across Lahore and Islamabad."
               }
             </p>
           </div>
