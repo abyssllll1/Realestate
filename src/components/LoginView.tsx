@@ -589,7 +589,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                       }`}
                     >
                       <User className="w-4 h-4" />
-                      <span className="text-[10px] font-bold font-sans">VIP Client</span>
+                      <span className="text-[13px] font-bold font-sans">Buyer</span>
                     </button>
                     <button
                       type="button"
