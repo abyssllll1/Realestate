@@ -228,11 +228,11 @@
   --color-slate-950: #f8fafc;
 
   /* Tinted surfaces used for callouts keep their hue but lose the glare. */
-  --color-blue-50: #15233f;
-  --color-blue-100: #1c3159;
-  --color-blue-200: #27437a;
-  --color-blue-600: #60a5fa;
-  --color-blue-700: #93c5fd;
+  --color-blue-50: #18214f;
+  --color-blue-100: #24347f;
+  --color-blue-200: #33459c;
+  --color-blue-600: #9db1ff;
+  --color-blue-700: #c0cdff;
   --color-emerald-50: #0e3127;
   --color-emerald-100: #124536;
   --color-emerald-200: #166b50;
