@@ -269,7 +269,7 @@ export default function Navbar({
 
               {isLoggedIn && currentUser && (
                 <div className="flex items-center gap-3 rounded-2xl bg-surface-container-low border border-outline-variant p-3">
-                  <span className="grid place-items-center w-10 h-10 rounded-full bg-primary text-on-primary text-xs font-extrabold overflow-hidden flex-shrink-0">
+                  <span className="grid place-items-center w-10 h-10 rounded-full bg-primary text-on-primary text-xs font-bold overflow-hidden flex-shrink-0">
                     {currentUser.image ? (
                       <img
                         src={currentUser.image}
