@@ -1,7 +1,9 @@
-import { Bath, Bed, Heart, MapPin, Maximize, Sparkles, ArrowRight } from 'lucide-react';
+import { MouseEvent } from 'react';
+import { Bath, Bed, Heart, Maximize } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Agent, Property } from '../../types';
-import { formatNumber, formatPKR, formatPricePerSqft, initialsOf } from '../../lib/format';
+import { formatNumber, formatPKR, formatPricePerSqft } from '../../lib/format';
+import { markSharedCover } from '../../lib/viewTransition';
 import SafeImage from './SafeImage';
 
 interface PropertyCardProps {
@@ -13,12 +15,6 @@ interface PropertyCardProps {
   layout?: 'grid' | 'list';
   index?: number;
 }
-
-const typeLabels: Record<string, string> = {
-  House: 'House',
-  Apartment: 'Apartment',
-  Commercial: 'Commercial',
-};
 
 export default function PropertyCard({
   property,
@@ -32,6 +28,7 @@ export default function PropertyCard({
   const price = formatPKR(property.priceRaw, property.priceFormatted);
   const perSqft = formatPricePerSqft(property.priceRaw, property.sqft);
   const isList = layout === 'list';
+  const isSaved = !!property.hasUserShowedInterest;
 
   const stats = [
     property.bedrooms > 0 && { icon: Bed, label: `${property.bedrooms} bed` },
@@ -39,143 +36,92 @@ export default function PropertyCard({
     { icon: Maximize, label: `${formatNumber(property.sqft)} sqft` },
   ].filter(Boolean) as Array<{ icon: typeof Bed; label: string }>;
 
+  const open = (event: MouseEvent<HTMLElement>) => {
+    markSharedCover(event.currentTarget.closest('article')?.querySelector<HTMLElement>('[data-cover]'));
+    onSelect(property.id);
+  };
+
   return (
     <motion.article
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.3), ease: [0.22, 1, 0.36, 1] }}
-      className={`group surface-card hover-lift rounded-3xl overflow-hidden flex ${
-        isList ? 'flex-col sm:flex-row' : 'flex-col'
-      }`}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.55, delay: Math.min(index % 3, 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      className={`group relative flex ${isList ? 'flex-col sm:flex-row sm:items-center sm:gap-7' : 'flex-col'}`}
     >
-      {/* Cover */}
-      <div className={`relative ${isList ? 'sm:w-72 sm:flex-shrink-0' : ''}`}>
+      <div
+        data-cover
+        className={`relative overflow-hidden rounded-3xl ${isList ? 'sm:w-80 sm:flex-shrink-0' : ''}`}
+      >
         <SafeImage
           src={property.image}
           alt={property.title}
           fallbackLabel={property.title}
-          wrapperClassName={isList ? 'h-52 sm:h-full w-full' : 'h-56 w-full'}
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          wrapperClassName="aspect-[4/3] w-full transition-transform duration-700 ease-out-soft group-hover:scale-[1.06]"
+          className="w-full h-full object-cover"
         />
-
-        {/* Readability scrim for the overlaid chips */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/65 to-transparent pointer-events-none"
-          aria-hidden="true"
-        />
-
-        <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-black/55 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
-            {typeLabels[property.type] ?? property.type}
+        {property.isPremium && (
+          <span className="absolute top-4 left-4 rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-cobalt-deep">
+            Premium
           </span>
-          {property.isPremium && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-on-secondary shadow-sm">
-              <Sparkles className="w-3 h-3" aria-hidden="true" /> Premium
-            </span>
-          )}
-        </div>
-
-        {onToggleInterest && (
-          <button
-            type="button"
-            onClick={() => onToggleInterest(property.id)}
-            aria-pressed={!!property.hasUserShowedInterest}
-            aria-label={
-              property.hasUserShowedInterest
-                ? `Remove interest in ${property.title}`
-                : `Save ${property.title} to your shortlist`
-            }
-            className={`absolute top-3 right-3 grid place-items-center w-9 h-9 rounded-full backdrop-blur-sm transition-all duration-200 active:scale-90 ${
-              property.hasUserShowedInterest
-                ? 'bg-error text-white'
-                : 'bg-black/45 text-white hover:bg-black/70'
-            }`}
-          >
-            <Heart
-              className={`w-4 h-4 ${property.hasUserShowedInterest ? 'fill-current' : ''}`}
-              aria-hidden="true"
-            />
-          </button>
         )}
-
-        <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
-          <div>
-            <p className="text-white font-extrabold text-lg leading-none drop-shadow-sm">{price}</p>
-            {perSqft && (
-              <p className="text-white/75 text-[11px] font-semibold mt-1 leading-none">{perSqft}</p>
-            )}
-          </div>
-          {property.interestedUsersCount > 0 && (
-            <span className="rounded-full bg-white/18 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
-              {property.interestedUsersCount} interested
-            </span>
-          )}
-        </div>
       </div>
 
-      {/* Body */}
-      <div className="p-5 flex flex-col flex-grow gap-4">
-        <div>
-          <h3 className="text-title-md font-bold text-on-surface leading-snug line-clamp-1 group-hover:text-primary transition-colors">
-            {property.title}
-          </h3>
-          <p className="mt-1.5 flex items-center gap-1.5 text-body-sm text-on-surface-variant">
-            <MapPin className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
-            <span className="truncate">{property.address}</span>
-          </p>
+      <div className={`flex flex-col gap-3 ${isList ? 'pt-5 sm:pt-0 sm:flex-grow' : 'pt-5'}`}>
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="font-display text-headline-sm text-on-surface">{price}</p>
+          {perSqft && <p className="text-[13px] text-on-surface-muted whitespace-nowrap">{perSqft}</p>}
         </div>
 
-        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-body-sm text-on-surface-variant">
+        <div>
+          <h3 className="text-title-md font-semibold text-on-surface">
+            {/* The stretched button makes the whole card one target. */}
+            <button
+              type="button"
+              onClick={open}
+              className="line-clamp-1 text-left cursor-pointer transition-colors group-hover:text-primary after:absolute after:inset-0 after:rounded-3xl"
+            >
+              {property.title}
+            </button>
+          </h3>
+          <p className="mt-0.5 truncate text-body-sm text-on-surface-variant">{property.address}</p>
+        </div>
+
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-body-sm text-on-surface-variant">
           {stats.map(({ icon: Icon, label }) => (
             <li key={label} className="flex items-center gap-1.5">
-              <Icon className="w-4 h-4 text-primary/80" aria-hidden="true" />
-              <span className="font-medium">{label}</span>
+              <Icon className="w-4 h-4 text-tertiary" aria-hidden="true" />
+              {label}
             </li>
           ))}
         </ul>
 
-        <div className="mt-auto pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
-          {agent ? (
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="grid place-items-center w-8 h-8 rounded-full bg-primary-container text-on-primary-container text-[11px] font-extrabold flex-shrink-0 overflow-hidden">
-                {agent.image ? (
-                  <SafeImage
-                    src={agent.image}
-                    alt=""
-                    wrapperClassName="w-8 h-8 rounded-full"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  initialsOf(agent.name)
-                )}
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[11px] font-bold text-on-surface truncate">{agent.name}</span>
-                <span className="block text-[10px] uppercase tracking-wider text-on-surface-muted">
-                  Listing advisor
-                </span>
-              </span>
-            </div>
-          ) : (
-            <span className="text-[11px] uppercase tracking-wider text-on-surface-muted font-bold">
-              {property.city}
-            </span>
-          )}
-
-          <button
-            type="button"
-            onClick={() => onSelect(property.id)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-on-primary transition-all hover:bg-primary-hover active:scale-95 flex-shrink-0"
-          >
-            View
-            <ArrowRight
-              className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </button>
-        </div>
+        <p className="text-[13px] text-on-surface-muted">
+          {agent ? `Listed by ${agent.name}` : `${property.type} in ${property.city}`}
+          {property.interestedUsersCount > 0 && `, ${property.interestedUsersCount} interested`}
+        </p>
       </div>
+
+      {onToggleInterest && (
+        <button
+          type="button"
+          onClick={() => onToggleInterest(property.id)}
+          aria-pressed={isSaved}
+          aria-label={isSaved ? `Remove interest in ${property.title}` : `Save ${property.title} to your shortlist`}
+          className={`absolute top-3 z-10 grid place-items-center w-11 h-11 rounded-full bg-white shadow-md transition-transform hover:scale-105 active:scale-90 cursor-pointer ${
+            isList ? 'right-3 sm:right-auto sm:left-[16.5rem]' : 'right-3'
+          } ${isSaved ? 'text-brick' : 'text-cobalt-deep'}`}
+        >
+          <motion.span
+            key={String(isSaved)}
+            initial={shouldReduceMotion || !isSaved ? false : { scale: 0.4 }}
+            animate={{ scale: 1 }}
+            transition={{ type: 'spring', stiffness: 500, damping: 14 }}
+          >
+            <Heart className={`w-5 h-5 ${isSaved ? 'fill-current' : ''}`} aria-hidden="true" />
+          </motion.span>
+        </button>
+      )}
     </motion.article>
   );
 }
