@@ -98,7 +98,7 @@ export default function AddPropertyView({
         <form onSubmit={handleSubmitForm} className="space-y-6">
           {/* Property Name */}
           <div className="space-y-1.5 relative">
-            <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">PROPERTY TITLE</label>
+            <label className="text-[13px] text-on-surface-variant font-bold block">Title</label>
             <input
               type="text"
               required
