@@ -325,7 +325,7 @@ export default function AgentsView({
                     wrapperClassName="h-40 w-full"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <span className="absolute top-3 left-3 rounded-full bg-black/60 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+                  <span className="absolute top-3 left-3 rounded-full bg-black/60 backdrop-blur-sm px-2.5 py-1 text-[13px] font-bold text-white">
                     {spot.area}
                   </span>
                 </div>
