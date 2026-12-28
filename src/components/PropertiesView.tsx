@@ -385,7 +385,7 @@ export default function PropertiesView({
             <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
             Filters
             {activeChips.length > 0 && (
-              <span className="grid place-items-center min-w-5 h-5 rounded-full bg-primary px-1.5 text-[10px] font-bold text-on-primary">
+              <span className="grid place-items-center min-w-5 h-5 rounded-full bg-primary px-1.5 text-[13px] font-bold text-on-primary">
                 {activeChips.length}
               </span>
             )}
