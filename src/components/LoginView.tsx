@@ -500,7 +500,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                       value={enteredOtp}
                       onChange={(e) => setEnteredOtp(e.target.value.replace(/[^0-9]/g, ''))}
                       placeholder="e.g. 123456"
-                      className="w-full bg-slate-50 border border-slate-200 focus:border-blue-500 focus:bg-surface rounded-2xl pl-12 pr-4 py-3 focus:outline-none text-slate-800 font-mono text-center text-lg tracking-[0.25em] font-extrabold transition-all shadow-xs"
+                      className="w-full bg-slate-50 border border-slate-200 focus:border-blue-500 focus:bg-surface rounded-2xl pl-12 pr-4 py-3 focus:outline-none text-slate-800 font-mono text-center text-lg font-bold transition-all shadow-xs"
                     />
                   </div>
                 </div>
