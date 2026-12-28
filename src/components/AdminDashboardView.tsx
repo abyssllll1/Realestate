@@ -492,9 +492,9 @@ export default function AdminDashboardView({
         <button
           onClick={onAddPropertyClick}
           type="button"
-          className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-full flex items-center gap-2 shadow-md shadow-blue-500/10 transition-transform active:scale-95 text-xs uppercase tracking-widest cursor-pointer select-none"
+          className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-full flex items-center gap-2 shadow-md shadow-blue-500/10 transition-transform active:scale-95 text-xs cursor-pointer select-none"
         >
-          <PlusCircle className="w-5 h-5" /> Add Elite Property
+          <PlusCircle className="w-5 h-5" /> Add property
         </button>
       </div>
 
