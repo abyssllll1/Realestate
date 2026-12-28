@@ -46,6 +46,14 @@ export default function AgentsView({
     return (agent: Agent) => counts.get(agent.id) ?? agent.propertiesCount ?? 0;
   }, [properties]);
 
+  const portfolioValueFor = useMemo(() => {
+    const totals = new Map<string, number>();
+    properties.forEach((property) => {
+      totals.set(property.agentId, (totals.get(property.agentId) ?? 0) + (property.priceRaw || 0));
+    });
+    return (agent: Agent) => totals.get(agent.id) ?? 0;
+  }, [properties]);
+
   const visibleAgents = useMemo(() => {
     const needle = searchTerm.trim().toLowerCase();
 
