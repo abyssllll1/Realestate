@@ -224,17 +224,17 @@ export default function AgentsView({
                       <div className="rounded-2xl bg-surface-container-low border border-outline-variant p-3">
                         <Building2 className="w-4 h-4 text-primary" aria-hidden="true" />
                         <p className="mt-2 text-title-md font-bold text-on-surface">{listings}</p>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-muted">
+                        <p className="text-[13px] font-bold text-on-surface-muted">
                           Listings
                         </p>
                       </div>
                       <div className="rounded-2xl bg-surface-container-low border border-outline-variant p-3">
-                        <Star className="w-4 h-4 text-secondary" aria-hidden="true" />
+                        <Wallet className="w-4 h-4 text-secondary" aria-hidden="true" />
                         <p className="mt-2 text-title-md font-bold text-on-surface">
-                          {agent.isTopTier ? '4.9' : '4.7'}
+                          {formatPKRShort(portfolioValueFor(agent))}
                         </p>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-muted">
-                          Rating
+                        <p className="text-[13px] font-bold text-on-surface-muted">
+                          Portfolio (PKR)
                         </p>
                       </div>
                     </div>
