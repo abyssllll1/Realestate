@@ -577,7 +577,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
 
                 {/* Role Selection Slider / Buttons */}
                 <div className="space-y-1">
-                  <label className="text-[10px] text-slate-500 font-bold tracking-wider uppercase block">I am registering as an:</label>
+                  <label className="text-[13px] text-slate-500 font-bold block">I am registering as an:</label>
                   <div className="grid grid-cols-2 gap-3 pt-0.5">
                     <button
                       type="button"
