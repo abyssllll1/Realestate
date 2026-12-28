@@ -645,7 +645,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                   <div className="p-2.5 bg-blue-50/50 border border-blue-100 rounded-2xl text-left select-none">
                     <div className="flex gap-2 items-start">
                       <ShieldCheck className="w-3.5 h-3.5 text-blue-600 flex-shrink-0 mt-0.5" />
-                      <p className="text-[10px] text-slate-600 leading-normal font-medium">
+                      <p className="text-[13px] text-slate-600 leading-normal font-medium">
                         Agents are auto-assigned a certified license number (e.g. <strong className="text-blue-700">LIC2026-XXXX</strong>) and registered instantly onto the live portal.
                       </p>
                     </div>
