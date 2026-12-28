@@ -22,6 +22,8 @@ interface PropertiesViewProps {
   onToggleInterest: (propertyId: string) => void;
   initialCity?: string;
   initialType?: string;
+  /** Upper price bound in PKR carried over from the home page. */
+  initialMaxPrice?: number | null;
   isLoading?: boolean;
 }
 
