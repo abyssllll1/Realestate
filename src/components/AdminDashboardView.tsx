@@ -587,7 +587,7 @@ export default function AdminDashboardView({
                     key={bucket.key}
                     className="flex-1 flex flex-col items-center justify-end h-full z-10 group"
                   >
-                    <span className="text-[10px] font-bold text-on-surface-variant mb-1.5 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    <span className="text-[13px] font-bold text-on-surface-variant mb-1.5 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                       {bucket.total > 0 ? `${(bucket.total / 10000000).toFixed(1)} Cr` : 'None'}
                     </span>
                     <div
