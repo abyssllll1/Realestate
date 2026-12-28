@@ -503,7 +503,7 @@ export default function PropertyDetailView({
                     </span>
                     <div className="min-w-0">
                       <p className="text-title-lg font-bold text-on-surface truncate">{agent.name}</p>
-                      <span className="mt-1 inline-block rounded-full bg-surface-container px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+                      <span className="mt-1 inline-block rounded-full bg-surface-container px-2.5 py-0.5 text-[13px] font-bold text-on-surface-variant">
                         Licence {agent.license}
                       </span>
                     </div>
