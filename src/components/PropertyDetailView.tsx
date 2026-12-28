@@ -334,11 +334,11 @@ export default function PropertyDetailView({
               </dl>
 
               <div className="mt-6 flex flex-wrap items-center gap-4 pt-6 border-t border-outline-variant">
-                <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-success">
+                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-success">
                   <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                   Ownership verified
                 </span>
-                <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-on-surface-variant">
+                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-on-surface-variant">
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
