@@ -395,7 +395,7 @@ export default function AdminDashboardView({
             {/* VIP Concierge Guides Block */}
             <div className="p-6 rounded-3xl bg-primary/5 border border-primary/10 flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="space-y-1">
-                <h4 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
+                <h4 className="text-sm font-bold text-primary flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-secondary" /> Dynamic Escrow Status Active
                 </h4>
                 <p className="text-xs text-on-surface-variant leading-relaxed">
