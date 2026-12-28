@@ -258,14 +258,14 @@ export default function AgentsView({
                       <button
                         type="button"
                         onClick={() => onContactAgent(agent.name)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-[11px] font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-[13px] font-bold text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
                       >
                         <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                         Inquire
                       </button>
                       <a
                         href={`mailto:${agent.email}`}
-                        className="inline-flex items-center justify-center rounded-full border border-outline-variant py-2.5 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary"
+                        className="inline-flex items-center justify-center rounded-full border border-outline-variant py-2.5 text-[13px] font-bold text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary"
                       >
                         Email
                       </a>
