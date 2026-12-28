@@ -381,7 +381,7 @@ export default function AdminDashboardView({
 
                       {/* ReadSaved notes */}
                       {savedNotes[p.id] && submittingCommentId !== p.id && (
-                        <div className="w-full mt-2 bg-primary/5 p-2 rounded-lg border border-primary/15 text-[11px]">
+                        <div className="w-full mt-2 bg-primary/5 p-2 rounded-lg border border-primary/15 text-[13px]">
                           <strong className="text-primary mr-1">Your Briefing Note:</strong>
                           <span className="text-on-surface-variant italic">"{savedNotes[p.id]}"</span>
                         </div>
