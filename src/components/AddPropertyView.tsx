@@ -115,7 +115,7 @@ export default function AddPropertyView({
 
           {/* Location Address */}
           <div className="space-y-1.5 relative">
-            <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">PHYSICAL ADDRESS</label>
+            <label className="text-[13px] text-on-surface-variant font-bold block">Address</label>
             <input
               type="text"
               required
