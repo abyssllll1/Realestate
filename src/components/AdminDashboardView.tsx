@@ -267,7 +267,7 @@ export default function AdminDashboardView({
               <UserCheck className="w-5 h-5 text-blue-600" />
             </div>
             <div className="text-left text-xs">
-              <span className="text-slate-500 block uppercase font-bold tracking-wider">Account ID</span>
+              <span className="text-slate-500 block font-bold ">Account ID</span>
               <strong className="text-slate-700 text-body-sm font-semibold">{currentUser?.email}</strong>
             </div>
           </div>
