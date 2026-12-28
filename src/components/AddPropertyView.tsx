@@ -145,7 +145,7 @@ export default function AddPropertyView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">PROPERTY TYPE</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Type</label>
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as PropertyType)}
