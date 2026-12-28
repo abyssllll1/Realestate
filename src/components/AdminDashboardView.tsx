@@ -686,12 +686,12 @@ export default function AdminDashboardView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse font-sans text-body-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-on-surface-variant font-bold tracking-wider text-xs">
-                  <th className="py-4">CLIENT NAME</th>
-                  <th className="py-4">CONTACT INFO</th>
-                  <th className="py-4">TARGET PROPERTY</th>
-                  <th className="py-4">ROUTED DATE</th>
-                  <th className="py-4 text-right">LEAD STATUS</th>
+                <tr className="border-b border-slate-200 text-on-surface-variant font-bold text-xs">
+                  <th className="py-4">Client</th>
+                  <th className="py-4">Contact</th>
+                  <th className="py-4">Property</th>
+                  <th className="py-4">Date</th>
+                  <th className="py-4 text-right">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-on-surface">
