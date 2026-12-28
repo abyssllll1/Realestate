@@ -79,44 +79,44 @@
      Semantic colour tokens (light theme)
   ---------------------------------------------------------------- */
   --color-surface: #ffffff;
-  --color-surface-dim: #f1f5f9;
+  --color-surface-dim: #ffffff;
   --color-surface-bright: #ffffff;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f8fafc;
-  --color-surface-container: #f1f5f9;
-  --color-surface-container-high: #e8edf4;
-  --color-surface-container-highest: #dde5ee;
-  --color-on-surface: #0b1220;
-  --color-on-surface-variant: #52637a;
-  --color-on-surface-muted: #7b8aa0;
-  --color-inverse-surface: #0b1220;
+  --color-surface-container-low: #f7f7f5;
+  --color-surface-container: #f0f0ec;
+  --color-surface-container-high: #e7e7e1;
+  --color-surface-container-highest: #dadad3;
+  --color-on-surface: #0e1433;
+  --color-on-surface-variant: #4a5070;
+  --color-on-surface-muted: #666c89;
+  --color-inverse-surface: #0e1433;
   --color-inverse-on-surface: #f8fafc;
 
-  --color-outline: #94a3b8;
-  --color-outline-variant: #e2e8f0;
-  --color-hairline: rgb(15 23 42 / 0.08);
+  --color-outline: #8d92aa;
+  --color-outline-variant: #e2e3e8;
+  --color-hairline: rgb(14 20 51 / 0.1);
 
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
+  --color-primary: #1d3fbf;
+  --color-primary-hover: #152f94;
   --color-on-primary: #ffffff;
-  --color-primary-container: #dbeafe;
-  --color-on-primary-container: #1e3a8a;
-  --color-inverse-primary: #93c5fd;
-  --color-surface-tint: #2563eb;
+  --color-primary-container: #e3e9ff;
+  --color-on-primary-container: #152f94;
+  --color-inverse-primary: #9db1ff;
+  --color-surface-tint: #1d3fbf;
 
   /* Bronze/gold accent — the "elite" signal. Dark enough to pass
      contrast both as text on white and as a button background. */
-  --color-secondary: #b45309;
-  --color-secondary-hover: #92400e;
+  --color-secondary: #bd412a;
+  --color-secondary-hover: #9a321f;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #fef3c7;
-  --color-on-secondary-container: #78350f;
-  --color-gold: #d9a441;
+  --color-secondary-container: #fde6df;
+  --color-on-secondary-container: #7d2616;
+  --color-gold: #ffc46b;
 
-  --color-tertiary: #0f766e;
+  --color-tertiary: #0b7783;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #ccfbf1;
-  --color-on-tertiary-container: #115e59;
+  --color-tertiary-container: #d3f3f3;
+  --color-on-tertiary-container: #07545d;
 
   --color-success: #059669;
   --color-on-success: #ffffff;
