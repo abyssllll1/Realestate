@@ -99,13 +99,13 @@ export default function AgentsView({
     <div className="mx-auto max-w-[1440px] px-5 md:px-10 pt-6 pb-12">
       {/* Header */}
       <header className="mb-8 max-w-3xl">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-on-surface-muted">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-on-surface-muted">
           <span>Home</span>
           <ChevronRight className="w-3 h-3" aria-hidden="true" />
           <span className="font-semibold text-primary">Agents</span>
         </nav>
 
-        <h1 className="mt-3 text-display-sm text-on-surface">Meet our advisors</h1>
+        <h1 className="mt-3 text-display-sm md:text-display-md text-on-surface">Meet our advisors</h1>
         <p className="mt-3 text-body-lg text-on-surface-variant">
           Every listing on EstateElite is handled by a licensed broker. Here is the full roster working
           across Lahore and Islamabad — licence numbers included.
