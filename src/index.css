@@ -132,10 +132,27 @@
   --color-error-container: #fee2e2;
   --color-on-error-container: #991b1b;
 
+  /* Literal blue-* utilities (forms, dashboard) follow the brand cobalt. */
+  --color-blue-50: #f1f4ff;
+  --color-blue-100: #e3e9ff;
+  --color-blue-200: #c5d1ff;
+  --color-blue-300: #9db1ff;
+  --color-blue-400: #6d87f0;
+  --color-blue-500: #3a5bd9;
+  --color-blue-600: #1d3fbf;
+  --color-blue-700: #152f94;
+  --color-blue-800: #11266f;
+
+  /* Tilework palette, constant in both themes: used by artwork and bands. */
+  --color-cobalt: #1d3fbf;
+  --color-cobalt-deep: #14256e;
+  --color-tile: #2fb5b8;
+  --color-brick: #c8553a;
+
   /* Shadows tuned for a light, airy product surface */
   --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
   --shadow-lifted: 0 2px 4px rgb(15 23 42 / 0.04), 0 18px 40px -12px rgb(15 23 42 / 0.18);
-  --shadow-glow: 0 10px 30px -10px rgb(37 99 235 / 0.45);
+  --shadow-glow: 0 10px 30px -10px rgb(29 63 191 / 0.45);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
