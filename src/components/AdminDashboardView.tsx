@@ -408,8 +408,8 @@ export default function AdminDashboardView({
           {/* Right Sidebar: VIP Assistant Desk */}
           <div className="space-y-6">
             <div className="glass-card p-6 rounded-3xl border border-outline-variant shadow-lg text-left">
-              <span className="text-[10px] text-primary font-bold tracking-wider uppercase block">ESTATEELITE DESK</span>
-              <h3 className="font-sans text-title-md font-bold text-on-surface mt-1 mb-4">Dedicated Escrow Advisors</h3>
+              <span className="text-[13px] text-primary font-bold block">EstateElite desk</span>
+              <h3 className="font-sans text-title-md font-bold text-on-surface mt-1 mb-4">Your advisors</h3>
               
               <div className="space-y-4">
                 <div className="flex items-center gap-3 p-3 rounded-2xl bg-surface-container-low border border-outline-variant">
