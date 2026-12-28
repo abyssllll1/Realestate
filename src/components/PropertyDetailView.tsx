@@ -192,7 +192,7 @@ export default function PropertyDetailView({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-full border border-outline-variant px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full border border-outline-variant px-4 py-2 text-[13px] font-bold text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Back to listings
