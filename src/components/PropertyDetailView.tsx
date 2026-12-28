@@ -452,7 +452,7 @@ export default function PropertyDetailView({
                                 </td>
                                 <td className="py-3.5 text-right">
                                   <span
-                                    className={`inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                                    className={`inline-block rounded-full px-3 py-1 text-[13px] font-bold ${
                                       record.status === 'Sold'
                                         ? 'bg-success-container text-on-success-container'
                                         : record.status === 'Pending'
