@@ -522,7 +522,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                       setVerificationStep('form');
                       setErrorMsg('');
                     }}
-                    className="text-slate-400 hover:text-slate-600 text-[10px] font-bold uppercase tracking-widest hover:underline cursor-pointer"
+                    className="text-slate-400 hover:text-slate-600 text-[13px] font-bold hover:underline cursor-pointer"
                   >
                     Change Details
                   </button>
