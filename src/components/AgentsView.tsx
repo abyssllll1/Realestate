@@ -294,7 +294,7 @@ export default function AgentsView({
                 Off-plan showcases
               </h2>
             </div>
-            <span className="rounded-full border border-outline-variant px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-on-surface-muted">
+            <span className="rounded-full border border-outline-variant px-4 py-1.5 text-[13px] font-bold text-on-surface-muted">
               Invitation only
             </span>
           </div>
