@@ -301,13 +301,13 @@ export default function PropertiesView({
     <div className="mx-auto max-w-[1440px] px-5 md:px-10 pt-6 pb-12">
       {/* Header */}
       <header className="mb-7">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-on-surface-muted">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-on-surface-muted">
           <span>Home</span>
           <ChevronRight className="w-3 h-3" aria-hidden="true" />
           <span className="font-semibold text-primary">Properties</span>
         </nav>
 
-        <h1 className="mt-3 text-display-sm text-on-surface">Browse properties</h1>
+        <h1 className="mt-3 text-display-sm md:text-display-md text-on-surface">Homes and spaces for sale</h1>
         <p className="mt-2 text-body-md text-on-surface-variant">
           {isLoading
             ? 'Loading listings…'
