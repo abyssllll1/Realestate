@@ -601,14 +601,14 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                       }`}
                     >
                       <Briefcase className="w-4 h-4" />
-                      <span className="text-[10px] font-bold font-sans">Licensed Agent</span>
+                      <span className="text-[13px] font-bold font-sans">Agent</span>
                     </button>
                   </div>
                 </div>
 
                 {/* Conditional Phone */}
                 <div className="space-y-1 relative">
-                  <label className="text-[10px] text-slate-500 font-bold tracking-wider uppercase block">
+                  <label className="text-[13px] text-slate-500 font-bold block">
                     Phone Number {registerRole === 'agent' ? '(Required for Brokerage)' : '(Optional)'}
                   </label>
                   <div className="relative flex items-center">
