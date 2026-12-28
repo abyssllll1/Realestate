@@ -581,7 +581,7 @@ export default function PropertyDetailView({
                     <div>
                       <label
                         htmlFor="viewing-date"
-                        className="block text-[10px] font-bold uppercase tracking-widest text-on-surface-muted mb-2"
+                        className="block text-[13px] font-bold text-on-surface-muted mb-2"
                       >
                         Preferred date
                       </label>
