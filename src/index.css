@@ -535,3 +535,28 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Carousel track that lines up with the page gutter but bleeds off the edge. */
+.track {
+  --gutter: max(1.25rem, calc((100vw - 1440px) / 2 + 1.25rem));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+}
+
+@media (min-width: 48rem) {
+  .track { --gutter: max(2.5rem, calc((100vw - 1440px) / 2 + 2.5rem)); }
+}
+
+input.budget-slider { height: 10px; }
+input.budget-slider::-webkit-slider-thumb {
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  border: 9px solid var(--color-tile);
+}
+input.budget-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border: 9px solid var(--color-tile);
+}
