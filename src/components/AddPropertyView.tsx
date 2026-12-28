@@ -177,7 +177,7 @@ export default function AddPropertyView({
           {/* Metric Stats Bedroom, Bathroom, Area SqFt */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">BEDROOMS count</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Bedrooms</label>
               <input
                 type="number"
                 min="0"
