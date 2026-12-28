@@ -190,9 +190,10 @@ export default function AgentsView({
               <ScrollReveal key={agent.id} delay={Math.min(index * 0.05, 0.3)} className="h-full">
                 <article className="surface-card rounded-3xl overflow-hidden h-full flex flex-col hover-lift">
                   {/* Cover */}
-                  <div className="relative h-24 bg-gradient-to-r from-primary via-primary to-[#1e3a8a]">
+                  <div className="relative h-24 bg-cobalt overflow-hidden">
+                    <div className="jali absolute inset-0 text-white/25" aria-hidden="true" />
                     {(agent.isTopTier || agent.isPremium) && (
-                      <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/18 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+                      <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-cobalt-deep px-2.5 py-1 text-[13px] font-bold text-white">
                         <Star className="w-3 h-3 fill-current" aria-hidden="true" />
                         {agent.isTopTier ? 'Top performer' : 'Premium'}
                       </span>
