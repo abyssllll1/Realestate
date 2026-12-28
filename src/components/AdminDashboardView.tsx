@@ -626,8 +626,8 @@ export default function AdminDashboardView({
         {/* Right Grid: Recent Payments Receipts */}
         <div className="glass-card p-6 rounded-3xl border border-outline-variant text-left flex flex-col justify-between shadow-lg">
           <div>
-            <span className="text-[10px] text-secondary font-bold tracking-wider uppercase block">ESCROW LEDGERS</span>
-            <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">Recent Payments Logs</h2>
+            <span className="text-[13px] text-secondary font-bold block">Payments</span>
+            <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">Recent payments</h2>
           </div>
 
           <div className="space-y-4 mt-6 flex-grow">
