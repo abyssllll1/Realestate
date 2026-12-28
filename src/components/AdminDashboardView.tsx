@@ -323,21 +323,21 @@ export default function AdminDashboardView({
                         <button
                           type="button"
                           onClick={() => handleBookTour(p.title, p.id)}
-                          className={`px-3 py-1.5 rounded-lg text-[10.5px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all w-full sm:w-auto justify-center cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all w-full sm:w-auto justify-center cursor-pointer ${
                             scheduledTours.includes(p.id)
                               ? 'bg-emerald-500/10 border border-emerald-500/25 text-emerald-400'
-                              : 'bg-secondary text-primary hover:bg-[#e2f15d]/95 hover:scale-[1.01]'
+                              : 'bg-primary text-on-primary hover:bg-primary-hover'
                           }`}
                         >
                           <Calendar className="w-3.5 h-3.5" />
-                          {scheduledTours.includes(p.id) ? "Scheduled ✓" : "Book VIP Tour"}
+                          {scheduledTours.includes(p.id) ? "Scheduled ✓" : "Book a tour"}
                         </button>
 
                         {/* Interactive Notes briefing */}
                         <button
                           type="button"
                           onClick={() => setSubmittingCommentId(p.id === submittingCommentId ? null : p.id)}
-                          className="px-3 py-1.5 rounded-lg border border-outline-variant text-[10.5px] text-on-surface hover:bg-surface-container-low font-bold uppercase tracking-wider flex items-center gap-1.5 w-full sm:w-auto justify-center cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg border border-outline-variant text-[13px] text-on-surface hover:bg-surface-container-low font-bold flex items-center gap-1.5 w-full sm:w-auto justify-center cursor-pointer"
                         >
                           <MessageSquare className="w-3.5 h-3.5" />
                           Brief Advisor
