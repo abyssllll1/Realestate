@@ -332,7 +332,7 @@ export default function Navbar({
                       onLogout();
                       setIsMenuOpen(false);
                     }}
-                    className="w-full rounded-full border border-outline-variant py-3 text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-error hover:border-error/40 transition-colors cursor-pointer"
+                    className="w-full rounded-full border border-outline-variant py-3.5 text-sm font-semibold text-on-surface-variant hover:text-error hover:border-error/40 transition-colors cursor-pointer"
                   >
                     Log out
                   </button>
