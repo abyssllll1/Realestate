@@ -290,7 +290,7 @@ export default function PropertiesView({
       <button
         type="button"
         onClick={clearAllFilters}
-        className="w-full rounded-full border border-outline-variant py-3 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary cursor-pointer"
+        className="w-full rounded-full border border-outline-variant py-3 text-[13px] font-bold text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary cursor-pointer"
       >
         Reset filters
       </button>
