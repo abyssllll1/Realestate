@@ -19,10 +19,6 @@ export function PropertyCardSkeleton() {
           <Skeleton className="h-4 w-16" />
           <Skeleton className="h-4 w-16" />
         </div>
-        <div className="flex gap-3 pt-2">
-          <Skeleton className="h-10 flex-1 rounded-full" />
-          <Skeleton className="h-10 flex-1 rounded-full" />
-        </div>
       </div>
     </div>
   );
