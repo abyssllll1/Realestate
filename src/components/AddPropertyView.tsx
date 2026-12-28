@@ -225,7 +225,7 @@ export default function AddPropertyView({
 
             {/* Quick preset selector */}
             <div className="space-y-2">
-              <span className="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase block">CHOOSE FROM REAL PRESET SCHEMES</span>
+              <span className="text-[13px] text-on-surface-variant font-bold block">Or pick a sample photo</span>
               <div className="grid grid-cols-4 gap-3">
                 {presetImages.map((pUrl, idx) => (
                   <div
