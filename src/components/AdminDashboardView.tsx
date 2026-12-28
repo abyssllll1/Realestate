@@ -705,12 +705,12 @@ export default function AdminDashboardView({
                     </td>
                     <td className="py-4">
                       <div className="text-xs font-semibold text-on-surface">{iq.clientPhone || "No Phone Registered"}</div>
-                      <div className="text-[10px] text-on-surface-variant">{iq.clientEmail}</div>
+                      <div className="text-[13px] text-on-surface-variant">{iq.clientEmail}</div>
                     </td>
                     <td className="py-4">
                       <button
                         onClick={() => onSelectProperty(iq.propertyId)}
-                        className="text-primary hover:underline font-extrabold text-left block truncate max-w-[250px] cursor-pointer"
+                        className="text-primary hover:underline font-bold text-left block truncate max-w-[250px] cursor-pointer"
                         title="Click to view details"
                       >
                         {iq.propertyTitle}
