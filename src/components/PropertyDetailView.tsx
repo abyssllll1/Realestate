@@ -325,7 +325,7 @@ export default function PropertyDetailView({
                     className="rounded-2xl bg-surface-container-low border border-outline-variant p-4"
                   >
                     <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
-                    <dt className="mt-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-muted">
+                    <dt className="mt-3 text-[13px] font-bold text-on-surface-muted">
                       {label}
                     </dt>
                     <dd className="mt-1 text-title-md font-bold text-on-surface">{value}</dd>
