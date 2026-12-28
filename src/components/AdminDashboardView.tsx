@@ -355,7 +355,7 @@ export default function AdminDashboardView({
 
                       {/* Briefing Textbox */}
                       {submittingCommentId === p.id && (
-                        <div className="w-full mt-3 bg-[#0a0f18] p-3 rounded-xl border border-outline-variant space-y-2">
+                        <div className="w-full mt-3 bg-surface p-3 rounded-xl border border-outline-variant space-y-2">
                           <textarea
                             value={clientComment}
                             onChange={(e) => setClientComment(e.target.value)}
