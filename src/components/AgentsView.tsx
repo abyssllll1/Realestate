@@ -201,10 +201,11 @@ export default function AgentsView({
                   </div>
 
                   <div className="px-6 pb-6 -mt-10 flex flex-col flex-grow">
-                    <span className="grid place-items-center w-20 h-20 rounded-2xl bg-surface-container text-on-surface text-lg font-extrabold overflow-hidden ring-4 ring-surface">
+                    <span className="grid place-items-center w-20 h-20 rounded-2xl bg-surface-container text-on-surface text-lg font-bold overflow-hidden ring-4 ring-surface">
                       {agent.image ? (
                         <SafeImage
                           src={agent.image}
+                          fallback={<span className="absolute inset-0 grid place-items-center">{initialsOf(agent.name)}</span>}
                           alt=""
                           wrapperClassName="w-20 h-20"
                           className="w-full h-full object-cover"
