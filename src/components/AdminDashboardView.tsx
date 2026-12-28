@@ -784,8 +784,8 @@ export default function AdminDashboardView({
                         <span>{p.city}</span>
                       </div>
                     </td>
-                    <td className="py-4 text-left text-xs font-bold uppercase tracking-wider text-on-surface-variant">{p.type}</td>
-                    <td className="py-4 text-right font-extrabold">{p.priceRaw.toLocaleString()} PKR</td>
+                    <td className="py-4 text-left text-xs font-bold text-on-surface-variant">{p.type}</td>
+                    <td className="py-4 text-right font-bold">{p.priceRaw.toLocaleString()} PKR</td>
                     <td className="py-4 text-center">
                       <button
                         onClick={() => onDeleteProperty(p.id)}
