@@ -399,7 +399,7 @@ export default function PropertiesView({
           {activeChips.map((chip) => (
             <span
               key={chip.label}
-              className="inline-flex items-center gap-2 rounded-full bg-primary-container px-3.5 py-1.5 text-[12px] font-semibold text-on-primary-container"
+              className="inline-flex items-center gap-2 rounded-full bg-primary-container px-3.5 py-1.5 text-[13px] font-semibold text-on-primary-container"
             >
               {chip.label}
               <button
