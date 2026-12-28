@@ -504,18 +504,14 @@ export default function AdminDashboardView({
         <div className="glass-card p-6 rounded-3xl border border-outline-variant relative overflow-hidden text-left shadow">
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase block">
-                {isAgent ? "MY ROSTER SHOWN VALUE" : "TOTAL PORTFOLIO VALUATION"}
+              <span className="text-[13px] text-on-surface-variant font-bold block">
+                {isAgent ? "My portfolio value" : "Portfolio value"}
               </span>
-              <span className="text-2xl font-extrabold text-on-surface mt-2 block font-sans truncate">{totalValueFormatted}</span>
+              <span className="text-2xl font-bold text-on-surface mt-2 block font-sans truncate">{totalValueFormatted}</span>
             </div>
             <div className="p-3 rounded-2xl bg-primary/10 border border-primary/25">
               <DollarSign className="w-5 h-5 text-primary" />
             </div>
-          </div>
-          <div className="flex items-center gap-1.5 mt-4 text-xs text-emerald-400 font-sans">
-            <TrendingUp className="w-4 h-4" />
-            <span>+14% vs last quarter growth</span>
           </div>
         </div>
 
@@ -523,18 +519,18 @@ export default function AdminDashboardView({
         <div className="glass-card p-6 rounded-3xl border border-outline-variant relative overflow-hidden text-left shadow">
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase block">
-                {isAgent ? "MY ACTIVE LISTINGS" : "ACTIVE LOADED PLOTS"}
+              <span className="text-[13px] text-on-surface-variant font-bold block">
+                {isAgent ? "My active listings" : "Active listings"}
               </span>
-              <span className="text-2xl font-extrabold text-on-surface mt-2 block font-sans">{activeCount} Real Assets</span>
+              <span className="text-2xl font-bold text-on-surface mt-2 block font-sans">{activeCount}</span>
             </div>
             <div className="p-3 rounded-2xl bg-secondary/10 border border-secondary/25">
               <LayoutDashboard className="w-5 h-5 text-secondary" />
             </div>
           </div>
-          <div className="flex items-center gap-3 mt-4 text-xs text-on-surface-variant font-bold font-sans tracking-wide uppercase">
+          <div className="flex items-center gap-3 mt-4 text-xs text-on-surface-variant font-bold font-sans ">
             <span className="text-primary">{lahoreCount} Lahore</span>
-            <span className="text-secondary">{islamabadCount} Isloo</span>
+            <span className="text-secondary">{islamabadCount} Islamabad</span>
           </div>
         </div>
 
