@@ -736,16 +736,16 @@ export default function AdminDashboardView({
       <section className="glass-card p-6 rounded-3xl border border-outline-variant text-left shadow-lg">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div>
-            <span className="text-[10px] text-primary font-bold tracking-wider uppercase block">
-              {isAgent ? "MY REGISTRY ASSETS" : "IN-MEMORY STATE DIRECTORY"}
+            <span className="text-[13px] text-primary font-bold block">
+              {isAgent ? "My listings" : "Listings"}
             </span>
             <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">
-              {isAgent ? "Manage & Audit My Registered Properties" : "Purge & Audit Active System Listings"}
+              {isAgent ? "Manage my listings" : "Manage all listings"}
             </h2>
           </div>
           
-          <span className="px-3.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-bold text-[10px] tracking-wider uppercase">
-            {representedProperties.length} Registered Landholdings
+          <span className="px-3.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-bold text-[13px] ">
+            {representedProperties.length} listings
           </span>
         </div>
 
