@@ -51,6 +51,7 @@ export default function PropertiesView({
   onToggleInterest,
   initialCity,
   initialType,
+  initialMaxPrice,
   isLoading = false,
 }: PropertiesViewProps) {
   const [query, setQuery] = useState('');
