@@ -163,37 +163,37 @@
    instead of staying stuck on a white card.
 ------------------------------------------------------------------ */
 .dark {
-  --color-surface: #0f172a;
-  --color-surface-dim: #070b14;
-  --color-surface-bright: #1e293b;
-  --color-surface-container-lowest: #0b1220;
-  --color-surface-container-low: #0f172a;
-  --color-surface-container: #16213a;
-  --color-surface-container-high: #1e293b;
-  --color-surface-container-highest: #273449;
-  --color-on-surface: #e9eef7;
-  --color-on-surface-variant: #a0b0c6;
-  --color-on-surface-muted: #7f8ea6;
+  --color-surface: #141b42;
+  --color-surface-dim: #0b1030;
+  --color-surface-bright: #1e2757;
+  --color-surface-container-lowest: #0b1030;
+  --color-surface-container-low: #11183b;
+  --color-surface-container: #1a2250;
+  --color-surface-container-high: #222b5e;
+  --color-surface-container-highest: #2d376f;
+  --color-on-surface: #eef0fb;
+  --color-on-surface-variant: #b3b9da;
+  --color-on-surface-muted: #8f97bf;
   --color-inverse-surface: #e9eef7;
   --color-inverse-on-surface: #0b1220;
 
-  --color-outline: #64748b;
-  --color-outline-variant: #2a3850;
+  --color-outline: #6a73a3;
+  --color-outline-variant: #2a3364;
   --color-hairline: rgb(226 232 240 / 0.1);
 
-  --color-primary: #60a5fa;
-  --color-primary-hover: #93c5fd;
-  --color-on-primary: #0b1220;
-  --color-primary-container: #1e3a8a;
-  --color-on-primary-container: #dbeafe;
-  --color-inverse-primary: #2563eb;
+  --color-primary: #9db1ff;
+  --color-primary-hover: #c0cdff;
+  --color-on-primary: #0b1030;
+  --color-primary-container: #24347f;
+  --color-on-primary-container: #dfe6ff;
+  --color-inverse-primary: #1d3fbf;
 
-  --color-secondary: #e0a94a;
-  --color-secondary-hover: #eebc67;
-  --color-on-secondary: #2b1a05;
-  --color-secondary-container: #4a3109;
-  --color-on-secondary-container: #fde9bd;
-  --color-gold: #e9c877;
+  --color-secondary: #ff9a80;
+  --color-secondary-hover: #ffb5a1;
+  --color-on-secondary: #3a0f06;
+  --color-secondary-container: #5c2416;
+  --color-on-secondary-container: #ffdcd2;
+  --color-gold: #ffc46b;
 
   --color-tertiary: #5eead4;
   --color-on-tertiary: #04231f;
