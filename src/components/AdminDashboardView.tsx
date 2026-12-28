@@ -211,7 +211,7 @@ export default function AdminDashboardView({
   const valuationBuckets = (['Lahore', 'Islamabad'] as const).flatMap((cityName) =>
     [true, false].map((premium) => ({
       key: `${cityName}-${premium ? 'premium' : 'standard'}`,
-      label: `${cityName === 'Islamabad' ? 'Isloo' : cityName} ${premium ? 'premium' : 'standard'}`,
+      label: `${cityName === 'Islamabad' ? 'Islamabad' : cityName} ${premium ? 'premium' : 'standard'}`,
       premium,
       city: cityName,
       total: representedProperties
