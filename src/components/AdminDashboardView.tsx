@@ -418,8 +418,8 @@ export default function AdminDashboardView({
                   </div>
                   <div>
                     <h5 className="text-xs font-bold text-on-surface">Ahmed Raza</h5>
-                    <span className="text-[10px] text-on-surface-variant block">Partner Broker (Punjab Hub)</span>
-                    <span className="text-[10.5px] text-primary font-mono block mt-1">+92 300 1234567</span>
+                    <span className="text-[13px] text-on-surface-variant block">Partner Broker (Punjab Hub)</span>
+                    <span className="text-[13px] text-primary font-mono block mt-1">+92 300 1234567</span>
                   </div>
                 </div>
 
