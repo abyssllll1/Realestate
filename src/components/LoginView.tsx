@@ -665,7 +665,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-5 rounded-full flex items-center gap-1 shadow-md shadow-blue-500/10 hover:shadow-lg transition-all active:scale-95 text-[11px] uppercase tracking-widest disabled:opacity-50 cursor-pointer select-none"
+                    className="bg-primary hover:bg-primary-hover text-on-primary font-bold py-2.5 px-5 rounded-full flex items-center gap-1 shadow-md shadow-blue-500/10 hover:shadow-lg transition-all active:scale-95 text-[13px] disabled:opacity-50 cursor-pointer select-none"
                   >
                     {isSubmitting ? (
                       <>Signing Up...</>
