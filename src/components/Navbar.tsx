@@ -261,7 +261,7 @@ export default function Navbar({
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
                   aria-label="Close menu"
-                  className="grid place-items-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-variant cursor-pointer"
+                  className="grid place-items-center w-11 h-11 rounded-full border border-outline-variant text-on-surface-variant cursor-pointer"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
                 </button>
