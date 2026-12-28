@@ -283,13 +283,13 @@ export default function AddPropertyView({
             <button
               onClick={onCancel}
               type="button"
-              className="border border-outline-variant hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-bold py-3 px-8 rounded-full cursor-pointer transition-colors text-xs uppercase tracking-widest"
+              className="border border-outline-variant hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-bold py-3 px-8 rounded-full cursor-pointer transition-colors text-xs "
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="bg-primary hover:bg-primary/95 text-on-primary font-bold py-3 px-8 rounded-full cursor-pointer shadow-lg shadow-primary/10 transition-transform active:scale-95 text-xs uppercase tracking-widest"
+              className="bg-primary hover:bg-primary/95 text-on-primary font-bold py-3 px-8 rounded-full cursor-pointer shadow-lg shadow-primary/10 transition-transform active:scale-95 text-xs "
             >
               Publish Portfolio
             </button>
