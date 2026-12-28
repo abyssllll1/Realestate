@@ -280,8 +280,8 @@ export default function AdminDashboardView({
             <div className="glass-card p-6 rounded-3xl border border-outline-variant shadow-lg">
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <span className="text-[10px] text-secondary font-bold tracking-wider uppercase block">YOUR PORTFOLIO WATCHLIST</span>
-                  <h3 className="font-sans text-title-md font-bold text-on-surface mt-1">Expressed VIP Interests</h3>
+                  <span className="text-[13px] text-secondary font-bold block">Shortlist</span>
+                  <h3 className="font-sans text-title-md font-bold text-on-surface mt-1">Homes you saved</h3>
                 </div>
                 <span className="text-xs px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-bold">
                   {interestedProperties.length} Properties Saved
