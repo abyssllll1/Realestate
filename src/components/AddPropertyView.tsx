@@ -158,7 +158,7 @@ export default function AddPropertyView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">PRICE (PKR RAW)</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Price (PKR)</label>
               <input
                 type="number"
                 required
