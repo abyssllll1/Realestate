@@ -478,19 +478,19 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
 
                 {/* Simulated sandbox OTP badge */}
                 {sandboxOtp && (
-                  <div className="p-3.5 bg-emerald-50 border border-emerald-100 rounded-2xl select-none text-left">
-                    <p className="text-[10.5px] text-emerald-800 font-bold leading-normal">
-                      💡 Sandbox Environment OTP:
+                  <div className="p-3.5 bg-emerald-50 border border-emerald-100 rounded-2xl text-left">
+                    <p className="text-[13px] text-emerald-800 font-bold leading-normal">
+                      Sandbox Environment OTP:
                     </p>
                     <p className="text-xs text-emerald-700 mt-1 leading-normal">
-                      Since real SMTP server credentials aren't configured yet, your registration OTP has been routed here: <strong className="text-emerald-900 font-extrabold text-sm font-mono select-all bg-surface px-2 py-0.5 rounded border border-emerald-200">{sandboxOtp}</strong>. Feel free to copy-paste it!
+                      Since real SMTP server credentials aren't configured yet, your registration OTP has been routed here: <strong className="text-emerald-900 font-bold text-sm font-mono select-all bg-surface px-2 py-0.5 rounded border border-emerald-200">{sandboxOtp}</strong>. Feel free to copy-paste it!
                     </p>
                   </div>
                 )}
 
                 {/* OTP Input */}
                 <div className="space-y-1 relative">
-                  <label className="text-[10px] text-slate-500 font-bold tracking-wider uppercase block">6-Digit Verification Code (OTP)</label>
+                  <label className="text-[13px] text-slate-500 font-bold block">6-Digit Verification Code (OTP)</label>
                   <div className="relative flex items-center">
                     <Fingerprint className="absolute left-4 w-4.5 h-4.5 text-blue-500 flex-shrink-0" />
                     <input
