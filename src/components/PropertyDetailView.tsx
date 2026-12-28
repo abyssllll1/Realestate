@@ -768,7 +768,7 @@ export default function PropertyDetailView({
                     <span className="block text-sm font-bold text-on-surface truncate">
                       {agent?.name ?? 'Listing advisor'}
                     </span>
-                    <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-success">
+                    <span className="flex items-center gap-1.5 text-[13px] font-bold text-success">
                       <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
                       Online
                     </span>
