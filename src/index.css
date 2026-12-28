@@ -335,47 +335,38 @@ p {
 /* -----------------------------------------------------------------
    Decorative
 ------------------------------------------------------------------ */
-.text-gold-gradient,
-.text-gradient {
-  background: linear-gradient(100deg, var(--color-primary) 0%, #3b82f6 48%, #6366f1 78%, var(--color-secondary) 118%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+/* Eight-point star lattice, the jali screen motif. Tint it with `color`. */
+.jali {
+  background-color: currentColor;
+  --jali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M20 20h40v40H20zM40 11.7 68.3 40 40 68.3 11.7 40zM0 0l20 20M80 0 60 20M0 80l20-20M80 80 60 60M40 0v11.7M40 68.3V80M0 40h11.7M68.3 40H80'/%3E%3C/svg%3E");
+  mask-image: var(--jali);
+  -webkit-mask-image: var(--jali);
+  mask-size: 80px;
+  -webkit-mask-size: 80px;
 }
 
-.dot-grid {
-  background-image: radial-gradient(color-mix(in srgb, var(--color-on-surface) 7%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 35%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 35%, transparent 78%);
+/* -----------------------------------------------------------------
+   Page transitions (View Transitions API). A clicked listing photo
+   carries `property-cover` and grows into the detail page cover.
+------------------------------------------------------------------ */
+.site-header { view-transition-name: site-header; }
+
+::view-transition-old(root) { animation: 160ms ease-in both vt-out; }
+::view-transition-new(root) { animation: 320ms 90ms var(--ease-out-soft) both vt-in; }
+::view-transition-group(property-cover) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+::view-transition-image-pair(property-cover) { border-radius: 24px; overflow: clip; }
+::view-transition-old(property-cover),
+::view-transition-new(property-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.aurora::before,
-.aurora::after {
-  content: '';
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(110px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.aurora::before {
-  width: 34rem;
-  height: 34rem;
-  top: -14rem;
-  left: -10rem;
-  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
-}
-
-.aurora::after {
-  width: 26rem;
-  height: 26rem;
-  top: 2rem;
-  right: -10rem;
-  background: color-mix(in srgb, var(--color-secondary) 10%, transparent);
-}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
 
 /* -----------------------------------------------------------------
    Motion
