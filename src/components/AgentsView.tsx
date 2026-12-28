@@ -174,7 +174,7 @@ export default function AgentsView({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-6 rounded-full bg-primary px-6 py-3 text-[11px] font-bold uppercase tracking-widest text-on-primary hover:bg-primary-hover cursor-pointer"
+            className="mt-6 rounded-full bg-primary px-6 py-3 text-[13px] font-bold text-on-primary hover:bg-primary-hover cursor-pointer"
           >
             Clear search
           </button>
