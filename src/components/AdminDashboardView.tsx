@@ -429,16 +429,16 @@ export default function AdminDashboardView({
                   </div>
                   <div>
                     <h5 className="text-xs font-bold text-on-surface">Hina Malik</h5>
-                    <span className="text-[10px] text-on-surface-variant block">Commercial Advisor (Islamabad F-7)</span>
-                    <span className="text-[10.5px] text-primary font-mono block mt-1">+92 321 9876543</span>
+                    <span className="text-[13px] text-on-surface-variant block">Commercial Advisor (Islamabad F-7)</span>
+                    <span className="text-[13px] text-primary font-mono block mt-1">+92 321 9876543</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="glass-card p-6 rounded-3xl border border-outline-variant shadow-lg text-left">
-              <span className="text-[10px] text-secondary font-bold tracking-wider uppercase block">VIP RECENT ACTIVITY LOGS</span>
-              <h3 className="font-sans text-title-md font-bold text-on-surface mt-1 mb-4">Live Escrow Registrations</h3>
+              <span className="text-[13px] text-secondary font-bold block">Activity</span>
+              <h3 className="font-sans text-title-md font-bold text-on-surface mt-1 mb-4">Recent registrations</h3>
               <div className="space-y-3">
                 {transactions.slice(0, 3).map((tx, index) => (
                   <div key={index} className="text-xs border-b border-outline-variant pb-2">
