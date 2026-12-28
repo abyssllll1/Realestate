@@ -10,10 +10,11 @@ import {
   SearchX,
   Sparkles,
   Star,
+  Wallet,
 } from 'lucide-react';
 import { Agent, Property } from '../types';
 import { AGENT_SPOTLIGHTS } from '../data';
-import { initialsOf } from '../lib/format';
+import { formatPKRShort, initialsOf } from '../lib/format';
 import SafeImage from './ui/SafeImage';
 import { ScrollReveal } from './AnimatedSection';
 
@@ -43,6 +44,14 @@ export default function AgentsView({
       counts.set(property.agentId, (counts.get(property.agentId) ?? 0) + 1);
     });
     return (agent: Agent) => counts.get(agent.id) ?? agent.propertiesCount ?? 0;
+  }, [properties]);
+
+  const portfolioValueFor = useMemo(() => {
+    const totals = new Map<string, number>();
+    properties.forEach((property) => {
+      totals.set(property.agentId, (totals.get(property.agentId) ?? 0) + (property.priceRaw || 0));
+    });
+    return (agent: Agent) => totals.get(agent.id) ?? 0;
   }, [properties]);
 
   const visibleAgents = useMemo(() => {
@@ -90,13 +99,13 @@ export default function AgentsView({
     <div className="mx-auto max-w-[1440px] px-5 md:px-10 pt-6 pb-12">
       {/* Header */}
       <header className="mb-8 max-w-3xl">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-on-surface-muted">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-on-surface-muted">
           <span>Home</span>
           <ChevronRight className="w-3 h-3" aria-hidden="true" />
           <span className="font-semibold text-primary">Agents</span>
         </nav>
 
-        <h1 className="mt-3 text-display-sm text-on-surface">Meet our advisors</h1>
+        <h1 className="mt-3 text-display-sm md:text-display-md text-on-surface">Meet our advisors</h1>
         <p className="mt-3 text-body-lg text-on-surface-variant">
           Every listing on EstateElite is handled by a licensed broker. Here is the full roster working
           across Lahore and Islamabad — licence numbers included.
@@ -165,7 +174,7 @@ export default function AgentsView({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-6 rounded-full bg-primary px-6 py-3 text-[11px] font-bold uppercase tracking-widest text-on-primary hover:bg-primary-hover cursor-pointer"
+            className="mt-6 rounded-full bg-primary px-6 py-3 text-[13px] font-bold text-on-primary hover:bg-primary-hover cursor-pointer"
           >
             Clear search
           </button>
@@ -181,9 +190,10 @@ export default function AgentsView({
               <ScrollReveal key={agent.id} delay={Math.min(index * 0.05, 0.3)} className="h-full">
                 <article className="surface-card rounded-3xl overflow-hidden h-full flex flex-col hover-lift">
                   {/* Cover */}
-                  <div className="relative h-24 bg-gradient-to-r from-primary via-primary to-[#1e3a8a]">
+                  <div className="relative h-24 bg-cobalt overflow-hidden">
+                    <div className="jali absolute inset-0 text-white/25" aria-hidden="true" />
                     {(agent.isTopTier || agent.isPremium) && (
-                      <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/18 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+                      <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-cobalt-deep px-2.5 py-1 text-[13px] font-bold text-white">
                         <Star className="w-3 h-3 fill-current" aria-hidden="true" />
                         {agent.isTopTier ? 'Top performer' : 'Premium'}
                       </span>
@@ -191,10 +201,11 @@ export default function AgentsView({
                   </div>
 
                   <div className="px-6 pb-6 -mt-10 flex flex-col flex-grow">
-                    <span className="grid place-items-center w-20 h-20 rounded-2xl bg-surface-container text-on-surface text-lg font-extrabold overflow-hidden ring-4 ring-surface">
+                    <span className="grid place-items-center w-20 h-20 rounded-2xl bg-surface-container text-on-surface text-lg font-bold overflow-hidden ring-4 ring-surface">
                       {agent.image ? (
                         <SafeImage
                           src={agent.image}
+                          fallback={<span className="absolute inset-0 grid place-items-center">{initialsOf(agent.name)}</span>}
                           alt=""
                           wrapperClassName="w-20 h-20"
                           className="w-full h-full object-cover"
@@ -205,7 +216,7 @@ export default function AgentsView({
                     </span>
 
                     <h2 className="mt-4 text-title-lg font-bold text-on-surface">{agent.name}</h2>
-                    <span className="mt-1.5 inline-flex self-start items-center rounded-full bg-surface-container px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+                    <span className="mt-1.5 inline-flex self-start items-center rounded-full bg-surface-container px-2.5 py-1 text-[13px] font-bold text-on-surface-variant">
                       Licence {agent.license}
                     </span>
 
@@ -213,17 +224,17 @@ export default function AgentsView({
                       <div className="rounded-2xl bg-surface-container-low border border-outline-variant p-3">
                         <Building2 className="w-4 h-4 text-primary" aria-hidden="true" />
                         <p className="mt-2 text-title-md font-bold text-on-surface">{listings}</p>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-muted">
+                        <p className="text-[13px] font-bold text-on-surface-muted">
                           Listings
                         </p>
                       </div>
                       <div className="rounded-2xl bg-surface-container-low border border-outline-variant p-3">
-                        <Star className="w-4 h-4 text-secondary" aria-hidden="true" />
+                        <Wallet className="w-4 h-4 text-secondary" aria-hidden="true" />
                         <p className="mt-2 text-title-md font-bold text-on-surface">
-                          {agent.isTopTier ? '4.9' : '4.7'}
+                          {formatPKRShort(portfolioValueFor(agent))}
                         </p>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-muted">
-                          Rating
+                        <p className="text-[13px] font-bold text-on-surface-muted">
+                          Portfolio (PKR)
                         </p>
                       </div>
                     </div>
@@ -247,14 +258,14 @@ export default function AgentsView({
                       <button
                         type="button"
                         onClick={() => onContactAgent(agent.name)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-[11px] font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary py-2.5 text-[13px] font-bold text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
                       >
                         <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                         Inquire
                       </button>
                       <a
                         href={`mailto:${agent.email}`}
-                        className="inline-flex items-center justify-center rounded-full border border-outline-variant py-2.5 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary"
+                        className="inline-flex items-center justify-center rounded-full border border-outline-variant py-2.5 text-[13px] font-bold text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary"
                       >
                         Email
                       </a>
@@ -273,14 +284,9 @@ export default function AgentsView({
           aria-labelledby="spotlight-heading"
           className="surface-card rounded-[32px] p-7 md:p-10 relative overflow-hidden"
         >
-          <div
-            className="absolute -top-20 right-0 w-72 h-72 rounded-full bg-secondary/10 blur-3xl pointer-events-none"
-            aria-hidden="true"
-          />
-
           <div className="relative flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-secondary">
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-bold text-secondary">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 Advisor spotlights
               </p>
@@ -288,7 +294,7 @@ export default function AgentsView({
                 Off-plan showcases
               </h2>
             </div>
-            <span className="rounded-full border border-outline-variant px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-on-surface-muted">
+            <span className="rounded-full border border-outline-variant px-4 py-1.5 text-[13px] font-bold text-on-surface-muted">
               Invitation only
             </span>
           </div>
@@ -319,7 +325,7 @@ export default function AgentsView({
                     wrapperClassName="h-40 w-full"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <span className="absolute top-3 left-3 rounded-full bg-black/60 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+                  <span className="absolute top-3 left-3 rounded-full bg-black/60 backdrop-blur-sm px-2.5 py-1 text-[13px] font-bold text-white">
                     {spot.area}
                   </span>
                 </div>
@@ -330,10 +336,10 @@ export default function AgentsView({
                     <p className="text-[13px] font-bold text-secondary mt-0.5">{spot.price}</p>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="grid place-items-center w-8 h-8 rounded-full bg-primary-container text-on-primary-container text-[10px] font-extrabold">
+                    <span className="grid place-items-center w-8 h-8 rounded-full bg-primary-container text-on-primary-container text-[13px] font-bold">
                       {spot.agentInitials}
                     </span>
-                    <span className="text-[11px] font-bold text-on-surface-variant truncate max-w-[72px]">
+                    <span className="text-[13px] font-bold text-on-surface-variant truncate max-w-[72px]">
                       {spot.agentName.split(' ')[0]}
                     </span>
                   </div>

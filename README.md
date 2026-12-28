@@ -31,19 +31,22 @@ The system is designed for the **Pakistani real estate market**, with support fo
 The interface is built on a small design system defined in `src/index.css`:
 
 * **Type scale** — `display`, `headline`, `title`, `body` and `label` tokens.
-* **Semantic colours** — `primary` (blue), `secondary` (bronze accent),
-  `surface`, `outline` and state colours, each with a dark-theme value.
-* **Dark mode** — toggled by a `dark` class on `<html>`, applied before first
-  paint so the page never flashes.
-* **Motion** — scroll reveals, staggered entrances and hover lifts, all of
-  which collapse to no movement under `prefers-reduced-motion`.
+* **Colour** — glazed-tile cobalt (`primary`), turquoise (`tertiary`) and Lahore
+  brick (`secondary`), each with a dark-theme value.
+* **Type** — Anek Latin for headings, Figtree for text.
+* **Artwork** — the hero, city panels and missing-photo tiles are SVG components
+  in `src/components/ui`, so the design never depends on a remote image.
+* **Motion** — the hero turns from sunset to night as you scroll, and a listing
+  photo grows into the property page (View Transitions API). Both switch off
+  under `prefers-reduced-motion`.
+* **Routing** — every screen has a URL hash, so Back, refresh and shared links work.
 
 UX details worth noting:
 
 * Prices are derived from the raw PKR value and shown in Crore/Lac, plus a
   per-square-foot figure, so listings can be compared directly.
-* Listing photos fade in over a shimmer placeholder and fall back to a
-  branded tile if the remote image is gone.
+* Listing photos fade in over a shimmer placeholder and fall back to an
+  illustration if the remote image is gone.
 * Loading states use skeletons shaped like the real content.
 * Keyboard focus rings, a skip link, labelled controls and ARIA state are
   applied across the interactive elements.

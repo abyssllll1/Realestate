@@ -42,13 +42,10 @@ export default function Navbar({
 }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 16);
-      const scrollable = document.body.scrollHeight - window.innerHeight;
-      setScrollProgress(scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -80,6 +77,9 @@ export default function Navbar({
     setIsMenuOpen(false);
   };
 
+  // Over the illustrated hero the bar is clear and uses the night palette.
+  const isOverHero = activeScreen === 'Home' && !isScrolled;
+
   const isActive = (link: (typeof navLinks)[number]) => link.matches.includes(activeScreen);
 
   return (
@@ -92,10 +92,8 @@ export default function Navbar({
       </a>
 
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-surface/88 backdrop-blur-xl border-b border-outline-variant shadow-sm'
-            : 'bg-surface/55 backdrop-blur-md border-b border-transparent'
+        className={`site-header fixed top-0 inset-x-0 z-50 border-b transition-colors duration-300 ${
+          isOverHero ? 'dark border-transparent' : 'bg-surface border-outline-variant'
         }`}
       >
         <nav
@@ -114,9 +112,9 @@ export default function Navbar({
                 type="button"
                 onClick={() => go(link.screen)}
                 aria-current={isActive(link) ? 'page' : undefined}
-                className={`relative px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+                className={`relative isolate px-4 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
                   isActive(link)
-                    ? 'text-primary'
+                    ? 'text-on-primary-container'
                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
                 }`}
               >
@@ -124,7 +122,7 @@ export default function Navbar({
                 {isActive(link) && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-primary-container"
+                    className="absolute inset-0 rounded-full bg-primary-container z-[-1]"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -136,9 +134,9 @@ export default function Navbar({
                 type="button"
                 onClick={() => go('AdminDashboard')}
                 aria-current={activeScreen === 'AdminDashboard' ? 'page' : undefined}
-                className={`relative px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+                className={`relative isolate px-4 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
                   activeScreen === 'AdminDashboard'
-                    ? 'text-primary'
+                    ? 'text-on-primary-container'
                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
                 }`}
               >
@@ -146,7 +144,7 @@ export default function Navbar({
                 {activeScreen === 'AdminDashboard' && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-primary-container"
+                    className="absolute inset-0 rounded-full bg-primary-container z-[-1]"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -160,7 +158,7 @@ export default function Navbar({
               type="button"
               onClick={() => go('Properties')}
               aria-label="Search properties"
-              className="grid place-items-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-primary hover:border-primary/40 transition-colors active:scale-90 cursor-pointer"
+              className="grid place-items-center w-11 h-11 rounded-full border border-outline-variant bg-transparent text-on-surface-variant hover:text-primary hover:border-primary/40 transition-colors active:scale-90 cursor-pointer"
             >
               <Search className="w-[18px] h-[18px]" aria-hidden="true" />
             </button>
@@ -174,7 +172,7 @@ export default function Navbar({
                   onClick={() => go('AdminDashboard')}
                   className="flex items-center gap-2.5 rounded-full border border-outline-variant bg-surface-container-low py-1 pl-1 pr-3.5 hover:border-primary/40 transition-colors cursor-pointer"
                 >
-                  <span className="grid place-items-center w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-extrabold overflow-hidden">
+                  <span className="grid place-items-center w-7 h-7 rounded-full bg-primary text-on-primary text-[13px] font-bold overflow-hidden">
                     {currentUser.image ? (
                       <img
                         src={currentUser.image}
@@ -190,7 +188,7 @@ export default function Navbar({
                     <span className="text-xs font-bold text-on-surface max-w-[120px] truncate">
                       {currentUser.name}
                     </span>
-                    <span className="text-[9px] font-bold uppercase tracking-widest text-on-surface-muted mt-0.5">
+                    <span className="text-[13px] font-bold text-on-surface-muted mt-0.5">
                       {roleLabel}
                     </span>
                   </span>
@@ -201,7 +199,7 @@ export default function Navbar({
                   onClick={onLogout}
                   aria-label="Log out"
                   title="Log out"
-                  className="grid place-items-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-variant hover:text-error hover:border-error/40 transition-colors active:scale-90 cursor-pointer"
+                  className="grid place-items-center w-11 h-11 rounded-full border border-outline-variant text-on-surface-variant hover:text-error hover:border-error/40 transition-colors active:scale-90 cursor-pointer"
                 >
                   <LogOut className="w-[18px] h-[18px]" aria-hidden="true" />
                 </button>
@@ -210,7 +208,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => go('Login')}
-                className="rounded-full bg-primary px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-on-primary shadow-[var(--shadow-glow)] transition-all hover:bg-primary-hover active:scale-95 cursor-pointer"
+                className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition-all hover:bg-primary-hover active:scale-95 cursor-pointer"
               >
                 Sign in
               </button>
@@ -225,19 +223,13 @@ export default function Navbar({
               onClick={() => setIsMenuOpen(true)}
               aria-label="Open menu"
               aria-expanded={isMenuOpen}
-              className="grid place-items-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-low text-on-surface transition-colors active:scale-90 cursor-pointer"
+              className="grid place-items-center w-11 h-11 rounded-full border border-outline-variant bg-transparent text-on-surface transition-colors active:scale-90 cursor-pointer"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
         </nav>
 
-        {/* Reading progress */}
-        <div
-          className="h-0.5 bg-gradient-to-r from-primary to-secondary origin-left transition-transform duration-150"
-          style={{ transform: `scaleX(${scrollProgress})` }}
-          aria-hidden="true"
-        />
       </header>
 
       {/* Mobile drawer */}
@@ -269,7 +261,7 @@ export default function Navbar({
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
                   aria-label="Close menu"
-                  className="grid place-items-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-variant cursor-pointer"
+                  className="grid place-items-center w-11 h-11 rounded-full border border-outline-variant text-on-surface-variant cursor-pointer"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
                 </button>
@@ -277,7 +269,7 @@ export default function Navbar({
 
               {isLoggedIn && currentUser && (
                 <div className="flex items-center gap-3 rounded-2xl bg-surface-container-low border border-outline-variant p-3">
-                  <span className="grid place-items-center w-10 h-10 rounded-full bg-primary text-on-primary text-xs font-extrabold overflow-hidden flex-shrink-0">
+                  <span className="grid place-items-center w-10 h-10 rounded-full bg-primary text-on-primary text-xs font-bold overflow-hidden flex-shrink-0">
                     {currentUser.image ? (
                       <img
                         src={currentUser.image}
@@ -293,7 +285,7 @@ export default function Navbar({
                     <span className="block text-sm font-bold text-on-surface truncate">
                       {currentUser.name}
                     </span>
-                    <span className="block text-[10px] font-bold uppercase tracking-widest text-primary">
+                    <span className="block text-[13px] font-bold text-primary">
                       {roleLabel}
                     </span>
                   </span>
@@ -340,7 +332,7 @@ export default function Navbar({
                       onLogout();
                       setIsMenuOpen(false);
                     }}
-                    className="w-full rounded-full border border-outline-variant py-3 text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-error hover:border-error/40 transition-colors cursor-pointer"
+                    className="w-full rounded-full border border-outline-variant py-3.5 text-sm font-semibold text-on-surface-variant hover:text-error hover:border-error/40 transition-colors cursor-pointer"
                   >
                     Log out
                   </button>
@@ -348,7 +340,7 @@ export default function Navbar({
                   <button
                     type="button"
                     onClick={() => go('Login')}
-                    className="w-full rounded-full bg-primary py-3 text-xs font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-hover cursor-pointer"
+                    className="w-full rounded-full bg-primary py-3.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover cursor-pointer"
                   >
                     Sign in
                   </button>

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { onAuthStateChanged, signOut as firebaseSignOut } from 'firebase/auth';
 
 import Navbar from './components/Navbar';
@@ -18,13 +17,8 @@ import { PageLoader } from './components/ui/Skeletons';
 import { ActiveScreen, Agent, Property } from './types';
 import { auth } from './firebase';
 import { useTheme } from './hooks/useTheme';
-
-const screenTransition = {
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -8 },
-  transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
-};
+import { hashToRoute, routeToHash } from './lib/route';
+import { withViewTransition } from './lib/viewTransition';
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
@@ -128,28 +122,50 @@ export default function App() {
     return () => unsubscribe();
   }, [triggerToast]);
 
-  // Routing
-  const [activeScreen, setActiveScreen] = useState<ActiveScreen>('Home');
-  const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
+  // Routing: the screen lives in the URL hash, so Back, refresh and shared links work.
+  const [initialRoute] = useState(() => {
+    const route = hashToRoute(window.location.hash) ?? { screen: 'Home' as const, propertyId: null };
+    const needsAccount = route.screen === 'AdminDashboard' || route.screen === 'AddProperty';
+    return needsAccount ? { screen: 'Login' as const, propertyId: null } : route;
+  });
+  const [activeScreen, setActiveScreen] = useState<ActiveScreen>(initialRoute.screen);
+  const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(initialRoute.propertyId);
 
   // Pre-seeded search queries passed into the listings page
   const [searchCity, setSearchCity] = useState('All');
   const [searchType, setSearchType] = useState('All');
+  const [searchMaxPrice, setSearchMaxPrice] = useState<number | null>(null);
+
+  const navigate = useCallback((screen: ActiveScreen, propertyId: string | null = null) => {
+    withViewTransition(() => {
+      setActiveScreen(screen);
+      setSelectedPropertyId(propertyId);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+    const hash = routeToHash({ screen, propertyId });
+    if (hash !== window.location.hash) window.history.pushState(null, '', hash);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const route = hashToRoute(window.location.hash);
+      if (!route) return;
+      const needsAccount = route.screen === 'AdminDashboard' || route.screen === 'AddProperty';
+      setActiveScreen(needsAccount && !isLoggedIn ? 'Login' : route.screen);
+      setSelectedPropertyId(route.propertyId);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [isLoggedIn]);
 
   const handleSetScreen = (screen: ActiveScreen) => {
-    setActiveScreen(screen);
-    if (screen !== 'Properties') {
-      setSearchCity('All');
-      setSearchType('All');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setSearchCity('All');
+    setSearchType('All');
+    setSearchMaxPrice(null);
+    navigate(screen);
   };
 
-  const handleSelectProperty = (propertyId: string) => {
-    setSelectedPropertyId(propertyId);
-    setActiveScreen('PropertyDetail');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleSelectProperty = (propertyId: string) => navigate('PropertyDetail', propertyId);
 
   // Optimistic interest toggle, then sync with the API
   const handleToggleInterest = async (propertyId: string) => {
@@ -197,11 +213,11 @@ export default function App() {
     }
   };
 
-  const handleHeroSearch = (city: string, type: string, _priceRange: string) => {
-    setSearchCity(city === 'Select City' ? 'All' : city);
-    setSearchType(type === 'Property Type' ? 'All' : type);
-    setActiveScreen('Properties');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleHeroSearch = (city: string, type: string, maxPrice: number | null) => {
+    setSearchCity(city);
+    setSearchType(type);
+    setSearchMaxPrice(maxPrice);
+    navigate('Properties');
   };
 
   const handleAddPropertySubmit = async (newProp: Omit<Property, 'id' | 'interestedUsersCount'>) => {
@@ -231,8 +247,7 @@ export default function App() {
       triggerToast('Listing saved to the local cache only.', 'error');
     }
 
-    setActiveScreen('Properties');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate('Properties');
   };
 
   const handleDeleteProperty = async (propertyId: string) => {
@@ -262,8 +277,20 @@ export default function App() {
     triggerToast('Profile photo updated.', 'success');
   };
 
-  const resolvedDetailProperty =
-    properties.find((p) => p.id === selectedPropertyId) || properties[0];
+  const resolvedDetailProperty = properties.find((p) => p.id === selectedPropertyId);
+
+  // A shared link can point at a listing that has since been removed.
+  const isMissingListing = activeScreen === 'PropertyDetail' && !isLoading && !resolvedDetailProperty;
+  useEffect(() => {
+    if (!isMissingListing) return;
+    window.history.replaceState(null, '', routeToHash({ screen: 'Properties', propertyId: null }));
+    setActiveScreen('Properties');
+    triggerToast('That listing is no longer available. Here is everything else.', 'info');
+  }, [isMissingListing, triggerToast]);
+
+  // These screens have their own loading states or need no listing data.
+  const canRenderWhileLoading = ['Home', 'Properties', 'Login'].includes(activeScreen);
+
   const resolvedDetailAgent = agents.find((a) => a.id === resolvedDetailProperty?.agentId);
 
   return (
@@ -275,7 +302,7 @@ export default function App() {
         onLogout={async () => {
           await firebaseSignOut(auth);
           setCurrentUser(null);
-          setActiveScreen('Home');
+          navigate('Home');
           triggerToast('Signed out.', 'info');
         }}
         currentUser={currentUser}
@@ -283,40 +310,39 @@ export default function App() {
         onToggleTheme={toggleTheme}
       />
 
-      <main id="main-content" className="relative z-10 flex-grow pt-[4.75rem] pb-6">
-        {isLoading ? (
+      <main id="main-content" className="relative z-10 flex-grow pt-[4.75rem]">
+        {isLoading && !canRenderWhileLoading ? (
           <PageLoader />
         ) : (
-          <AnimatePresence mode="wait">
+          <>
             {activeScreen === 'Home' && (
-              <motion.div key="Home" {...screenTransition}>
-                <HomeView
+                              <HomeView
                   properties={properties}
                   agents={agents}
                   onSelectProperty={handleSelectProperty}
                   onToggleInterest={handleToggleInterest}
                   onSearch={handleHeroSearch}
                   onNavigate={handleSetScreen}
+                  isLoading={isLoading}
+                  isDark={theme === 'dark'}
                 />
-              </motion.div>
             )}
 
             {activeScreen === 'Properties' && (
-              <motion.div key="Properties" {...screenTransition}>
-                <PropertiesView
+                              <PropertiesView
                   properties={properties}
                   agents={agents}
                   onSelectProperty={handleSelectProperty}
                   onToggleInterest={handleToggleInterest}
                   initialCity={searchCity}
                   initialType={searchType}
+                  initialMaxPrice={searchMaxPrice}
+                  isLoading={isLoading}
                 />
-              </motion.div>
             )}
 
             {activeScreen === 'PropertyDetail' && resolvedDetailProperty && (
-              <motion.div key="PropertyDetail" {...screenTransition}>
-                <PropertyDetailView
+                              <PropertyDetailView
                   property={resolvedDetailProperty}
                   agent={resolvedDetailAgent}
                   transactions={transactions}
@@ -326,12 +352,10 @@ export default function App() {
                   onSelectProperty={handleSelectProperty}
                   onToggleInterest={handleToggleInterest}
                 />
-              </motion.div>
             )}
 
             {activeScreen === 'Agents' && (
-              <motion.div key="Agents" {...screenTransition}>
-                <AgentsView
+                              <AgentsView
                   agents={agents}
                   properties={properties}
                   onSelectPropertyBySpotlight={handleSelectProperty}
@@ -339,61 +363,54 @@ export default function App() {
                     triggerToast(`Your message is on its way to ${agentName}.`, 'success')
                   }
                 />
-              </motion.div>
             )}
 
             {activeScreen === 'AddProperty' && (
-              <motion.div key="AddProperty" {...screenTransition}>
-                <AddPropertyView
+                              <AddPropertyView
                   agents={
                     currentUser?.role === 'agent'
                       ? agents.filter((a) => a.id === currentUser.agentId)
                       : agents
                   }
                   onSubmit={handleAddPropertySubmit}
-                  onCancel={() => setActiveScreen('AdminDashboard')}
+                  onCancel={() => navigate('AdminDashboard')}
                 />
-              </motion.div>
             )}
 
             {activeScreen === 'AdminDashboard' && (
-              <motion.div key="AdminDashboard" {...screenTransition}>
-                <AdminDashboardView
+                              <AdminDashboardView
                   properties={properties}
                   transactions={transactions}
                   payments={payments}
                   inquiries={inquiries}
-                  onAddPropertyClick={() => setActiveScreen('AddProperty')}
+                  onAddPropertyClick={() => navigate('AddProperty')}
                   onDeleteProperty={handleDeleteProperty}
                   currentUser={currentUser}
                   onToggleInterest={handleToggleInterest}
                   onSelectProperty={handleSelectProperty}
                   onUpdateProfileImage={handleUpdateProfileImage}
                 />
-              </motion.div>
             )}
 
             {activeScreen === 'Login' && (
-              <motion.div key="Login" {...screenTransition}>
-                <LoginView
+                              <LoginView
                   onLoginSuccess={(user) => {
                     setCurrentUser(user);
                     fetch('/api/agents')
                       .then((res) => res.json())
                       .then((data) => setAgents(Array.isArray(data) ? data : []))
                       .catch(() => {});
-                    setActiveScreen('AdminDashboard');
+                    navigate('AdminDashboard');
                     triggerToast(`Welcome back, ${user.name}.`, 'success');
                   }}
-                  onCancel={() => setActiveScreen('Home')}
+                  onCancel={() => navigate('Home')}
                 />
-              </motion.div>
             )}
-          </AnimatePresence>
+          </>
         )}
       </main>
 
-      <Footer onNavigate={handleSetScreen} />
+      <Footer onNavigate={handleSetScreen} isLoggedIn={isLoggedIn} />
 
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
       <ScrollToTop />

@@ -1,121 +1,292 @@
 import { useMemo, useRef, useState } from 'react';
-import {
-  ArrowRight,
-  Building2,
-  ChevronLeft,
-  ChevronRight,
-  CreditCard,
-  Handshake,
-  MapPin,
-  Quote,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  TrendingUp,
-  Users,
-} from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
-import { Agent, Property } from '../types';
-import { formatPKR } from '../lib/format';
-import { useCountUp } from '../hooks/useCountUp';
+import { ArrowRight, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { ActiveScreen, Agent, CityName, Property } from '../types';
+import { formatPKR, formatPKRShort } from '../lib/format';
+import { markSharedCover } from '../lib/viewTransition';
 import { ScrollReveal } from './AnimatedSection';
+import CityArt from './ui/CityArt';
+import DuskScene from './ui/DuskScene';
 import PropertyCard from './ui/PropertyCard';
 import SafeImage from './ui/SafeImage';
+import { PropertyCardSkeleton } from './ui/Skeletons';
 
 interface HomeViewProps {
   properties: Property[];
   agents: Agent[];
   onSelectProperty: (propertyId: string) => void;
   onToggleInterest: (propertyId: string) => void;
-  onSearch: (city: string, type: string, price: string) => void;
-  onNavigate: (screen: 'Properties' | 'Agents' | 'Login') => void;
+  onSearch: (city: string, type: string, maxPrice: number | null) => void;
+  onNavigate: (screen: ActiveScreen) => void;
+  isLoading: boolean;
+  isDark: boolean;
 }
 
-/* ------------------------------------------------------------------ */
+const CRORE = 10_000_000;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-function StatCounter({
-  value,
-  suffix,
-  label,
-  icon: Icon,
-}: {
-  value: number;
-  suffix: string;
-  label: string;
-  icon: typeof Building2;
-}) {
-  const { ref, value: animated } = useCountUp(value);
+const steps = [
+  { title: 'Search', body: 'Filter by city, type, budget and size until the shortlist is yours.' },
+  { title: 'Shortlist', body: 'Save the homes you like and the listing advisor sees that you are interested.' },
+  { title: 'Visit', body: 'Pick a date and time on the property page and see the place in person.' },
+  { title: 'Close', body: 'Agree the price with your advisor and complete the paperwork together.' },
+];
 
+const cities: Array<{ name: CityName; blurb: string }> = [
+  { name: 'Lahore', blurb: 'DHA, Gulberg, Bahria Town' },
+  { name: 'Islamabad', blurb: 'F-7, E-7, Blue Area' },
+];
+
+/** Headline that rises line by line from behind a mask. */
+function Headline({ lines }: { lines: string[] }) {
+  const reduce = useReducedMotion();
   return (
-    <div className="flex items-center gap-4 px-5 py-4">
-      <span className="grid place-items-center w-11 h-11 rounded-2xl bg-primary-container text-on-primary-container flex-shrink-0">
-        <Icon className="w-5 h-5" aria-hidden="true" />
-      </span>
-      <span className="min-w-0">
-        <span ref={ref} className="block text-headline-sm font-extrabold text-on-surface tabular-nums">
-          {Math.round(animated).toLocaleString('en-PK')}
-          {suffix}
+    <h1 className="font-display text-[clamp(2.6rem,6.2vw,5.4rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-white">
+      {lines.map((line, index) => (
+        <span key={line} className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+          <motion.span
+            className="block"
+            initial={reduce ? false : { y: '110%' }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.9, delay: 0.1 + index * 0.1, ease: EASE }}
+          >
+            {line}
+          </motion.span>
         </span>
-        <span className="block text-[11px] font-bold uppercase tracking-widest text-on-surface-muted mt-0.5">
-          {label}
-        </span>
-      </span>
-    </div>
+      ))}
+    </h1>
   );
 }
 
-const valueProps = [
-  {
-    icon: ShieldCheck,
-    title: 'Verified listings only',
-    body: 'Every property is matched against its ownership and transaction record before it goes live.',
-  },
-  {
-    icon: Handshake,
-    title: 'A licensed advisor on each deal',
-    body: 'You always know who you are dealing with — name, licence number and track record up front.',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Transparent pricing',
-    body: 'Prices are quoted in Crore and per-square-foot, so you can compare listings at a glance.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Private viewings',
-    body: 'Book a slot with the listing advisor directly from the property page — no call centre.',
-  },
-];
+function SearchBar({ onSearch }: { onSearch: HomeViewProps['onSearch'] }) {
+  const [city, setCity] = useState('All');
+  const [type, setType] = useState('All');
+  const [budget, setBudget] = useState('');
 
-const steps = [
-  { number: '01', title: 'Search', body: 'Filter by city, type, budget and size until the shortlist is yours.' },
-  { number: '02', title: 'Shortlist', body: 'Save the homes you like and let the assigned advisor know you are interested.' },
-  { number: '03', title: 'Visit & close', body: 'Book a private viewing, review the ledger, and complete the paperwork.' },
-];
+  const fields = [
+    {
+      id: 'hero-city',
+      label: 'City',
+      value: city,
+      onChange: setCity,
+      options: [['All', 'Any city'], ['Lahore', 'Lahore'], ['Islamabad', 'Islamabad']],
+    },
+    {
+      id: 'hero-type',
+      label: 'Type',
+      value: type,
+      onChange: setType,
+      options: [['All', 'Any type'], ['House', 'House or villa'], ['Apartment', 'Apartment'], ['Commercial', 'Commercial']],
+    },
+    {
+      id: 'hero-budget',
+      label: 'Budget',
+      value: budget,
+      onChange: setBudget,
+      options: [['', 'Any budget'], ['5', 'Up to 5 Cr'], ['10', 'Up to 10 Cr'], ['20', 'Up to 20 Cr'], ['30', 'Up to 30 Cr']],
+    },
+  ];
 
-const testimonials = [
-  {
-    quote:
-      'I compared four portals before this one. EstateElite was the only place where the advisor’s licence number was right there on the listing.',
-    name: 'Bilal Ahmad',
-    role: 'Bought in DHA Phase 6, Lahore',
-  },
-  {
-    quote:
-      'Listed our Gulberg apartment on a Monday and had three serious viewings by the weekend. The dashboard made it easy to track every inquiry.',
-    name: 'Nadia Qureshi',
-    role: 'Seller, Gulberg III',
-  },
-  {
-    quote:
-      'The per-square-foot pricing saved me hours. I could finally tell which Islamabad listings were actually worth the asking price.',
-    name: 'Usman Tariq',
-    role: 'Investor, Islamabad',
-  },
-];
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSearch(city, type, budget ? Number(budget) * CRORE : null);
+      }}
+      className="rounded-3xl bg-surface p-3 shadow-[var(--shadow-lifted)] grid gap-1 md:grid-cols-[1fr_1fr_1fr_auto] md:items-center"
+    >
+      {fields.map((field) => (
+        <div key={field.id} className="rounded-2xl px-4 py-2.5 transition-colors hover:bg-surface-container-low">
+          <label htmlFor={field.id} className="block text-[13px] text-on-surface-muted">
+            {field.label}
+          </label>
+          <select
+            id={field.id}
+            value={field.value}
+            onChange={(event) => field.onChange(event.target.value)}
+            className="w-full bg-transparent py-1 text-base font-semibold text-on-surface cursor-pointer !bg-[position:right_0_center]"
+          >
+            {field.options.map(([value, label]) => (
+              <option key={value} value={value} className="bg-surface text-on-surface">
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+      ))}
+      <button
+        type="submit"
+        className="flex items-center justify-center gap-2 rounded-2xl bg-primary px-8 py-5 text-base font-semibold text-on-primary transition-colors hover:bg-primary-hover active:scale-[0.98] cursor-pointer"
+      >
+        <Search className="w-5 h-5" aria-hidden="true" />
+        Search
+      </button>
+    </form>
+  );
+}
 
-/* ------------------------------------------------------------------ */
+/** Drag a budget and watch the live listings it reaches. */
+function BudgetExplorer({
+  properties,
+  onSelectProperty,
+  onSearch,
+}: Pick<HomeViewProps, 'properties' | 'onSelectProperty' | 'onSearch'>) {
+  const reduce = useReducedMotion();
+  const [budget, setBudget] = useState(12);
+
+  const within = useMemo(
+    () =>
+      properties
+        .filter((p) => p.priceRaw > 0 && p.priceRaw <= budget * CRORE)
+        .sort((a, b) => b.priceRaw - a.priceRaw),
+    [properties, budget],
+  );
+  const shown = within.slice(0, 4);
+
+  return (
+    <section className="dark relative overflow-hidden bg-cobalt-deep" aria-labelledby="budget-heading">
+      <div
+        className="jali absolute inset-0 text-white/[0.07]"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-[1440px] px-5 md:px-10 py-20 md:py-28 grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="min-w-0 lg:col-span-5">
+          <h2 id="budget-heading" className="text-display-sm md:text-display-md text-white">
+            What does your budget buy?
+          </h2>
+
+          <p className="mt-10 font-display text-[clamp(3.5rem,8vw,6rem)] font-semibold leading-none tracking-[-0.03em] text-white">
+            {budget} <span className="text-[0.5em] text-tile">crore</span>
+          </p>
+
+          <input
+            id="budget-slider"
+            type="range"
+            min={1}
+            max={45}
+            value={budget}
+            onChange={(event) => setBudget(Number(event.target.value))}
+            aria-label="Budget in crore rupees"
+            aria-valuetext={`${budget} crore rupees`}
+            style={{
+              background: `linear-gradient(90deg, var(--color-tile) ${((budget - 1) / 44) * 100}%, rgb(255 255 255 / 0.2) 0)`,
+            }}
+            className="budget-slider mt-8 w-full cursor-pointer"
+          />
+
+          <p className="mt-6 text-body-lg text-on-surface-variant" aria-live="polite">
+            {within.length === 0
+              ? 'Nothing at this price yet. Try a little higher.'
+              : `${within.length} of ${properties.length} live listings are within reach.`}
+          </p>
+
+          <button
+            type="button"
+            onClick={() => onSearch('All', 'All', budget * CRORE)}
+            className="cta mt-8 inline-flex items-center gap-2.5 rounded-2xl bg-white px-7 py-4 text-base font-semibold text-cobalt-deep active:scale-[0.98] cursor-pointer"
+          >
+            See them all
+            <ArrowRight className="w-5 h-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <ul className="min-w-0 lg:col-span-7 grid grid-cols-[minmax(0,1fr)] content-start gap-3 lg:min-h-[31rem]">
+          <AnimatePresence initial={false} mode="popLayout">
+            {shown.map((property) => (
+              <motion.li
+                key={property.id}
+                layout={!reduce}
+                initial={reduce ? false : { opacity: 0, x: 60 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: reduce ? 0 : -40 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 30 }}
+              >
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    markSharedCover(event.currentTarget.querySelector<HTMLElement>('[data-cover]'));
+                    onSelectProperty(property.id);
+                  }}
+                  className="group w-full flex items-center gap-4 sm:gap-6 rounded-3xl bg-[#1d3080] p-3 pr-5 text-left transition-colors hover:bg-[#27409f] cursor-pointer"
+                >
+                  <span data-cover className="block flex-shrink-0 rounded-2xl overflow-hidden">
+                    <SafeImage
+                      src={property.image}
+                      alt=""
+                      fallbackLabel={property.title}
+                      wrapperClassName="w-24 h-20 sm:w-36 sm:h-24"
+                      className="w-full h-full object-cover"
+                    />
+                  </span>
+                  <span className="min-w-0 flex-grow">
+                    <span className="block truncate text-title-md font-semibold text-white">{property.title}</span>
+                    <span className="block truncate text-body-sm text-on-surface-variant">{property.address}</span>
+                  </span>
+                  <span className="font-display text-title-lg font-semibold text-white whitespace-nowrap">
+                    {formatPKRShort(property.priceRaw, property.priceFormatted)}
+                  </span>
+                </button>
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Steps() {
+  const ref = useRef<HTMLOListElement | null>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.55'] });
+  const drawn = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
+
+  return (
+    <section
+      className="mx-auto max-w-[1440px] px-5 md:px-10 py-20 md:py-28 grid gap-12 lg:grid-cols-12"
+      aria-labelledby="steps-heading"
+    >
+      <div className="lg:col-span-5">
+        <h2
+          id="steps-heading"
+          className="lg:sticky lg:top-32 text-display-sm md:text-display-md text-on-surface max-w-md"
+        >
+          From first search to signed papers
+        </h2>
+      </div>
+
+      <ol ref={ref} className="relative lg:col-span-7 space-y-12 md:space-y-16">
+        <span className="absolute left-[23px] top-6 bottom-6 w-0.5 bg-outline-variant" aria-hidden="true" />
+        <motion.span
+          style={{ scaleY: reduce ? 1 : drawn }}
+          className="absolute left-[23px] top-6 bottom-6 w-0.5 origin-top bg-tile"
+          aria-hidden="true"
+        />
+        {steps.map((step) => (
+          <li key={step.title} className="relative flex gap-6 md:gap-10">
+            <motion.svg
+              viewBox="0 0 48 48"
+              initial={reduce ? false : { rotate: -90, scale: 0.5 }}
+              whileInView={{ rotate: 0, scale: 1 }}
+              viewport={{ once: true, margin: '-25% 0px' }}
+              transition={{ duration: 0.8, ease: EASE }}
+              className="w-12 h-12 flex-shrink-0"
+              aria-hidden="true"
+            >
+              <path d="M9 9h30v30H9z" fill="var(--color-cobalt)" />
+              <path d="M24 2.800 45.200 24 24 45.200 2.800 24z" fill="var(--color-cobalt)" />
+              <circle cx="24" cy="24" r="7" fill="var(--color-tile)" />
+            </motion.svg>
+            <div className="pt-1">
+              <h3 className="text-headline-md text-on-surface">{step.title}</h3>
+              <p className="mt-2 text-body-lg text-on-surface-variant max-w-md">{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
 
 export default function HomeView({
   properties,
@@ -124,549 +295,198 @@ export default function HomeView({
   onToggleInterest,
   onSearch,
   onNavigate,
+  isLoading,
+  isDark,
 }: HomeViewProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const reduce = useReducedMotion();
+  const heroRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
-
-  const [selectedCity, setSelectedCity] = useState('Select City');
-  const [selectedType, setSelectedType] = useState('Property Type');
-  const [selectedPrice, setSelectedPrice] = useState('Price Range');
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
 
   const featured = useMemo(() => {
     const premium = properties.filter((p) => p.isPremium || p.priceRaw >= 100_000_000);
     return (premium.length >= 3 ? premium : properties).slice(0, 9);
   }, [properties]);
 
-  const heroImages = useMemo(() => featured.slice(0, 3), [featured]);
+  const cityStats = useMemo(
+    () =>
+      cities.map((city) => {
+        const matches = properties.filter((p) => p.city === city.name);
+        const highest = Math.max(0, ...matches.map((p) => p.priceRaw || 0));
+        return { ...city, count: matches.length, upTo: highest > 0 ? formatPKR(highest) : null };
+      }),
+    [properties],
+  );
 
-  const cityStats = useMemo(() => {
-    const cities: Array<{ name: 'Lahore' | 'Islamabad'; blurb: string }> = [
-      { name: 'Lahore', blurb: 'DHA, Gulberg, Bahria Town' },
-      { name: 'Islamabad', blurb: 'F-7, E-11, Bahria Enclave' },
-    ];
-    return cities.map((city) => {
-      const matches = properties.filter((p) => p.city === city.name);
-      const lowest = matches.reduce(
-        (min, p) => (p.priceRaw > 0 && p.priceRaw < min ? p.priceRaw : min),
-        Number.POSITIVE_INFINITY,
-      );
-      return {
-        ...city,
-        count: matches.length,
-        from: Number.isFinite(lowest) ? formatPKR(lowest) : null,
-        image: matches[0]?.image,
-      };
-    });
-  }, [properties]);
+  const agentById = useMemo(() => new Map(agents.map((agent) => [agent.id, agent])), [agents]);
 
-  const agentById = useMemo(() => {
-    const map = new Map<string, Agent>();
-    agents.forEach((agent) => map.set(agent.id, agent));
-    return map;
-  }, [agents]);
-
-  const scrollTrack = (direction: 'prev' | 'next') => {
+  const scrollTrack = (direction: 1 | -1) => {
     const node = trackRef.current;
-    if (!node) return;
-    const card = node.querySelector<HTMLElement>('[data-card]');
-    const amount = card ? card.offsetWidth + 24 : node.clientWidth * 0.8;
-    node.scrollBy({ left: direction === 'next' ? amount : -amount, behavior: 'smooth' });
+    const card = node?.querySelector<HTMLElement>('[data-card]');
+    if (!node || !card) return;
+    node.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: reduce ? 'auto' : 'smooth' });
   };
 
   return (
-    <div className="overflow-x-hidden">
-      {/* ================= HERO ================= */}
-      <section className="relative aurora isolate">
-        <div className="absolute inset-0 dot-grid pointer-events-none" aria-hidden="true" />
-
-        <div className="relative mx-auto max-w-[1440px] px-5 md:px-10 pt-10 pb-16 md:pt-16 md:pb-24">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            {/* Copy */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 text-center lg:text-left"
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary-container/60 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-on-primary-container">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                {properties.length} verified listings live
-              </span>
-
-              <h1 className="mt-5 text-display-sm md:text-display-lg text-on-surface">
-                Find a home worth
-                <span className="text-gradient"> coming back to</span>
-              </h1>
-
-              <p className="mt-5 text-body-lg text-on-surface-variant max-w-xl mx-auto lg:mx-0">
-                Curated houses, apartments and commercial spaces across Lahore and Islamabad — each one
-                verified, priced transparently and handled by a licensed advisor.
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('Properties')}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-on-primary shadow-[var(--shadow-glow)] transition-all hover:bg-primary-hover active:scale-95 cursor-pointer"
-                >
-                  Browse properties
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('Agents')}
-                  className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-7 py-3.5 text-sm font-bold text-on-surface transition-all hover:border-primary/40 hover:text-primary active:scale-95 cursor-pointer"
-                >
-                  Meet our advisors
-                </button>
-              </div>
-
-              {/* Social proof */}
-              <div className="mt-8 flex items-center justify-center lg:justify-start gap-4">
-                <div className="flex -space-x-3">
-                  {agents.slice(0, 4).map((agent) => (
-                    <SafeImage
-                      key={agent.id}
-                      src={agent.image}
-                      alt=""
-                      wrapperClassName="w-10 h-10 rounded-full ring-2 ring-surface"
-                      className="w-full h-full object-cover"
-                    />
-                  ))}
-                </div>
-                <div className="text-left">
-                  <div className="flex items-center gap-0.5 text-secondary" aria-hidden="true">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <Star key={index} className="w-3.5 h-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-[12px] text-on-surface-variant font-medium mt-1">
-                    Rated 4.9/5 by 2,500+ buyers and sellers
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Image collage */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 relative"
-            >
-              <div className="grid grid-cols-5 grid-rows-6 gap-3 h-[380px] sm:h-[460px]">
-                <div className="col-span-3 row-span-6 rounded-[28px] overflow-hidden shadow-[var(--shadow-lifted)]">
-                  <SafeImage
-                    src={heroImages[0]?.image}
-                    alt={heroImages[0]?.title ?? 'Featured property'}
-                    fallbackLabel={heroImages[0]?.title}
-                    loading="eager"
-                    wrapperClassName="w-full h-full"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="col-span-2 row-span-3 rounded-[24px] overflow-hidden shadow-[var(--shadow-soft)]">
-                  <SafeImage
-                    src={heroImages[1]?.image}
-                    alt={heroImages[1]?.title ?? 'Featured property'}
-                    fallbackLabel={heroImages[1]?.title}
-                    loading="eager"
-                    wrapperClassName="w-full h-full"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="col-span-2 row-span-3 rounded-[24px] overflow-hidden shadow-[var(--shadow-soft)]">
-                  <SafeImage
-                    src={heroImages[2]?.image}
-                    alt={heroImages[2]?.title ?? 'Featured property'}
-                    fallbackLabel={heroImages[2]?.title}
-                    wrapperClassName="w-full h-full"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-
-              {/* Floating price badge */}
-              {heroImages[0] && (
-                <div className="absolute -bottom-5 left-4 sm:left-6 glass-card rounded-2xl px-4 py-3 flex items-center gap-3 animate-float">
-                  <span className="grid place-items-center w-9 h-9 rounded-xl bg-secondary-container text-on-secondary-container flex-shrink-0">
-                    <Building2 className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span>
-                    <span className="block text-[10px] font-bold uppercase tracking-widest text-on-surface-muted">
-                      Featured today
-                    </span>
-                    <span className="block text-sm font-extrabold text-on-surface">
-                      {formatPKR(heroImages[0].priceRaw, heroImages[0].priceFormatted)}
-                    </span>
-                  </span>
-                </div>
-              )}
-            </motion.div>
-          </div>
-
-          {/* ================= SEARCH ================= */}
+    <div>
+      {/* Hero: slides under the fixed header */}
+      <section ref={heroRef} className="relative -mt-[4.75rem] isolate">
+        <DuskScene progress={scrollYProgress} isDark={isDark} />
+        <div className="relative mx-auto max-w-[1440px] px-5 md:px-10 min-h-[46rem] lg:min-h-[max(40rem,calc(100svh-4.5rem))] pt-32 pb-40">
+          <Headline lines={['Come home', 'to the hills.', 'Or the old city.']} />
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-14 md:mt-20"
+            transition={{ duration: 0.7, delay: 0.5, ease: EASE }}
           >
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                onSearch(selectedCity, selectedType, selectedPrice);
-              }}
-              className="surface-card rounded-[28px] md:rounded-full p-2.5 flex flex-col md:flex-row md:items-center gap-2 shadow-[var(--shadow-lifted)]"
+            <p className="mt-6 max-w-md text-[1.125rem] leading-relaxed text-white">
+              Houses, apartments and commercial spaces in Islamabad and Lahore, each with a licensed
+              advisor you can call by name.
+            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('Properties')}
+              className="cta mt-8 inline-flex items-center gap-2.5 rounded-2xl bg-white px-7 py-4 text-base font-semibold text-cobalt-deep active:scale-[0.98] cursor-pointer"
             >
-              {[
-                {
-                  id: 'hero-city',
-                  label: 'City',
-                  icon: MapPin,
-                  value: selectedCity,
-                  onChange: setSelectedCity,
-                  options: ['Select City', 'Lahore', 'Islamabad'],
-                  render: (option: string) => option,
-                },
-                {
-                  id: 'hero-type',
-                  label: 'Property type',
-                  icon: Building2,
-                  value: selectedType,
-                  onChange: setSelectedType,
-                  options: ['Property Type', 'House', 'Apartment', 'Commercial'],
-                  render: (option: string) =>
-                    option === 'House'
-                      ? 'House / Villa'
-                      : option === 'Apartment'
-                        ? 'Apartment'
-                        : option === 'Commercial'
-                          ? 'Commercial space'
-                          : option,
-                },
-                {
-                  id: 'hero-price',
-                  label: 'Budget',
-                  icon: CreditCard,
-                  value: selectedPrice,
-                  onChange: setSelectedPrice,
-                  options: ['Price Range', '50M-100M', '100M-300M', '300M+'],
-                  render: (option: string) =>
-                    option === '50M-100M'
-                      ? 'Up to 10 Cr'
-                      : option === '100M-300M'
-                        ? '10 – 30 Cr'
-                        : option === '300M+'
-                          ? '30 Cr and above'
-                          : option,
-                },
-              ].map(({ id, label, icon: Icon, value, onChange, options, render }, index) => (
-                <div
-                  key={id}
-                  className={`flex-1 flex items-center gap-3 px-4 py-2 min-w-0 ${
-                    index < 2 ? 'md:border-r md:border-outline-variant' : ''
-                  }`}
-                >
-                  <Icon className="w-5 h-5 text-primary flex-shrink-0" aria-hidden="true" />
-                  <div className="flex-1 min-w-0">
-                    <label
-                      htmlFor={id}
-                      className="block text-[10px] font-bold uppercase tracking-widest text-on-surface-muted"
-                    >
-                      {label}
-                    </label>
-                    <select
-                      id={id}
-                      value={value}
-                      onChange={(event) => onChange(event.target.value)}
-                      className="w-full bg-transparent border-none p-0 text-body-md font-semibold text-on-surface focus:outline-none cursor-pointer"
-                    >
-                      {options.map((option) => (
-                        <option key={option} value={option} className="bg-surface text-on-surface">
-                          {render(option)}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              ))}
-
-              <button
-                type="submit"
-                className="flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-sm font-bold text-on-primary transition-all hover:bg-primary-hover active:scale-95 cursor-pointer md:flex-shrink-0"
-              >
-                <Search className="w-4 h-4" aria-hidden="true" />
-                Search
-              </button>
-            </form>
+              {properties.length > 0 ? `Browse ${properties.length} listings` : 'Browse listings'}
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            </button>
           </motion.div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        {/* ================= STATS ================= */}
-        <ScrollReveal>
-          <div className="surface-card rounded-3xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-outline-variant">
-            <StatCounter value={3200} suffix="+" label="Properties listed" icon={Building2} />
-            <StatCounter value={250} suffix="+" label="Licensed advisors" icon={Users} />
-            <StatCounter value={2500} suffix="+" label="Deals closed" icon={Handshake} />
-            <StatCounter value={2} suffix="" label="Cities covered" icon={MapPin} />
-          </div>
-        </ScrollReveal>
-
-        {/* ================= CITIES ================= */}
-        <section className="mt-20" aria-labelledby="cities-heading">
-          <ScrollReveal>
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-primary">Where we operate</p>
-              <h2 id="cities-heading" className="mt-2 text-headline-lg text-on-surface">
-                Two cities, deeply covered
-              </h2>
-              <p className="mt-3 text-body-md text-on-surface-variant">
-                Rather than thin coverage everywhere, we know Lahore and Islamabad street by street.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="mt-8 grid md:grid-cols-2 gap-6">
-            {cityStats.map((city, index) => (
-              <ScrollReveal key={city.name} delay={index * 0.08}>
-                <button
-                  type="button"
-                  onClick={() => onSearch(city.name, 'Property Type', 'Price Range')}
-                  className="group relative w-full h-56 rounded-3xl overflow-hidden text-left cursor-pointer hover-lift"
-                >
-                  <SafeImage
-                    src={city.image}
-                    alt=""
-                    fallbackLabel={city.name}
-                    wrapperClassName="absolute inset-0"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <span
-                    className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
-                    aria-hidden="true"
-                  />
-                  <span className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
-                    <span>
-                      <span className="block text-headline-sm font-extrabold text-white">{city.name}</span>
-                      <span className="block text-[13px] text-white/75 mt-1">{city.blurb}</span>
-                      <span className="mt-3 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-white/90">
-                        {city.count} listings
-                        {city.from && <span className="text-secondary">from {city.from}</span>}
-                      </span>
-                    </span>
-                    <span className="grid place-items-center w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm text-white transition-transform group-hover:translate-x-1">
-                      <ArrowRight className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                  </span>
-                </button>
-              </ScrollReveal>
-            ))}
-          </div>
-        </section>
-
-        {/* ================= FEATURED ================= */}
-        <section className="mt-20" aria-labelledby="featured-heading">
-          <ScrollReveal>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-secondary">
-                  Handpicked this week
-                </p>
-                <h2 id="featured-heading" className="mt-2 text-headline-lg text-on-surface">
-                  Featured properties
-                </h2>
-                <p className="mt-3 text-body-md text-on-surface-variant">
-                  The listings our advisors are getting the most questions about right now.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => scrollTrack('prev')}
-                  aria-label="Previous properties"
-                  className="grid place-items-center w-11 h-11 rounded-full border border-outline-variant bg-surface text-on-surface-variant hover:text-primary hover:border-primary/40 transition-colors active:scale-90 cursor-pointer"
-                >
-                  <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTrack('next')}
-                  aria-label="Next properties"
-                  className="grid place-items-center w-11 h-11 rounded-full border border-outline-variant bg-surface text-on-surface-variant hover:text-primary hover:border-primary/40 transition-colors active:scale-90 cursor-pointer"
-                >
-                  <ChevronRight className="w-5 h-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('Properties')}
-                  className="hidden sm:inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:gap-2.5 transition-all cursor-pointer"
-                >
-                  View all
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {featured.length === 0 ? (
-            <p className="mt-8 surface-card rounded-3xl p-10 text-center text-body-md text-on-surface-variant">
-              No featured listings just yet — check back shortly.
-            </p>
-          ) : (
-            <div
-              ref={trackRef}
-              className="mt-8 flex gap-6 overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-2"
-            >
-              {featured.map((property, index) => (
-                <div
-                  key={property.id}
-                  data-card
-                  className="snap-start flex-shrink-0 w-[calc(100vw-3.5rem)] sm:w-[22rem] lg:w-[24rem]"
-                >
-                  <PropertyCard
-                    property={property}
-                    agent={agentById.get(property.agentId)}
-                    onSelect={onSelectProperty}
-                    onToggleInterest={onToggleInterest}
-                    index={index}
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-
-        {/* ================= VALUE PROPS ================= */}
-        <section className="mt-20" aria-labelledby="why-heading">
-          <ScrollReveal>
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-primary">Why EstateElite</p>
-              <h2 id="why-heading" className="mt-2 text-headline-lg text-on-surface">
-                Property hunting without the guesswork
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {valueProps.map((item, index) => (
-              <ScrollReveal key={item.title} delay={index * 0.06}>
-                <div className="surface-card rounded-3xl p-6 h-full hover-lift">
-                  <span className="grid place-items-center w-12 h-12 rounded-2xl bg-primary-container text-on-primary-container">
-                    <item.icon className="w-5 h-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 text-title-md font-bold text-on-surface">{item.title}</h3>
-                  <p className="mt-2 text-body-sm text-on-surface-variant">{item.body}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </section>
-
-        {/* ================= HOW IT WORKS ================= */}
-        <section className="mt-20" aria-labelledby="steps-heading">
-          <ScrollReveal>
-            <div className="surface-card rounded-[32px] p-8 md:p-12 relative overflow-hidden">
-              <div
-                className="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-primary/10 blur-3xl pointer-events-none"
-                aria-hidden="true"
-              />
-              <div className="relative">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-secondary">
-                  Three simple steps
-                </p>
-                <h2 id="steps-heading" className="mt-2 text-headline-lg text-on-surface max-w-xl">
-                  From first search to signed papers
-                </h2>
-
-                <ol className="mt-10 grid md:grid-cols-3 gap-8">
-                  {steps.map((step) => (
-                    <li key={step.number} className="relative">
-                      <span className="text-display-sm font-extrabold text-primary/15 leading-none">
-                        {step.number}
-                      </span>
-                      <h3 className="mt-2 text-title-lg font-bold text-on-surface">{step.title}</h3>
-                      <p className="mt-2 text-body-sm text-on-surface-variant max-w-xs">{step.body}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </ScrollReveal>
-        </section>
-
-        {/* ================= TESTIMONIALS ================= */}
-        <section className="mt-20" aria-labelledby="testimonials-heading">
-          <ScrollReveal>
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-primary">Client stories</p>
-              <h2 id="testimonials-heading" className="mt-2 text-headline-lg text-on-surface">
-                What buyers and sellers say
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <div className="mt-8 grid md:grid-cols-3 gap-6">
-            {testimonials.map((item, index) => (
-              <ScrollReveal key={item.name} delay={index * 0.08}>
-                <figure className="surface-card rounded-3xl p-7 h-full flex flex-col">
-                  <Quote className="w-7 h-7 text-primary/30" aria-hidden="true" />
-                  <blockquote className="mt-4 text-body-md text-on-surface flex-grow">
-                    {item.quote}
-                  </blockquote>
-                  <figcaption className="mt-6 pt-5 border-t border-outline-variant">
-                    <span className="block text-sm font-bold text-on-surface">{item.name}</span>
-                    <span className="block text-[12px] text-on-surface-muted mt-0.5">{item.role}</span>
-                  </figcaption>
-                </figure>
-              </ScrollReveal>
-            ))}
-          </div>
-        </section>
-
-        {/* ================= CTA ================= */}
-        <ScrollReveal className="mt-20">
-          <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-primary via-primary to-[#1e3a8a] px-8 py-14 md:px-16 md:py-20 text-center">
-            <div
-              className="absolute -top-20 -left-10 w-72 h-72 rounded-full bg-white/10 blur-3xl"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute -bottom-24 -right-10 w-80 h-80 rounded-full bg-gold/25 blur-3xl"
-              aria-hidden="true"
-            />
-            <div className="relative">
-              <h2 className="text-headline-lg md:text-display-sm font-extrabold text-white max-w-2xl mx-auto">
-                Have a property to list?
-              </h2>
-              <p className="mt-4 text-body-lg text-white/80 max-w-xl mx-auto">
-                Create an account, add your listing in under two minutes, and let verified buyers come to
-                you.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('Login')}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-bold text-primary transition-all hover:bg-white/90 active:scale-95 cursor-pointer"
-                >
-                  List your property
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('Agents')}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/35 px-8 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10 active:scale-95 cursor-pointer"
-                >
-                  Talk to an advisor
-                </button>
-              </div>
-            </div>
-          </div>
-        </ScrollReveal>
+      <div className="relative z-10 mx-auto max-w-[1240px] px-5 md:px-10 -mt-5 md:-mt-14">
+        <SearchBar onSearch={onSearch} />
       </div>
+
+      {/* Featured */}
+      <section className="py-20 md:py-28 overflow-hidden" aria-labelledby="featured-heading">
+        <div className="mx-auto max-w-[1440px] px-5 md:px-10 flex flex-wrap items-end justify-between gap-5">
+          <h2 id="featured-heading" className="text-display-sm md:text-display-md text-on-surface">
+            Featured this week
+          </h2>
+          <div className="flex items-center gap-2">
+            {([-1, 1] as const).map((direction) => (
+              <button
+                key={direction}
+                type="button"
+                onClick={() => scrollTrack(direction)}
+                aria-label={direction === 1 ? 'Next properties' : 'Previous properties'}
+                className="grid place-items-center w-12 h-12 rounded-full bg-surface-container text-on-surface transition-colors hover:bg-primary hover:text-on-primary active:scale-90 cursor-pointer"
+              >
+                {direction === 1 ? (
+                  <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                ) : (
+                  <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {!isLoading && featured.length === 0 ? (
+          <p className="mx-auto max-w-[1440px] px-5 md:px-10 mt-10 text-body-lg text-on-surface-variant">
+            No featured listings yet. New homes will show up here.
+          </p>
+        ) : (
+          <div
+            ref={trackRef}
+            className="track mt-10 flex gap-6 overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-2"
+          >
+            {isLoading
+              ? [0, 1, 2, 3].map((key) => (
+                  <div key={key} className="flex-shrink-0 w-[82vw] sm:w-[24rem]">
+                    <PropertyCardSkeleton />
+                  </div>
+                ))
+              : featured.map((property, index) => (
+                  <div key={property.id} data-card className="snap-start flex-shrink-0 w-[82vw] sm:w-[24rem]">
+                    <PropertyCard
+                      property={property}
+                      agent={agentById.get(property.agentId)}
+                      onSelect={onSelectProperty}
+                      onToggleInterest={onToggleInterest}
+                      index={index}
+                    />
+                  </div>
+                ))}
+          </div>
+        )}
+      </section>
+
+      <BudgetExplorer properties={properties} onSelectProperty={onSelectProperty} onSearch={onSearch} />
+
+      <Steps />
+
+      {/* Cities: the hovered panel widens */}
+      <section className="mx-auto max-w-[1440px] px-5 md:px-10" aria-labelledby="cities-heading">
+        <h2 id="cities-heading" className="text-display-sm md:text-display-md text-on-surface">
+          Pick your city
+        </h2>
+        <ScrollReveal className="mt-10 flex flex-col md:flex-row gap-5 md:h-[27rem]">
+          {cityStats.map((city) => (
+            <button
+              key={city.name}
+              type="button"
+              onClick={() => onSearch(city.name, 'All', null)}
+              className="group relative h-80 md:h-auto md:basis-0 md:grow overflow-hidden rounded-[2rem] text-left transition-[flex-grow] duration-700 ease-out-soft md:hover:grow-[1.45] md:focus-visible:grow-[1.45] cursor-pointer"
+            >
+              <CityArt
+                city={city.name}
+                className="absolute inset-0 w-full h-full transition-transform duration-700 ease-out-soft group-hover:scale-105"
+              />
+              <span
+                className={`absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-8 pt-6 ${
+                  city.name === 'Lahore' ? 'bg-[#7d2616]' : 'bg-[#07545d]'
+                }`}
+              >
+                <span>
+                  <span className="block font-display text-headline-lg font-semibold text-white">{city.name}</span>
+                  <span className="block text-body-md text-white/90">
+                    {city.count > 0
+                      ? `${city.count} listings${city.upTo ? `, up to ${city.upTo}` : ''}`
+                      : city.blurb}
+                  </span>
+                </span>
+                <ArrowRight
+                  className="w-7 h-7 mb-1 text-white flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </button>
+          ))}
+        </ScrollReveal>
+      </section>
+
+      {/* List a property */}
+      <section className="relative mt-20 md:mt-28 overflow-hidden bg-[#0b6c77]">
+        <div className="jali absolute inset-0 text-white/10" aria-hidden="true" />
+        <ScrollReveal className="relative mx-auto max-w-[1440px] px-5 md:px-10 py-20 md:py-28 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+          <div>
+            <h2 className="text-display-sm md:text-display-lg text-white max-w-2xl">Have a property to sell?</h2>
+            <p className="mt-5 text-body-lg text-white max-w-lg">
+              Create an account, add your listing, and follow every inquiry from your dashboard.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('Login')}
+              className="cta inline-flex items-center gap-2.5 rounded-2xl bg-white px-7 py-4 text-base font-semibold text-[#07545d] active:scale-[0.98] cursor-pointer"
+            >
+              List your property
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('Agents')}
+              className="rounded-2xl border border-white/60 px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+            >
+              Talk to an advisor
+            </button>
+          </div>
+        </ScrollReveal>
+      </section>
     </div>
   );
 }

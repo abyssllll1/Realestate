@@ -192,7 +192,7 @@ export default function PropertyDetailView({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-full border border-outline-variant px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full border border-outline-variant px-4 py-2 text-[13px] font-bold text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Back to listings
@@ -200,7 +200,7 @@ export default function PropertyDetailView({
 
         <nav
           aria-label="Breadcrumb"
-          className="hidden md:flex items-center gap-2 text-[12px] text-on-surface-muted"
+          className="hidden md:flex items-center gap-2 text-[13px] text-on-surface-muted"
         >
           <span>Properties</span>
           <span aria-hidden="true">/</span>
@@ -212,27 +212,33 @@ export default function PropertyDetailView({
 
       <div className="grid lg:grid-cols-3 gap-8">
         {/* ---------------- Main column ---------------- */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Gallery */}
-          <ScrollReveal>
+        <div className="min-w-0 lg:col-span-2 space-y-6">
+          {/* Gallery: not revealed on scroll, it receives the shared cover transition */}
+          <div>
             <div className="space-y-3">
-              <div className="relative rounded-[28px] overflow-hidden">
+              <div className="relative rounded-3xl overflow-hidden [view-transition-name:property-cover]">
                 <SafeImage
                   src={gallery[activeImage]}
                   alt={property.title}
-                  fallbackLabel={property.title}
+                  fallbackLabel={activeImage === 0 ? property.title : gallery[activeImage]}
                   loading="eager"
-                  wrapperClassName="h-[300px] sm:h-[420px] lg:h-[480px] w-full"
+                  wrapperClassName="h-[300px] sm:h-[420px] lg:h-[540px] w-full"
                   className="w-full h-full object-cover"
                 />
 
+                {activeImage > 0 && (
+                  <span className="absolute bottom-5 left-5 rounded-full bg-black/65 px-3.5 py-1.5 text-[13px] font-semibold text-white">
+                    Another listing in {property.city}
+                  </span>
+                )}
+
                 <div className="absolute top-5 left-5 flex flex-wrap gap-2">
                   {property.isPremium && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-on-secondary shadow-lg">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1.5 text-[13px] font-bold text-on-secondary shadow-lg">
                       <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Premium
                     </span>
                   )}
-                  <span className="rounded-full bg-black/55 backdrop-blur-sm px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white">
+                  <span className="rounded-full bg-black/55 backdrop-blur-sm px-3.5 py-1.5 text-[13px] font-bold text-white">
                     {property.type}
                   </span>
                 </div>
@@ -241,7 +247,7 @@ export default function PropertyDetailView({
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-sm px-3.5 py-2 text-[11px] font-bold text-white transition-colors hover:bg-black/75 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-sm px-3.5 py-2 text-[13px] font-bold text-white transition-colors hover:bg-black/75 cursor-pointer"
                   >
                     <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                     {shareLabel}
@@ -250,7 +256,7 @@ export default function PropertyDetailView({
                     type="button"
                     onClick={() => onToggleInterest(property.id)}
                     aria-pressed={!!property.hasUserShowedInterest}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-bold backdrop-blur-sm transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-bold backdrop-blur-sm transition-colors cursor-pointer ${
                       property.hasUserShowedInterest
                         ? 'bg-error text-white'
                         : 'bg-black/55 text-white hover:bg-black/75'
@@ -282,6 +288,7 @@ export default function PropertyDetailView({
                     >
                       <SafeImage
                         src={image}
+                        fallbackLabel={index === 0 ? property.title : image}
                         alt=""
                         wrapperClassName="h-20 w-full"
                         className="w-full h-full object-cover"
@@ -291,14 +298,14 @@ export default function PropertyDetailView({
                 </div>
               )}
             </div>
-          </ScrollReveal>
+          </div>
 
           {/* Headline block */}
           <ScrollReveal delay={0.05}>
             <div className="surface-card rounded-3xl p-6 md:p-8">
               <div className="flex flex-wrap items-start justify-between gap-5">
                 <div className="min-w-0">
-                  <h1 className="text-headline-md md:text-headline-lg text-on-surface">{property.title}</h1>
+                  <h1 className="text-headline-md md:text-display-sm text-on-surface">{property.title}</h1>
                   <p className="mt-2 flex items-center gap-2 text-body-md text-on-surface-variant">
                     <MapPin className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
                     {property.address}
@@ -306,8 +313,8 @@ export default function PropertyDetailView({
                 </div>
 
                 <div className="text-right">
-                  <p className="text-headline-sm font-extrabold text-primary">{price}</p>
-                  {perSqft && <p className="text-[12px] text-on-surface-muted mt-1">{perSqft}</p>}
+                  <p className="text-headline-sm font-bold text-primary">{price}</p>
+                  {perSqft && <p className="text-[13px] text-on-surface-muted mt-1">{perSqft}</p>}
                 </div>
               </div>
 
@@ -318,7 +325,7 @@ export default function PropertyDetailView({
                     className="rounded-2xl bg-surface-container-low border border-outline-variant p-4"
                   >
                     <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
-                    <dt className="mt-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-muted">
+                    <dt className="mt-3 text-[13px] font-bold text-on-surface-muted">
                       {label}
                     </dt>
                     <dd className="mt-1 text-title-md font-bold text-on-surface">{value}</dd>
@@ -327,11 +334,11 @@ export default function PropertyDetailView({
               </dl>
 
               <div className="mt-6 flex flex-wrap items-center gap-4 pt-6 border-t border-outline-variant">
-                <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-success">
+                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-success">
                   <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                   Ownership verified
                 </span>
-                <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-on-surface-variant">
+                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-on-surface-variant">
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
@@ -424,7 +431,7 @@ export default function PropertyDetailView({
                         <table className="w-full text-left border-collapse">
                           <caption className="sr-only">Recorded transactions</caption>
                           <thead>
-                            <tr className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted">
+                            <tr className="text-[13px] font-bold text-on-surface-muted">
                               <th scope="col" className="pb-3 pr-4">ID</th>
                               <th scope="col" className="pb-3 pr-4">Buyer</th>
                               <th scope="col" className="pb-3 pr-4">Seller</th>
@@ -445,7 +452,7 @@ export default function PropertyDetailView({
                                 </td>
                                 <td className="py-3.5 text-right">
                                   <span
-                                    className={`inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                                    className={`inline-block rounded-full px-3 py-1 text-[13px] font-bold ${
                                       record.status === 'Sold'
                                         ? 'bg-success-container text-on-success-container'
                                         : record.status === 'Pending'
@@ -470,21 +477,22 @@ export default function PropertyDetailView({
         </div>
 
         {/* ---------------- Sidebar ---------------- */}
-        <div className="lg:col-span-1">
+        <div className="min-w-0 lg:col-span-1">
           <div className="space-y-6 lg:sticky lg:top-24">
             {/* Agent */}
             {agent && (
               <ScrollReveal delay={0.05}>
                 <div className="surface-card rounded-3xl p-6">
-                  <h2 className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted">
+                  <h2 className="text-[13px] font-bold text-on-surface-muted">
                     Listing advisor
                   </h2>
 
                   <div className="mt-4 flex items-center gap-4">
-                    <span className="grid place-items-center w-16 h-16 rounded-2xl bg-primary-container text-on-primary-container text-lg font-extrabold overflow-hidden flex-shrink-0">
+                    <span className="grid place-items-center w-16 h-16 rounded-2xl bg-primary-container text-on-primary-container text-lg font-bold overflow-hidden flex-shrink-0">
                       {agent.image ? (
                         <SafeImage
                           src={agent.image}
+                          fallback={<span className="absolute inset-0 grid place-items-center">{initialsOf(agent.name)}</span>}
                           alt=""
                           wrapperClassName="w-16 h-16"
                           className="w-full h-full object-cover"
@@ -495,7 +503,7 @@ export default function PropertyDetailView({
                     </span>
                     <div className="min-w-0">
                       <p className="text-title-lg font-bold text-on-surface truncate">{agent.name}</p>
-                      <span className="mt-1 inline-block rounded-full bg-surface-container px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+                      <span className="mt-1 inline-block rounded-full bg-surface-container px-2.5 py-0.5 text-[13px] font-bold text-on-surface-variant">
                         Licence {agent.license}
                       </span>
                     </div>
@@ -520,7 +528,7 @@ export default function PropertyDetailView({
                     <button
                       type="button"
                       onClick={() => setIsChatOpen(true)}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-[11px] font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-[13px] font-bold text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
                     >
                       <MessageSquare className="w-4 h-4" aria-hidden="true" />
                       Message advisor
@@ -528,7 +536,7 @@ export default function PropertyDetailView({
                     <button
                       type="button"
                       onClick={() => onToggleInterest(property.id)}
-                      className={`inline-flex items-center justify-center gap-2 rounded-full border py-3.5 text-[11px] font-bold uppercase tracking-widest transition-colors cursor-pointer ${
+                      className={`inline-flex items-center justify-center gap-2 rounded-full border py-3.5 text-[13px] font-bold transition-colors cursor-pointer ${
                         property.hasUserShowedInterest
                           ? 'border-error/40 bg-error-container text-on-error-container'
                           : 'border-outline-variant text-on-surface-variant hover:border-primary/40 hover:text-primary'
@@ -563,7 +571,7 @@ export default function PropertyDetailView({
                     <button
                       type="button"
                       onClick={() => setIsScheduled(false)}
-                      className="mt-3 text-[11px] font-bold uppercase tracking-widest text-on-success-container underline cursor-pointer"
+                      className="mt-3 text-[13px] font-bold text-on-success-container underline cursor-pointer"
                     >
                       Change slot
                     </button>
@@ -573,7 +581,7 @@ export default function PropertyDetailView({
                     <div>
                       <label
                         htmlFor="viewing-date"
-                        className="block text-[10px] font-bold uppercase tracking-widest text-on-surface-muted mb-2"
+                        className="block text-[13px] font-bold text-on-surface-muted mb-2"
                       >
                         Preferred date
                       </label>
@@ -589,7 +597,7 @@ export default function PropertyDetailView({
                     </div>
 
                     <div>
-                      <span className="block text-[10px] font-bold uppercase tracking-widest text-on-surface-muted mb-2">
+                      <span className="block text-[13px] font-bold text-on-surface-muted mb-2">
                         Preferred time
                       </span>
                       <div className="grid grid-cols-2 gap-2">
@@ -613,7 +621,7 @@ export default function PropertyDetailView({
 
                     <button
                       type="submit"
-                      className="w-full rounded-full bg-primary py-3.5 text-[11px] font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
+                      className="w-full rounded-full bg-primary py-3.5 text-[13px] font-bold text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
                     >
                       Request viewing
                     </button>
@@ -626,7 +634,7 @@ export default function PropertyDetailView({
             <ScrollReveal delay={0.15}>
               <div className="surface-card rounded-3xl p-6">
                 <h2 className="text-title-md font-bold text-on-surface">Affordability estimate</h2>
-                <p className="mt-1 text-[12px] text-on-surface-muted">
+                <p className="mt-1 text-[13px] text-on-surface-muted">
                   Indicative only, at 16% a year. Your bank's terms will differ.
                 </p>
 
@@ -635,7 +643,7 @@ export default function PropertyDetailView({
                     <div className="flex items-baseline justify-between mb-2">
                       <label
                         htmlFor="down-payment"
-                        className="text-[10px] font-bold uppercase tracking-widest text-on-surface-muted"
+                        className="text-[13px] font-bold text-on-surface-muted"
                       >
                         Down payment
                       </label>
@@ -659,7 +667,7 @@ export default function PropertyDetailView({
                     <div className="flex items-baseline justify-between mb-2">
                       <label
                         htmlFor="tenure"
-                        className="text-[10px] font-bold uppercase tracking-widest text-on-surface-muted"
+                        className="text-[13px] font-bold text-on-surface-muted"
                       >
                         Tenure
                       </label>
@@ -681,10 +689,10 @@ export default function PropertyDetailView({
                 </div>
 
                 <div className="mt-5 rounded-2xl bg-primary-container p-4 flex items-baseline justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-on-primary-container">
+                  <span className="text-[13px] font-bold text-on-primary-container">
                     Per month
                   </span>
-                  <span className="text-title-lg font-extrabold text-on-primary-container tabular-nums">
+                  <span className="text-title-lg font-bold text-on-primary-container tabular-nums">
                     {formatPKR(Math.round(monthly))}
                   </span>
                 </div>
@@ -744,7 +752,7 @@ export default function PropertyDetailView({
             >
               <header className="flex items-center justify-between gap-3 px-5 py-4 border-b border-outline-variant">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="grid place-items-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container text-xs font-extrabold overflow-hidden flex-shrink-0">
+                  <span className="grid place-items-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container text-xs font-bold overflow-hidden flex-shrink-0">
                     {agent?.image ? (
                       <SafeImage
                         src={agent.image}
@@ -760,7 +768,7 @@ export default function PropertyDetailView({
                     <span className="block text-sm font-bold text-on-surface truncate">
                       {agent?.name ?? 'Listing advisor'}
                     </span>
-                    <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-success">
+                    <span className="flex items-center gap-1.5 text-[13px] font-bold text-success">
                       <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
                       Online
                     </span>
@@ -792,7 +800,7 @@ export default function PropertyDetailView({
                     >
                       {item.text}
                     </div>
-                    <span className="mt-1 px-1 text-[10px] font-bold uppercase tracking-wider text-on-surface-muted">
+                    <span className="mt-1 px-1 text-[13px] font-bold text-on-surface-muted">
                       {item.time}
                     </span>
                   </div>

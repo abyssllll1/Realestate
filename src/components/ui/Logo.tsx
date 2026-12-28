@@ -10,24 +10,22 @@ export default function Logo({ onClick, className = '', compact = false }: LogoP
 
   return (
     <Element
-      {...(onClick ? { onClick, type: 'button' as const, 'aria-label': 'EstateElite — go to home' } : {})}
+      {...(onClick ? { onClick, type: 'button' as const, 'aria-label': 'EstateElite, go to home' } : {})}
       className={`group flex items-center gap-2.5 select-none ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
-      <span className="relative grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary-hover shadow-[0_6px_16px_-6px] shadow-primary/70 transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
-        <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
-          <path d="M12 3.5 3.75 10v10.5h5.5v-5.75h5.5v5.75h5.5V10z" fill="white" />
-        </svg>
-        <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-gold ring-2 ring-surface" />
-      </span>
-
+      {/* Eight-point tile star with a doorway cut into it */}
+      <svg viewBox="0 0 40 40" className="w-10 h-10" aria-hidden="true">
+        <g className="origin-center transition-transform duration-500 ease-out-soft group-hover:rotate-45">
+          <path d="M7 7h26v26H7z" className="fill-cobalt dark:fill-tile" />
+          <path d="M20 1.600 38.400 20 20 38.400 1.600 20z" fill="#2fb5b8" />
+          <path d="M12.400 9.200 20 1.600l7.600 5.400H33v5.400L38.400 20 33 27.600V33h-5.400L20 38.400 12.400 33H7v-5.400L1.600 20 7 12.400V7h5.400z" className="fill-cobalt dark:fill-tile" />
+        </g>
+        <path d="M13 29V19q0-5 7-9.500 7 4.500 7 9.500v10z" fill="#fff" />
+        <path d="M17 29v-8q0-2.500 3-4.500 3 2 3 4.500v8z" className="fill-cobalt dark:fill-tile" />
+      </svg>
       {!compact && (
-        <span className="flex flex-col items-start leading-none">
-          <span className="font-extrabold text-xl tracking-tight text-on-surface">
-            Estate<span className="text-primary">Elite</span>
-          </span>
-          <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-on-surface-muted mt-0.5">
-            Pakistan
-          </span>
+        <span className="font-display text-[1.45rem] font-bold leading-none tracking-tight text-on-surface">
+          EstateElite
         </span>
       )}
     </Element>

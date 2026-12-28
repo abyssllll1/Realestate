@@ -22,6 +22,8 @@ interface PropertiesViewProps {
   onToggleInterest: (propertyId: string) => void;
   initialCity?: string;
   initialType?: string;
+  /** Upper price bound in PKR carried over from the home page. */
+  initialMaxPrice?: number | null;
   isLoading?: boolean;
 }
 
@@ -49,6 +51,7 @@ export default function PropertiesView({
   onToggleInterest,
   initialCity,
   initialType,
+  initialMaxPrice,
   isLoading = false,
 }: PropertiesViewProps) {
   const [query, setQuery] = useState('');
@@ -60,7 +63,9 @@ export default function PropertiesView({
       ? initialType
       : 'All',
   );
-  const [maxPrice, setMaxPrice] = useState(MAX_PRICE_M);
+  const [maxPrice, setMaxPrice] = useState(() =>
+    initialMaxPrice ? Math.min(MAX_PRICE_M, Math.max(10, initialMaxPrice / 1_000_000)) : MAX_PRICE_M,
+  );
   const [minBeds, setMinBeds] = useState(0);
   const [premiumOnly, setPremiumOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortKey>('newest');
@@ -132,6 +137,12 @@ export default function PropertiesView({
     [filtered, page],
   );
 
+  // Bring the first result back into view when the page changes.
+  const goToPage = (next: number) => {
+    setPage(next);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
   const activeChips = [
     cityFilter !== 'All' && { label: cityFilter, clear: () => setCityFilter('All') },
     typeFilter !== 'All' && { label: typeFilter, clear: () => setTypeFilter('All') },
@@ -148,7 +159,7 @@ export default function PropertiesView({
     <div className="space-y-7">
       {/* City */}
       <fieldset>
-        <legend className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted mb-3">
+        <legend className="text-[13px] font-bold text-on-surface-muted mb-3">
           City
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -175,7 +186,7 @@ export default function PropertiesView({
 
       {/* Type */}
       <fieldset>
-        <legend className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted mb-3">
+        <legend className="text-[13px] font-bold text-on-surface-muted mb-3">
           Property type
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -202,7 +213,7 @@ export default function PropertiesView({
 
       {/* Beds */}
       <fieldset>
-        <legend className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted mb-3">
+        <legend className="text-[13px] font-bold text-on-surface-muted mb-3">
           Minimum bedrooms
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -232,7 +243,7 @@ export default function PropertiesView({
         <div className="flex items-baseline justify-between mb-3">
           <label
             htmlFor="price-range"
-            className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted"
+            className="text-[13px] font-bold text-on-surface-muted"
           >
             Max budget
           </label>
@@ -253,7 +264,7 @@ export default function PropertiesView({
           }}
           className="w-full cursor-pointer"
         />
-        <div className="flex justify-between mt-2 text-[10px] font-bold uppercase tracking-wider text-on-surface-muted">
+        <div className="flex justify-between mt-2 text-[13px] font-bold text-on-surface-muted">
           <span>1 Cr</span>
           <span>45 Cr</span>
         </div>
@@ -279,7 +290,7 @@ export default function PropertiesView({
       <button
         type="button"
         onClick={clearAllFilters}
-        className="w-full rounded-full border border-outline-variant py-3 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary cursor-pointer"
+        className="w-full rounded-full border border-outline-variant py-3 text-[13px] font-bold text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary cursor-pointer"
       >
         Reset filters
       </button>
@@ -290,13 +301,13 @@ export default function PropertiesView({
     <div className="mx-auto max-w-[1440px] px-5 md:px-10 pt-6 pb-12">
       {/* Header */}
       <header className="mb-7">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-on-surface-muted">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-on-surface-muted">
           <span>Home</span>
           <ChevronRight className="w-3 h-3" aria-hidden="true" />
           <span className="font-semibold text-primary">Properties</span>
         </nav>
 
-        <h1 className="mt-3 text-display-sm text-on-surface">Browse properties</h1>
+        <h1 className="mt-3 text-display-sm md:text-display-md text-on-surface">Homes and spaces for sale</h1>
         <p className="mt-2 text-body-md text-on-surface-variant">
           {isLoading
             ? 'Loading listings…'
@@ -374,7 +385,7 @@ export default function PropertiesView({
             <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
             Filters
             {activeChips.length > 0 && (
-              <span className="grid place-items-center min-w-5 h-5 rounded-full bg-primary px-1.5 text-[10px] font-bold text-on-primary">
+              <span className="grid place-items-center min-w-5 h-5 rounded-full bg-primary px-1.5 text-[13px] font-bold text-on-primary">
                 {activeChips.length}
               </span>
             )}
@@ -388,7 +399,7 @@ export default function PropertiesView({
           {activeChips.map((chip) => (
             <span
               key={chip.label}
-              className="inline-flex items-center gap-2 rounded-full bg-primary-container px-3.5 py-1.5 text-[12px] font-semibold text-on-primary-container"
+              className="inline-flex items-center gap-2 rounded-full bg-primary-container px-3.5 py-1.5 text-[13px] font-semibold text-on-primary-container"
             >
               {chip.label}
               <button
@@ -404,7 +415,7 @@ export default function PropertiesView({
           <button
             type="button"
             onClick={clearAllFilters}
-            className="text-[11px] font-bold uppercase tracking-widest text-primary hover:underline cursor-pointer ml-1"
+            className="text-[13px] font-bold text-primary hover:underline cursor-pointer ml-1"
           >
             Clear all
           </button>
@@ -414,8 +425,8 @@ export default function PropertiesView({
       <div className="flex gap-8">
         {/* Desktop sidebar */}
         <aside className="hidden md:block w-72 flex-shrink-0">
-          <div className="surface-card rounded-3xl p-6 sticky top-24">
-            <h2 className="text-title-md font-bold text-on-surface mb-6">Refine</h2>
+          <div className="pr-2 sticky top-24">
+            <h2 className="text-title-lg font-bold text-on-surface mb-6">Refine</h2>
             {filterPanel}
           </div>
         </aside>
@@ -436,7 +447,7 @@ export default function PropertiesView({
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="mt-6 rounded-full bg-primary px-6 py-3 text-[11px] font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-hover cursor-pointer"
+                className="mt-6 rounded-full bg-primary px-6 py-3 text-[13px] font-bold text-on-primary transition-colors hover:bg-primary-hover cursor-pointer"
               >
                 Reset filters
               </button>
@@ -445,8 +456,8 @@ export default function PropertiesView({
             <div
               className={
                 layout === 'grid'
-                  ? 'grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-6'
-                  : 'flex flex-col gap-5'
+                  ? 'grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10'
+                  : 'flex flex-col gap-8'
               }
             >
               {paginated.map((property, index) => (
@@ -469,7 +480,7 @@ export default function PropertiesView({
               <button
                 type="button"
                 disabled={page === 1}
-                onClick={() => setPage((current) => Math.max(1, current - 1))}
+                onClick={() => goToPage(Math.max(1, page - 1))}
                 aria-label="Previous page"
                 className="grid place-items-center w-10 h-10 rounded-full border border-outline-variant text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
@@ -483,7 +494,7 @@ export default function PropertiesView({
                   <button
                     key={pageNumber}
                     type="button"
-                    onClick={() => setPage(pageNumber)}
+                    onClick={() => goToPage(pageNumber)}
                     aria-current={isCurrent ? 'page' : undefined}
                     aria-label={`Page ${pageNumber}`}
                     className={`w-10 h-10 rounded-full text-sm font-bold transition-all cursor-pointer ${
@@ -500,7 +511,7 @@ export default function PropertiesView({
               <button
                 type="button"
                 disabled={page === totalPages}
-                onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
+                onClick={() => goToPage(Math.min(totalPages, page + 1))}
                 aria-label="Next page"
                 className="grid place-items-center w-10 h-10 rounded-full border border-outline-variant text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
@@ -550,7 +561,7 @@ export default function PropertiesView({
               <button
                 type="button"
                 onClick={() => setIsFilterDrawerOpen(false)}
-                className="mt-6 w-full rounded-full bg-primary py-3.5 text-[11px] font-bold uppercase tracking-widest text-on-primary cursor-pointer"
+                className="mt-6 w-full rounded-full bg-primary py-3.5 text-[13px] font-bold text-on-primary cursor-pointer"
               >
                 Show {filtered.length} {filtered.length === 1 ? 'result' : 'results'}
               </button>

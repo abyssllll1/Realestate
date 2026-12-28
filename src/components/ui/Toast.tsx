@@ -61,7 +61,7 @@ export default function ToastStack({ toasts, onDismiss }: ToastStackProps) {
               </span>
 
               <div className="min-w-0 flex-1">
-                <p className={`text-[10px] font-extrabold uppercase tracking-widest ${accent}`}>{title}</p>
+                <p className={`text-[13px] font-bold   ${accent}`}>{title}</p>
                 <p className="text-body-sm text-on-surface mt-0.5 leading-snug">{toast.text}</p>
               </div>
 

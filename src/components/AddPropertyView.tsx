@@ -87,7 +87,7 @@ export default function AddPropertyView({
           <span className="text-primary font-semibold text-body-sm">Add New Property</span>
         </nav>
         
-        <h1 className="font-sans text-display-lg font-bold text-on-surface mb-2">Publish Elite Listing</h1>
+        <h1 className="font-sans text-display-sm font-bold text-on-surface mb-2">Add a property</h1>
         <p className="text-on-surface-variant text-body-lg">Design custom portfolio records for immediate active buyer inquiries.</p>
       </header>
 
@@ -98,7 +98,7 @@ export default function AddPropertyView({
         <form onSubmit={handleSubmitForm} className="space-y-6">
           {/* Property Name */}
           <div className="space-y-1.5 relative">
-            <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">PROPERTY TITLE</label>
+            <label className="text-[13px] text-on-surface-variant font-bold block">Title</label>
             <input
               type="text"
               required
@@ -115,7 +115,7 @@ export default function AddPropertyView({
 
           {/* Location Address */}
           <div className="space-y-1.5 relative">
-            <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">PHYSICAL ADDRESS</label>
+            <label className="text-[13px] text-on-surface-variant font-bold block">Address</label>
             <input
               type="text"
               required
@@ -133,7 +133,7 @@ export default function AddPropertyView({
           {/* Group: City, Property Type, Price */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">CITY</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">City</label>
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value as CityName)}
@@ -145,7 +145,7 @@ export default function AddPropertyView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">PROPERTY TYPE</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Type</label>
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as PropertyType)}
@@ -158,7 +158,7 @@ export default function AddPropertyView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">PRICE (PKR RAW)</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Price (PKR)</label>
               <input
                 type="number"
                 required
@@ -177,7 +177,7 @@ export default function AddPropertyView({
           {/* Metric Stats Bedroom, Bathroom, Area SqFt */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">BEDROOMS count</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Bedrooms</label>
               <input
                 type="number"
                 min="0"
@@ -188,7 +188,7 @@ export default function AddPropertyView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">BATHROOMS count</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Bathrooms</label>
               <input
                 type="number"
                 min="0"
@@ -199,7 +199,7 @@ export default function AddPropertyView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">TOTAL AREA (SQFT)</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Area (sqft)</label>
               <input
                 type="number"
                 min="100"
@@ -213,7 +213,7 @@ export default function AddPropertyView({
           {/* Custom image URL with layout card helpers */}
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">COVER IMAGE URL</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Cover image URL</label>
               <input
                 type="text"
                 value={image}
@@ -225,7 +225,7 @@ export default function AddPropertyView({
 
             {/* Quick preset selector */}
             <div className="space-y-2">
-              <span className="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase block">CHOOSE FROM REAL PRESET SCHEMES</span>
+              <span className="text-[13px] text-on-surface-variant font-bold block">Or pick a sample photo</span>
               <div className="grid grid-cols-4 gap-3">
                 {presetImages.map((pUrl, idx) => (
                   <div
@@ -250,7 +250,7 @@ export default function AddPropertyView({
           {/* Dropdown Designated Premium Broker selection */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">ASSIGN SPECIFIC ADVISOR</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Advisor</label>
               <select
                 value={agentId}
                 onChange={(e) => setAgentId(e.target.value)}
@@ -283,13 +283,13 @@ export default function AddPropertyView({
             <button
               onClick={onCancel}
               type="button"
-              className="border border-outline-variant hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-bold py-3 px-8 rounded-full cursor-pointer transition-colors text-xs uppercase tracking-widest"
+              className="border border-outline-variant hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-bold py-3 px-8 rounded-full cursor-pointer transition-colors text-xs "
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="bg-primary hover:bg-primary/95 text-on-primary font-bold py-3 px-8 rounded-full cursor-pointer shadow-lg shadow-primary/10 transition-transform active:scale-95 text-xs uppercase tracking-widest"
+              className="bg-primary hover:bg-primary/95 text-on-primary font-bold py-3 px-8 rounded-full cursor-pointer shadow-lg shadow-primary/10 transition-transform active:scale-95 text-xs "
             >
               Publish Portfolio
             </button>

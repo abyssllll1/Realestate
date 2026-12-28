@@ -127,7 +127,7 @@ function ProfileImageUploader({
               referrerPolicy="no-referrer"
             />
           ) : (
-            <span className="text-lg font-extrabold text-primary">{initials}</span>
+            <span className="text-lg font-bold text-primary">{initials}</span>
           )}
 
           <span className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity grid place-items-center">
@@ -141,7 +141,7 @@ function ProfileImageUploader({
         </span>
 
         {isUploading && (
-          <span className="absolute inset-0 grid place-items-center rounded-full bg-surface/80 text-[9px] font-bold uppercase tracking-widest text-primary">
+          <span className="absolute inset-0 grid place-items-center rounded-full bg-surface/80 text-[13px] font-bold text-primary">
             …
           </span>
         )}
@@ -211,7 +211,7 @@ export default function AdminDashboardView({
   const valuationBuckets = (['Lahore', 'Islamabad'] as const).flatMap((cityName) =>
     [true, false].map((premium) => ({
       key: `${cityName}-${premium ? 'premium' : 'standard'}`,
-      label: `${cityName === 'Islamabad' ? 'Isloo' : cityName} ${premium ? 'premium' : 'standard'}`,
+      label: `${cityName === 'Islamabad' ? 'Islamabad' : cityName} ${premium ? 'premium' : 'standard'}`,
       premium,
       city: cityName,
       total: representedProperties
@@ -253,12 +253,12 @@ export default function AdminDashboardView({
             <ProfileImageUploader currentUser={currentUser} onUpdateProfileImage={onUpdateProfileImage} />
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-[10px] font-bold tracking-widest uppercase">
-                  VIP Private Member
+                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-[13px] font-bold ">
+                  Buyer account
                 </span>
               </div>
-              <h1 className="font-sans text-3xl font-extrabold text-slate-800">Welcome, {currentUser?.name}</h1>
-              <p className="text-slate-500 font-sans text-sm mt-1">Examine your custom curated properties, schedule private tours, and write advisor briefings.</p>
+              <h1 className="font-sans text-3xl font-bold text-slate-800">Welcome, {currentUser?.name}</h1>
+              <p className="text-slate-500 font-sans text-sm mt-1">See your saved homes, book tours and leave notes for advisors.</p>
             </div>
           </div>
           
@@ -267,7 +267,7 @@ export default function AdminDashboardView({
               <UserCheck className="w-5 h-5 text-blue-600" />
             </div>
             <div className="text-left text-xs">
-              <span className="text-slate-500 block uppercase font-bold tracking-wider">Account ID</span>
+              <span className="text-slate-500 block font-bold ">Account ID</span>
               <strong className="text-slate-700 text-body-sm font-semibold">{currentUser?.email}</strong>
             </div>
           </div>
@@ -280,8 +280,8 @@ export default function AdminDashboardView({
             <div className="glass-card p-6 rounded-3xl border border-outline-variant shadow-lg">
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <span className="text-[10px] text-secondary font-bold tracking-wider uppercase block">YOUR PORTFOLIO WATCHLIST</span>
-                  <h3 className="font-sans text-title-md font-bold text-on-surface mt-1">Expressed VIP Interests</h3>
+                  <span className="text-[13px] text-secondary font-bold block">Shortlist</span>
+                  <h3 className="font-sans text-title-md font-bold text-on-surface mt-1">Homes you saved</h3>
                 </div>
                 <span className="text-xs px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-bold">
                   {interestedProperties.length} Properties Saved
@@ -310,8 +310,8 @@ export default function AdminDashboardView({
                           className="w-16 h-16 rounded-xl object-cover border border-outline-variant"
                         />
                         <div>
-                          <h4 className="text-xs font-extrabold text-on-surface hover:text-primary transition-colors">{p.title}</h4>
-                          <span className="text-[10px] text-on-surface-variant-dim md:block mt-1 flex items-center gap-1">
+                          <h4 className="text-xs font-bold text-on-surface hover:text-primary transition-colors">{p.title}</h4>
+                          <span className="text-[13px] text-on-surface-variant-dim md:block mt-1 flex items-center gap-1">
                             <MapPin className="w-3 h-3 text-secondary" /> {p.address} | {p.city}
                           </span>
                           <span className="text-xs text-primary font-bold block mt-1">{p.priceFormatted}</span>
@@ -323,21 +323,21 @@ export default function AdminDashboardView({
                         <button
                           type="button"
                           onClick={() => handleBookTour(p.title, p.id)}
-                          className={`px-3 py-1.5 rounded-lg text-[10.5px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all w-full sm:w-auto justify-center cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all w-full sm:w-auto justify-center cursor-pointer ${
                             scheduledTours.includes(p.id)
                               ? 'bg-emerald-500/10 border border-emerald-500/25 text-emerald-400'
-                              : 'bg-secondary text-primary hover:bg-[#e2f15d]/95 hover:scale-[1.01]'
+                              : 'bg-primary text-on-primary hover:bg-primary-hover'
                           }`}
                         >
                           <Calendar className="w-3.5 h-3.5" />
-                          {scheduledTours.includes(p.id) ? "Scheduled ✓" : "Book VIP Tour"}
+                          {scheduledTours.includes(p.id) ? "Scheduled ✓" : "Book a tour"}
                         </button>
 
                         {/* Interactive Notes briefing */}
                         <button
                           type="button"
                           onClick={() => setSubmittingCommentId(p.id === submittingCommentId ? null : p.id)}
-                          className="px-3 py-1.5 rounded-lg border border-outline-variant text-[10.5px] text-on-surface hover:bg-surface-container-low font-bold uppercase tracking-wider flex items-center gap-1.5 w-full sm:w-auto justify-center cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg border border-outline-variant text-[13px] text-on-surface hover:bg-surface-container-low font-bold flex items-center gap-1.5 w-full sm:w-auto justify-center cursor-pointer"
                         >
                           <MessageSquare className="w-3.5 h-3.5" />
                           Brief Advisor
@@ -355,7 +355,7 @@ export default function AdminDashboardView({
 
                       {/* Briefing Textbox */}
                       {submittingCommentId === p.id && (
-                        <div className="w-full mt-3 bg-[#0a0f18] p-3 rounded-xl border border-outline-variant space-y-2">
+                        <div className="w-full mt-3 bg-surface p-3 rounded-xl border border-outline-variant space-y-2">
                           <textarea
                             value={clientComment}
                             onChange={(e) => setClientComment(e.target.value)}
@@ -365,13 +365,13 @@ export default function AdminDashboardView({
                           <div className="flex justify-end gap-2">
                             <button
                               onClick={() => setSubmittingCommentId(null)}
-                              className="px-2 py-1 text-[10px] text-on-surface-variant hover:text-on-surface"
+                              className="px-2 py-1 text-[13px] text-on-surface-variant hover:text-on-surface"
                             >
                               Cancel
                             </button>
                             <button
                               onClick={() => handleSaveNote(p.id)}
-                              className="px-3 py-1 text-[10px] bg-primary text-on-primary rounded font-bold uppercase tracking-widest cursor-pointer"
+                              className="px-3 py-1 text-[13px] bg-primary text-on-primary rounded font-bold cursor-pointer"
                             >
                               Save Note
                             </button>
@@ -381,7 +381,7 @@ export default function AdminDashboardView({
 
                       {/* ReadSaved notes */}
                       {savedNotes[p.id] && submittingCommentId !== p.id && (
-                        <div className="w-full mt-2 bg-primary/5 p-2 rounded-lg border border-primary/15 text-[11px]">
+                        <div className="w-full mt-2 bg-primary/5 p-2 rounded-lg border border-primary/15 text-[13px]">
                           <strong className="text-primary mr-1">Your Briefing Note:</strong>
                           <span className="text-on-surface-variant italic">"{savedNotes[p.id]}"</span>
                         </div>
@@ -395,7 +395,7 @@ export default function AdminDashboardView({
             {/* VIP Concierge Guides Block */}
             <div className="p-6 rounded-3xl bg-primary/5 border border-primary/10 flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="space-y-1">
-                <h4 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
+                <h4 className="text-sm font-bold text-primary flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-secondary" /> Dynamic Escrow Status Active
                 </h4>
                 <p className="text-xs text-on-surface-variant leading-relaxed">
@@ -408,8 +408,8 @@ export default function AdminDashboardView({
           {/* Right Sidebar: VIP Assistant Desk */}
           <div className="space-y-6">
             <div className="glass-card p-6 rounded-3xl border border-outline-variant shadow-lg text-left">
-              <span className="text-[10px] text-primary font-bold tracking-wider uppercase block">ESTATEELITE DESK</span>
-              <h3 className="font-sans text-title-md font-bold text-on-surface mt-1 mb-4">Dedicated Escrow Advisors</h3>
+              <span className="text-[13px] text-primary font-bold block">EstateElite desk</span>
+              <h3 className="font-sans text-title-md font-bold text-on-surface mt-1 mb-4">Your advisors</h3>
               
               <div className="space-y-4">
                 <div className="flex items-center gap-3 p-3 rounded-2xl bg-surface-container-low border border-outline-variant">
@@ -418,8 +418,8 @@ export default function AdminDashboardView({
                   </div>
                   <div>
                     <h5 className="text-xs font-bold text-on-surface">Ahmed Raza</h5>
-                    <span className="text-[10px] text-on-surface-variant block">Partner Broker (Punjab Hub)</span>
-                    <span className="text-[10.5px] text-primary font-mono block mt-1">+92 300 1234567</span>
+                    <span className="text-[13px] text-on-surface-variant block">Partner Broker (Punjab Hub)</span>
+                    <span className="text-[13px] text-primary font-mono block mt-1">+92 300 1234567</span>
                   </div>
                 </div>
 
@@ -429,16 +429,16 @@ export default function AdminDashboardView({
                   </div>
                   <div>
                     <h5 className="text-xs font-bold text-on-surface">Hina Malik</h5>
-                    <span className="text-[10px] text-on-surface-variant block">Commercial Advisor (Islamabad F-7)</span>
-                    <span className="text-[10.5px] text-primary font-mono block mt-1">+92 321 9876543</span>
+                    <span className="text-[13px] text-on-surface-variant block">Commercial Advisor (Islamabad F-7)</span>
+                    <span className="text-[13px] text-primary font-mono block mt-1">+92 321 9876543</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="glass-card p-6 rounded-3xl border border-outline-variant shadow-lg text-left">
-              <span className="text-[10px] text-secondary font-bold tracking-wider uppercase block">VIP RECENT ACTIVITY LOGS</span>
-              <h3 className="font-sans text-title-md font-bold text-on-surface mt-1 mb-4">Live Escrow Registrations</h3>
+              <span className="text-[13px] text-secondary font-bold block">Activity</span>
+              <h3 className="font-sans text-title-md font-bold text-on-surface mt-1 mb-4">Recent registrations</h3>
               <div className="space-y-3">
                 {transactions.slice(0, 3).map((tx, index) => (
                   <div key={index} className="text-xs border-b border-outline-variant pb-2">
@@ -446,8 +446,8 @@ export default function AdminDashboardView({
                       <span className="text-primary">{tx.id}</span>
                       <span className="text-secondary">{tx.status}</span>
                     </div>
-                    <p className="text-[10px] text-on-surface-variant mt-0.5">{tx.property}</p>
-                    <span className="text-[9px] text-on-surface-variant/60 block mt-0.5">{tx.date}</span>
+                    <p className="text-[13px] text-on-surface-variant mt-0.5">{tx.property}</p>
+                    <span className="text-[13px] text-on-surface-variant/60 block mt-0.5">{tx.date}</span>
                   </div>
                 ))}
               </div>
@@ -470,19 +470,19 @@ export default function AdminDashboardView({
           <ProfileImageUploader currentUser={currentUser} onUpdateProfileImage={onUpdateProfileImage} />
           <div>
             <div className="flex items-center gap-1.5 mb-1">
-              <span className="p-1 px-2.5 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-semibold text-blue-600 uppercase tracking-widest flex items-center gap-1.5">
+              <span className="p-1 px-2.5 rounded-full bg-blue-50 border border-blue-100 text-[13px] font-semibold text-blue-600 flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5 text-blue-500" />
-                {isAgent ? "Licensed Agent Dashboard" : "System Registry Master Control"}
+                {isAgent ? "Agent dashboard" : "Admin dashboard"}
               </span>
             </div>
 
-            <h1 className="font-sans text-3xl font-extrabold text-slate-800">
-              {isAgent ? `Advisor Registry: ${currentUser?.name}` : "System Registry Panel"}
+            <h1 className="font-sans text-3xl font-bold text-slate-800">
+              {isAgent ? `Welcome, ${currentUser?.name}` : "Overview"}
             </h1>
             <p className="text-slate-500 font-sans text-sm mt-1">
               {isAgent 
                 ? `Authorized partner desk under certified professional license ${currentUser?.license || 'LIC7715'}.`
-                : "Real Estate Authority Portal for Lahore & Islamabad holdings."
+                : "Listings, inquiries and payments across Lahore and Islamabad."
               }
             </p>
           </div>
@@ -492,9 +492,9 @@ export default function AdminDashboardView({
         <button
           onClick={onAddPropertyClick}
           type="button"
-          className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-full flex items-center gap-2 shadow-md shadow-blue-500/10 transition-transform active:scale-95 text-xs uppercase tracking-widest cursor-pointer select-none"
+          className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-full flex items-center gap-2 shadow-md shadow-blue-500/10 transition-transform active:scale-95 text-xs cursor-pointer select-none"
         >
-          <PlusCircle className="w-5 h-5" /> Add Elite Property
+          <PlusCircle className="w-5 h-5" /> Add property
         </button>
       </div>
 
@@ -504,18 +504,14 @@ export default function AdminDashboardView({
         <div className="glass-card p-6 rounded-3xl border border-outline-variant relative overflow-hidden text-left shadow">
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase block">
-                {isAgent ? "MY ROSTER SHOWN VALUE" : "TOTAL PORTFOLIO VALUATION"}
+              <span className="text-[13px] text-on-surface-variant font-bold block">
+                {isAgent ? "My portfolio value" : "Portfolio value"}
               </span>
-              <span className="text-2xl font-extrabold text-on-surface mt-2 block font-sans truncate">{totalValueFormatted}</span>
+              <span className="text-2xl font-bold text-on-surface mt-2 block font-sans truncate">{totalValueFormatted}</span>
             </div>
             <div className="p-3 rounded-2xl bg-primary/10 border border-primary/25">
               <DollarSign className="w-5 h-5 text-primary" />
             </div>
-          </div>
-          <div className="flex items-center gap-1.5 mt-4 text-xs text-emerald-400 font-sans">
-            <TrendingUp className="w-4 h-4" />
-            <span>+14% vs last quarter growth</span>
           </div>
         </div>
 
@@ -523,18 +519,18 @@ export default function AdminDashboardView({
         <div className="glass-card p-6 rounded-3xl border border-outline-variant relative overflow-hidden text-left shadow">
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase block">
-                {isAgent ? "MY ACTIVE LISTINGS" : "ACTIVE LOADED PLOTS"}
+              <span className="text-[13px] text-on-surface-variant font-bold block">
+                {isAgent ? "My active listings" : "Active listings"}
               </span>
-              <span className="text-2xl font-extrabold text-on-surface mt-2 block font-sans">{activeCount} Real Assets</span>
+              <span className="text-2xl font-bold text-on-surface mt-2 block font-sans">{activeCount}</span>
             </div>
             <div className="p-3 rounded-2xl bg-secondary/10 border border-secondary/25">
               <LayoutDashboard className="w-5 h-5 text-secondary" />
             </div>
           </div>
-          <div className="flex items-center gap-3 mt-4 text-xs text-on-surface-variant font-bold font-sans tracking-wide uppercase">
+          <div className="flex items-center gap-3 mt-4 text-xs text-on-surface-variant font-bold font-sans ">
             <span className="text-primary">{lahoreCount} Lahore</span>
-            <span className="text-secondary">{islamabadCount} Isloo</span>
+            <span className="text-secondary">{islamabadCount} Islamabad</span>
           </div>
         </div>
 
@@ -542,18 +538,14 @@ export default function AdminDashboardView({
         <div className="glass-card p-6 rounded-3xl border border-outline-variant relative overflow-hidden text-left shadow">
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase block">
-                {isAgent ? "INQUIRIES FILED ON MY LISTINGS" : "ESCROW ROUTED USERS"}
+              <span className="text-[13px] text-on-surface-variant font-bold block">
+                {isAgent ? "Interest in my listings" : "Buyer interest"}
               </span>
-              <span className="text-2xl font-extrabold text-on-surface mt-2 block font-sans">{totalInquiries} Enquiries</span>
+              <span className="text-2xl font-bold text-on-surface mt-2 block font-sans">{totalInquiries}</span>
             </div>
             <div className="p-3 rounded-2xl bg-primary/10 border border-primary/25">
               <Users className="w-5 h-5 text-primary" />
             </div>
-          </div>
-          <div className="flex items-center gap-1.5 mt-4 text-xs text-emerald-400 font-sans">
-            <ArrowUpRight className="w-4 h-4" />
-            <span>+8% High-probability ratings</span>
           </div>
         </div>
 
@@ -561,16 +553,12 @@ export default function AdminDashboardView({
         <div className="glass-card p-6 rounded-3xl border border-outline-variant relative overflow-hidden text-left shadow">
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase block">SHOWCASE ESCROW RESERVES</span>
-              <span className="text-2xl font-extrabold text-on-surface mt-2 block font-sans">14.5M PKR</span>
+              <span className="text-[13px] text-on-surface-variant font-bold block">Payments recorded</span>
+              <span className="text-2xl font-bold text-on-surface mt-2 block font-sans">{payments.length}</span>
             </div>
             <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
               <Receipt className="w-5 h-5 text-emerald-400" />
             </div>
-          </div>
-          <div className="flex items-center gap-1.5 mt-4 text-xs text-amber-400 font-sans">
-            <ArrowDownRight className="w-4 h-4" />
-            <span>Secured deposits ledger lock</span>
           </div>
         </div>
       </section>
@@ -580,8 +568,8 @@ export default function AdminDashboardView({
         {/* Left Grid: Valuations Area Distribution comparison chart (Custom styled SVG) */}
         <div className="lg:col-span-2 glass-card p-6 rounded-3xl border border-outline-variant text-left flex flex-col justify-between shadow-lg">
           <div>
-            <span className="text-[10px] text-primary font-bold tracking-wider uppercase block">ANALYTICS CHART DEPOSIT DATA</span>
-            <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">Valuation Distributions Lahore vs Islamabad</h2>
+            <span className="text-[13px] text-primary font-bold block">Portfolio</span>
+            <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">Value by city and tier</h2>
           </div>
 
           {/* Bar chart of portfolio valuation by city and tier */}
@@ -599,7 +587,7 @@ export default function AdminDashboardView({
                     key={bucket.key}
                     className="flex-1 flex flex-col items-center justify-end h-full z-10 group"
                   >
-                    <span className="text-[10px] font-bold text-on-surface-variant mb-1.5 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    <span className="text-[13px] font-bold text-on-surface-variant mb-1.5 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                       {bucket.total > 0 ? `${(bucket.total / 10000000).toFixed(1)} Cr` : 'None'}
                     </span>
                     <div
@@ -617,7 +605,7 @@ export default function AdminDashboardView({
               {valuationBuckets.map((bucket) => (
                 <span
                   key={`${bucket.key}-label`}
-                  className="flex-1 text-center text-[10px] text-on-surface-variant font-bold uppercase tracking-wider"
+                  className="flex-1 text-center text-[13px] text-on-surface-variant font-bold "
                 >
                   {bucket.label}
                 </span>
@@ -625,10 +613,10 @@ export default function AdminDashboardView({
             </div>
 
             <div className="flex items-center gap-5 mt-5 pt-4 border-t border-outline-variant">
-              <span className="flex items-center gap-2 text-[11px] font-semibold text-on-surface-variant">
+              <span className="flex items-center gap-2 text-[13px] font-semibold text-on-surface-variant">
                 <span className="w-3 h-3 rounded-sm bg-primary" aria-hidden="true" /> Premium tier
               </span>
-              <span className="flex items-center gap-2 text-[11px] font-semibold text-on-surface-variant">
+              <span className="flex items-center gap-2 text-[13px] font-semibold text-on-surface-variant">
                 <span className="w-3 h-3 rounded-sm bg-primary/35" aria-hidden="true" /> Standard tier
               </span>
             </div>
@@ -638,8 +626,8 @@ export default function AdminDashboardView({
         {/* Right Grid: Recent Payments Receipts */}
         <div className="glass-card p-6 rounded-3xl border border-outline-variant text-left flex flex-col justify-between shadow-lg">
           <div>
-            <span className="text-[10px] text-secondary font-bold tracking-wider uppercase block">ESCROW LEDGERS</span>
-            <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">Recent Payments Logs</h2>
+            <span className="text-[13px] text-secondary font-bold block">Payments</span>
+            <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">Recent payments</h2>
           </div>
 
           <div className="space-y-4 mt-6 flex-grow">
@@ -650,14 +638,14 @@ export default function AdminDashboardView({
                     <span className="text-sm text-primary">{p.iconType === 'apartment' ? '🏢' : '👤'}</span>
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-xs text-on-surface truncate max-w-[140px]">{p.entity}</h4>
-                    <span className="text-[10px] text-on-surface-variant block mt-0.5">{p.invoiceNumber} | {p.method}</span>
+                    <h4 className="font-bold text-xs text-on-surface truncate max-w-[140px]">{p.entity}</h4>
+                    <span className="text-[13px] text-on-surface-variant block mt-0.5">{p.invoiceNumber} | {p.method}</span>
                   </div>
                 </div>
 
                 <div className="text-right flex-shrink-0">
                   <span className="font-bold text-xs text-primary block">{p.amount}</span>
-                  <span className="text-[10px] text-on-surface-variant block mt-0.5">{p.processingDate}</span>
+                  <span className="text-[13px] text-on-surface-variant block mt-0.5">{p.processingDate}</span>
                 </div>
               </div>
             ))}
@@ -669,20 +657,20 @@ export default function AdminDashboardView({
       <section className="glass-card p-6 rounded-3xl border border-outline-variant text-left shadow-lg mb-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div>
-            <span className="text-[10px] text-primary font-bold tracking-wider uppercase block">
-              AUTOMATIC REAL-TIME NOTIFICATIONS
+            <span className="text-[13px] text-primary font-bold block">
+              Inquiries
             </span>
             <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">
-              {isAgent ? "Client Interest & Direct Lead Routing" : "All Client Expressions of Interest"}
+              {isAgent ? "Buyers interested in your listings" : "Buyers interested"}
             </h2>
             <p className="text-xs text-on-surface-variant mt-1">
               {isAgent 
                 ? "The following elite buyers have saved your listings and requested strategic coordination." 
-                : "Comprehensive logs of client activity across the platform portfolio."}
+                : "Everyone who has saved a listing."}
             </p>
           </div>
-          <span className="px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-[10px] tracking-wider uppercase flex items-center gap-1.5 animate-pulse">
-            <Heart className="w-3.5 h-3.5" /> LIVE RECEPTIONS ACTIVE
+          <span className="px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-[13px] flex items-center gap-1.5 animate-pulse">
+            <Heart className="w-3.5 h-3.5" /> Live
           </span>
         </div>
 
@@ -698,12 +686,12 @@ export default function AdminDashboardView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse font-sans text-body-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-on-surface-variant font-bold tracking-wider text-xs">
-                  <th className="py-4">CLIENT NAME</th>
-                  <th className="py-4">CONTACT INFO</th>
-                  <th className="py-4">TARGET PROPERTY</th>
-                  <th className="py-4">ROUTED DATE</th>
-                  <th className="py-4 text-right">LEAD STATUS</th>
+                <tr className="border-b border-slate-200 text-on-surface-variant font-bold text-xs">
+                  <th className="py-4">Client</th>
+                  <th className="py-4">Contact</th>
+                  <th className="py-4">Property</th>
+                  <th className="py-4">Date</th>
+                  <th className="py-4 text-right">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-on-surface">
@@ -717,12 +705,12 @@ export default function AdminDashboardView({
                     </td>
                     <td className="py-4">
                       <div className="text-xs font-semibold text-on-surface">{iq.clientPhone || "No Phone Registered"}</div>
-                      <div className="text-[10px] text-on-surface-variant">{iq.clientEmail}</div>
+                      <div className="text-[13px] text-on-surface-variant">{iq.clientEmail}</div>
                     </td>
                     <td className="py-4">
                       <button
                         onClick={() => onSelectProperty(iq.propertyId)}
-                        className="text-primary hover:underline font-extrabold text-left block truncate max-w-[250px] cursor-pointer"
+                        className="text-primary hover:underline font-bold text-left block truncate max-w-[250px] cursor-pointer"
                         title="Click to view details"
                       >
                         {iq.propertyTitle}
@@ -732,7 +720,7 @@ export default function AdminDashboardView({
                       {new Date(iq.timestamp).toLocaleString()}
                     </td>
                     <td className="py-4 text-right">
-                      <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+                      <span className="inline-block px-3 py-1 rounded-full text-[13px] font-bold bg-primary/10 text-primary border border-primary/20">
                         Active Lead
                       </span>
                     </td>
@@ -748,16 +736,16 @@ export default function AdminDashboardView({
       <section className="glass-card p-6 rounded-3xl border border-outline-variant text-left shadow-lg">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div>
-            <span className="text-[10px] text-primary font-bold tracking-wider uppercase block">
-              {isAgent ? "MY REGISTRY ASSETS" : "IN-MEMORY STATE DIRECTORY"}
+            <span className="text-[13px] text-primary font-bold block">
+              {isAgent ? "My listings" : "Listings"}
             </span>
             <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">
-              {isAgent ? "Manage & Audit My Registered Properties" : "Purge & Audit Active System Listings"}
+              {isAgent ? "Manage my listings" : "Manage all listings"}
             </h2>
           </div>
           
-          <span className="px-3.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-bold text-[10px] tracking-wider uppercase">
-            {representedProperties.length} Registered Landholdings
+          <span className="px-3.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-bold text-[13px] ">
+            {representedProperties.length} listings
           </span>
         </div>
 
@@ -767,28 +755,28 @@ export default function AdminDashboardView({
               <Building className="w-8 h-8 text-primary/40 mx-auto mb-3" />
               <p className="text-sm font-semibold text-on-surface-variant">No listings uploaded under-your advisor ID yet.</p>
               <p className="text-xs text-on-surface-variant/70 mt-1 max-w-sm mx-auto">
-                Press "Add Elite Property" in the top right to register dynamic holdings directly mapped under your specialist license.
+                Press "Add property" in the top right to publish your first listing.
               </p>
             </div>
           ) : (
             <table className="w-full border-collapse text-body-sm font-sans">
               <thead>
-                <tr className="border-b border-outline-variant text-on-surface-variant font-bold uppercase tracking-wider text-xs">
-                  <th className="py-4 text-left">VIRTUAL HOLDINGS ID</th>
-                  <th className="py-4 text-left">PROPERTY DETAILS</th>
-                  <th className="py-4 text-left">REGIONAL SECTOR</th>
-                  <th className="py-4 text-left">TYPE</th>
-                  <th className="py-4 text-right">VALUATION RAW</th>
-                  <th className="py-4 text-center">ACTION</th>
+                <tr className="border-b border-outline-variant text-on-surface-variant font-bold text-xs">
+                  <th className="py-4 text-left">ID</th>
+                  <th className="py-4 text-left">Property</th>
+                  <th className="py-4 text-left">City</th>
+                  <th className="py-4 text-left">Type</th>
+                  <th className="py-4 text-right">Price</th>
+                  <th className="py-4 text-center">Delete</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5 text-on-surface">
                 {representedProperties.map((p) => (
                   <tr key={p.id} className="hover:bg-surface-container-low select-none">
-                    <td className="py-4 font-extrabold text-primary text-left">{p.id.toUpperCase()}</td>
+                    <td className="py-4 font-bold text-primary text-left">{p.id.toUpperCase()}</td>
                     <td className="py-4 text-left">
                       <div className="font-bold text-on-surface truncate max-w-[200px]">{p.title}</div>
-                      <span className="text-[10px] text-on-surface-variant block truncate max-w-[180px]">{p.address}</span>
+                      <span className="text-[13px] text-on-surface-variant block truncate max-w-[180px]">{p.address}</span>
                     </td>
                     <td className="py-4 text-left">
                       <div className="flex items-center gap-1.5">
@@ -796,8 +784,8 @@ export default function AdminDashboardView({
                         <span>{p.city}</span>
                       </div>
                     </td>
-                    <td className="py-4 text-left text-xs font-bold uppercase tracking-wider text-on-surface-variant">{p.type}</td>
-                    <td className="py-4 text-right font-extrabold">{p.priceRaw.toLocaleString()} PKR</td>
+                    <td className="py-4 text-left text-xs font-bold text-on-surface-variant">{p.type}</td>
+                    <td className="py-4 text-right font-bold">{p.priceRaw.toLocaleString()} PKR</td>
                     <td className="py-4 text-center">
                       <button
                         onClick={() => onDeleteProperty(p.id)}
