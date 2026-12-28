@@ -9,8 +9,8 @@
      were never defined, so every heading rendered at the inherited
      size. They are real now.
   ---------------------------------------------------------------- */
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Fraunces", "Inter", Georgia, serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Anek Latin", "Figtree", ui-sans-serif, sans-serif;
 
   --text-display-lg: 3.5rem;
   --text-display-lg--line-height: 1.04;
