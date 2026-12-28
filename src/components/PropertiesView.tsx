@@ -243,7 +243,7 @@ export default function PropertiesView({
         <div className="flex items-baseline justify-between mb-3">
           <label
             htmlFor="price-range"
-            className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted"
+            className="text-[13px] font-bold text-on-surface-muted"
           >
             Max budget
           </label>
