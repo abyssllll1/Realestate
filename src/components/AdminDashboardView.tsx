@@ -605,7 +605,7 @@ export default function AdminDashboardView({
               {valuationBuckets.map((bucket) => (
                 <span
                   key={`${bucket.key}-label`}
-                  className="flex-1 text-center text-[10px] text-on-surface-variant font-bold uppercase tracking-wider"
+                  className="flex-1 text-center text-[13px] text-on-surface-variant font-bold "
                 >
                   {bucket.label}
                 </span>
