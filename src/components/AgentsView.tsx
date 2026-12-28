@@ -336,10 +336,10 @@ export default function AgentsView({
                     <p className="text-[13px] font-bold text-secondary mt-0.5">{spot.price}</p>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="grid place-items-center w-8 h-8 rounded-full bg-primary-container text-on-primary-container text-[10px] font-extrabold">
+                    <span className="grid place-items-center w-8 h-8 rounded-full bg-primary-container text-on-primary-container text-[13px] font-bold">
                       {spot.agentInitials}
                     </span>
-                    <span className="text-[11px] font-bold text-on-surface-variant truncate max-w-[72px]">
+                    <span className="text-[13px] font-bold text-on-surface-variant truncate max-w-[72px]">
                       {spot.agentName.split(' ')[0]}
                     </span>
                   </div>
