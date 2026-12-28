@@ -310,8 +310,8 @@ export default function AdminDashboardView({
                           className="w-16 h-16 rounded-xl object-cover border border-outline-variant"
                         />
                         <div>
-                          <h4 className="text-xs font-extrabold text-on-surface hover:text-primary transition-colors">{p.title}</h4>
-                          <span className="text-[10px] text-on-surface-variant-dim md:block mt-1 flex items-center gap-1">
+                          <h4 className="text-xs font-bold text-on-surface hover:text-primary transition-colors">{p.title}</h4>
+                          <span className="text-[13px] text-on-surface-variant-dim md:block mt-1 flex items-center gap-1">
                             <MapPin className="w-3 h-3 text-secondary" /> {p.address} | {p.city}
                           </span>
                           <span className="text-xs text-primary font-bold block mt-1">{p.priceFormatted}</span>
