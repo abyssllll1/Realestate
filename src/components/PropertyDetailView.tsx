@@ -536,7 +536,7 @@ export default function PropertyDetailView({
                     <button
                       type="button"
                       onClick={() => onToggleInterest(property.id)}
-                      className={`inline-flex items-center justify-center gap-2 rounded-full border py-3.5 text-[11px] font-bold uppercase tracking-widest transition-colors cursor-pointer ${
+                      className={`inline-flex items-center justify-center gap-2 rounded-full border py-3.5 text-[13px] font-bold transition-colors cursor-pointer ${
                         property.hasUserShowedInterest
                           ? 'border-error/40 bg-error-container text-on-error-container'
                           : 'border-outline-variant text-on-surface-variant hover:border-primary/40 hover:text-primary'
