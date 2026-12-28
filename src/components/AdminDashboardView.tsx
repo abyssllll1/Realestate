@@ -568,8 +568,8 @@ export default function AdminDashboardView({
         {/* Left Grid: Valuations Area Distribution comparison chart (Custom styled SVG) */}
         <div className="lg:col-span-2 glass-card p-6 rounded-3xl border border-outline-variant text-left flex flex-col justify-between shadow-lg">
           <div>
-            <span className="text-[10px] text-primary font-bold tracking-wider uppercase block">ANALYTICS CHART DEPOSIT DATA</span>
-            <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">Valuation Distributions Lahore vs Islamabad</h2>
+            <span className="text-[13px] text-primary font-bold block">Portfolio</span>
+            <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">Value by city and tier</h2>
           </div>
 
           {/* Bar chart of portfolio valuation by city and tier */}
