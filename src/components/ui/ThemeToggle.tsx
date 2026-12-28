@@ -18,7 +18,7 @@ export default function ThemeToggle({ theme, onToggle, className = '' }: ThemeTo
       aria-checked={isDark}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       title={isDark ? 'Light mode' : 'Dark mode'}
-      className={`relative grid place-items-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant transition-all hover:text-primary hover:border-primary/40 active:scale-90 cursor-pointer ${className}`}
+      className={`relative grid place-items-center w-11 h-11 rounded-full border border-outline-variant bg-transparent text-on-surface-variant transition-all hover:text-primary hover:border-primary/40 active:scale-90 cursor-pointer ${className}`}
     >
       <Sun
         className={`w-[18px] h-[18px] absolute transition-all duration-300 ${
