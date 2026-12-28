@@ -613,10 +613,10 @@ export default function AdminDashboardView({
             </div>
 
             <div className="flex items-center gap-5 mt-5 pt-4 border-t border-outline-variant">
-              <span className="flex items-center gap-2 text-[11px] font-semibold text-on-surface-variant">
+              <span className="flex items-center gap-2 text-[13px] font-semibold text-on-surface-variant">
                 <span className="w-3 h-3 rounded-sm bg-primary" aria-hidden="true" /> Premium tier
               </span>
-              <span className="flex items-center gap-2 text-[11px] font-semibold text-on-surface-variant">
+              <span className="flex items-center gap-2 text-[13px] font-semibold text-on-surface-variant">
                 <span className="w-3 h-3 rounded-sm bg-primary/35" aria-hidden="true" /> Standard tier
               </span>
             </div>
