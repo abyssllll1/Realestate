@@ -446,8 +446,8 @@ export default function AdminDashboardView({
                       <span className="text-primary">{tx.id}</span>
                       <span className="text-secondary">{tx.status}</span>
                     </div>
-                    <p className="text-[10px] text-on-surface-variant mt-0.5">{tx.property}</p>
-                    <span className="text-[9px] text-on-surface-variant/60 block mt-0.5">{tx.date}</span>
+                    <p className="text-[13px] text-on-surface-variant mt-0.5">{tx.property}</p>
+                    <span className="text-[13px] text-on-surface-variant/60 block mt-0.5">{tx.date}</span>
                   </div>
                 ))}
               </div>
