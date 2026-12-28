@@ -800,7 +800,7 @@ export default function PropertyDetailView({
                     >
                       {item.text}
                     </div>
-                    <span className="mt-1 px-1 text-[10px] font-bold uppercase tracking-wider text-on-surface-muted">
+                    <span className="mt-1 px-1 text-[13px] font-bold text-on-surface-muted">
                       {item.time}
                     </span>
                   </div>
