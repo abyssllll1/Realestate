@@ -638,14 +638,14 @@ export default function AdminDashboardView({
                     <span className="text-sm text-primary">{p.iconType === 'apartment' ? '🏢' : '👤'}</span>
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-xs text-on-surface truncate max-w-[140px]">{p.entity}</h4>
-                    <span className="text-[10px] text-on-surface-variant block mt-0.5">{p.invoiceNumber} | {p.method}</span>
+                    <h4 className="font-bold text-xs text-on-surface truncate max-w-[140px]">{p.entity}</h4>
+                    <span className="text-[13px] text-on-surface-variant block mt-0.5">{p.invoiceNumber} | {p.method}</span>
                   </div>
                 </div>
 
                 <div className="text-right flex-shrink-0">
                   <span className="font-bold text-xs text-primary block">{p.amount}</span>
-                  <span className="text-[10px] text-on-surface-variant block mt-0.5">{p.processingDate}</span>
+                  <span className="text-[13px] text-on-surface-variant block mt-0.5">{p.processingDate}</span>
                 </div>
               </div>
             ))}
