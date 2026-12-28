@@ -250,7 +250,7 @@ export default function AddPropertyView({
           {/* Dropdown Designated Premium Broker selection */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">ASSIGN SPECIFIC ADVISOR</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Advisor</label>
               <select
                 value={agentId}
                 onChange={(e) => setAgentId(e.target.value)}
