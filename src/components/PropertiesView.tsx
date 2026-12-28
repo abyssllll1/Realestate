@@ -480,7 +480,7 @@ export default function PropertiesView({
               <button
                 type="button"
                 disabled={page === 1}
-                onClick={() => setPage((current) => Math.max(1, current - 1))}
+                onClick={() => goToPage(Math.max(1, page - 1))}
                 aria-label="Previous page"
                 className="grid place-items-center w-10 h-10 rounded-full border border-outline-variant text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
