@@ -422,8 +422,14 @@ p {
   box-shadow: var(--shadow-lifted);
 }
 
+/* Icon nudge shared by primary actions. */
+.cta svg { transition: transform 0.3s var(--ease-out-soft); }
+.cta:hover svg { transform: translateX(4px); }
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
   *,
   *::before,
   *::after {
