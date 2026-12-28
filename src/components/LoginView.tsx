@@ -467,10 +467,10 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
             verificationStep === 'otp' ? (
               <form onSubmit={handleSignUpSubmit} className="space-y-4">
                 <div className="text-left space-y-2">
-                  <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest bg-blue-50 border border-blue-100 px-3 py-1 rounded-full inline-block">
-                    Verification Needed 📨
+                  <span className="text-[13px] font-bold text-blue-600 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full inline-block">
+                    Check your email
                   </span>
-                  <h3 className="text-lg font-black text-slate-800 tracking-tight">Enter OTP Code</h3>
+                  <h3 className="text-lg font-bold text-slate-800 ">Enter OTP Code</h3>
                   <p className="text-xs text-slate-600 leading-normal">
                     {otpInfoMsg}
                   </p>
