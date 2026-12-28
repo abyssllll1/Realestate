@@ -200,7 +200,7 @@ export default function PropertyDetailView({
 
         <nav
           aria-label="Breadcrumb"
-          className="hidden md:flex items-center gap-2 text-[12px] text-on-surface-muted"
+          className="hidden md:flex items-center gap-2 text-[13px] text-on-surface-muted"
         >
           <span>Properties</span>
           <span aria-hidden="true">/</span>
