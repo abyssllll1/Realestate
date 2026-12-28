@@ -9,9 +9,9 @@ export function Skeleton({ className = '' }: SkeletonProps) {
 /** Placeholder that matches the real listing card's footprint. */
 export function PropertyCardSkeleton() {
   return (
-    <div className="surface-card rounded-3xl overflow-hidden" aria-hidden="true">
-      <Skeleton className="h-56 w-full rounded-none" />
-      <div className="p-5 space-y-4">
+    <div className="rounded-3xl" aria-hidden="true">
+      <Skeleton className="aspect-[4/3] w-full rounded-3xl" />
+      <div className="py-5 space-y-4">
         <Skeleton className="h-5 w-3/4" />
         <Skeleton className="h-4 w-1/2" />
         <div className="flex gap-3 pt-2">
