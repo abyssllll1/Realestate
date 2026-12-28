@@ -188,7 +188,7 @@ export default function AddPropertyView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">BATHROOMS count</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Bathrooms</label>
               <input
                 type="number"
                 min="0"
