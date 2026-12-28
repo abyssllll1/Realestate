@@ -127,7 +127,7 @@ function ProfileImageUploader({
               referrerPolicy="no-referrer"
             />
           ) : (
-            <span className="text-lg font-extrabold text-primary">{initials}</span>
+            <span className="text-lg font-bold text-primary">{initials}</span>
           )}
 
           <span className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity grid place-items-center">
