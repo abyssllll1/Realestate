@@ -133,7 +133,7 @@ export default function AddPropertyView({
           {/* Group: City, Property Type, Price */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">CITY</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">City</label>
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value as CityName)}
