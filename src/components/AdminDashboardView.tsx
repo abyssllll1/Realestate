@@ -755,28 +755,28 @@ export default function AdminDashboardView({
               <Building className="w-8 h-8 text-primary/40 mx-auto mb-3" />
               <p className="text-sm font-semibold text-on-surface-variant">No listings uploaded under-your advisor ID yet.</p>
               <p className="text-xs text-on-surface-variant/70 mt-1 max-w-sm mx-auto">
-                Press "Add Elite Property" in the top right to register dynamic holdings directly mapped under your specialist license.
+                Press "Add property" in the top right to publish your first listing.
               </p>
             </div>
           ) : (
             <table className="w-full border-collapse text-body-sm font-sans">
               <thead>
-                <tr className="border-b border-outline-variant text-on-surface-variant font-bold uppercase tracking-wider text-xs">
-                  <th className="py-4 text-left">VIRTUAL HOLDINGS ID</th>
-                  <th className="py-4 text-left">PROPERTY DETAILS</th>
-                  <th className="py-4 text-left">REGIONAL SECTOR</th>
-                  <th className="py-4 text-left">TYPE</th>
-                  <th className="py-4 text-right">VALUATION RAW</th>
-                  <th className="py-4 text-center">ACTION</th>
+                <tr className="border-b border-outline-variant text-on-surface-variant font-bold text-xs">
+                  <th className="py-4 text-left">ID</th>
+                  <th className="py-4 text-left">Property</th>
+                  <th className="py-4 text-left">City</th>
+                  <th className="py-4 text-left">Type</th>
+                  <th className="py-4 text-right">Price</th>
+                  <th className="py-4 text-center">Delete</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5 text-on-surface">
                 {representedProperties.map((p) => (
                   <tr key={p.id} className="hover:bg-surface-container-low select-none">
-                    <td className="py-4 font-extrabold text-primary text-left">{p.id.toUpperCase()}</td>
+                    <td className="py-4 font-bold text-primary text-left">{p.id.toUpperCase()}</td>
                     <td className="py-4 text-left">
                       <div className="font-bold text-on-surface truncate max-w-[200px]">{p.title}</div>
-                      <span className="text-[10px] text-on-surface-variant block truncate max-w-[180px]">{p.address}</span>
+                      <span className="text-[13px] text-on-surface-variant block truncate max-w-[180px]">{p.address}</span>
                     </td>
                     <td className="py-4 text-left">
                       <div className="flex items-center gap-1.5">
