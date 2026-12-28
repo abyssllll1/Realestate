@@ -528,7 +528,7 @@ export default function PropertyDetailView({
                     <button
                       type="button"
                       onClick={() => setIsChatOpen(true)}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-[11px] font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-[13px] font-bold text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
                     >
                       <MessageSquare className="w-4 h-4" aria-hidden="true" />
                       Message advisor
