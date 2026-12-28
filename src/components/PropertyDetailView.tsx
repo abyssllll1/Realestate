@@ -477,21 +477,22 @@ export default function PropertyDetailView({
         </div>
 
         {/* ---------------- Sidebar ---------------- */}
-        <div className="lg:col-span-1">
+        <div className="min-w-0 lg:col-span-1">
           <div className="space-y-6 lg:sticky lg:top-24">
             {/* Agent */}
             {agent && (
               <ScrollReveal delay={0.05}>
                 <div className="surface-card rounded-3xl p-6">
-                  <h2 className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted">
+                  <h2 className="text-[13px] font-bold text-on-surface-muted">
                     Listing advisor
                   </h2>
 
                   <div className="mt-4 flex items-center gap-4">
-                    <span className="grid place-items-center w-16 h-16 rounded-2xl bg-primary-container text-on-primary-container text-lg font-extrabold overflow-hidden flex-shrink-0">
+                    <span className="grid place-items-center w-16 h-16 rounded-2xl bg-primary-container text-on-primary-container text-lg font-bold overflow-hidden flex-shrink-0">
                       {agent.image ? (
                         <SafeImage
                           src={agent.image}
+                          fallback={<span className="absolute inset-0 grid place-items-center">{initialsOf(agent.name)}</span>}
                           alt=""
                           wrapperClassName="w-16 h-16"
                           className="w-full h-full object-cover"
