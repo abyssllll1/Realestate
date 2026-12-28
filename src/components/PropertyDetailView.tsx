@@ -313,8 +313,8 @@ export default function PropertyDetailView({
                 </div>
 
                 <div className="text-right">
-                  <p className="text-headline-sm font-extrabold text-primary">{price}</p>
-                  {perSqft && <p className="text-[12px] text-on-surface-muted mt-1">{perSqft}</p>}
+                  <p className="text-headline-sm font-bold text-primary">{price}</p>
+                  {perSqft && <p className="text-[13px] text-on-surface-muted mt-1">{perSqft}</p>}
                 </div>
               </div>
 
