@@ -186,7 +186,7 @@ export default function PropertiesView({
 
       {/* Type */}
       <fieldset>
-        <legend className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted mb-3">
+        <legend className="text-[13px] font-bold text-on-surface-muted mb-3">
           Property type
         </legend>
         <div className="flex flex-wrap gap-2">
