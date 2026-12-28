@@ -689,10 +689,10 @@ export default function PropertyDetailView({
                 </div>
 
                 <div className="mt-5 rounded-2xl bg-primary-container p-4 flex items-baseline justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-on-primary-container">
+                  <span className="text-[13px] font-bold text-on-primary-container">
                     Per month
                   </span>
-                  <span className="text-title-lg font-extrabold text-on-primary-container tabular-nums">
+                  <span className="text-title-lg font-bold text-on-primary-container tabular-nums">
                     {formatPKR(Math.round(monthly))}
                   </span>
                 </div>
