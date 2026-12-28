@@ -87,7 +87,7 @@ export default function AddPropertyView({
           <span className="text-primary font-semibold text-body-sm">Add New Property</span>
         </nav>
         
-        <h1 className="font-sans text-display-lg font-bold text-on-surface mb-2">Publish Elite Listing</h1>
+        <h1 className="font-sans text-display-sm font-bold text-on-surface mb-2">Add a property</h1>
         <p className="text-on-surface-variant text-body-lg">Design custom portfolio records for immediate active buyer inquiries.</p>
       </header>
 
