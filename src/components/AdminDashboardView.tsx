@@ -657,20 +657,20 @@ export default function AdminDashboardView({
       <section className="glass-card p-6 rounded-3xl border border-outline-variant text-left shadow-lg mb-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div>
-            <span className="text-[10px] text-primary font-bold tracking-wider uppercase block">
-              AUTOMATIC REAL-TIME NOTIFICATIONS
+            <span className="text-[13px] text-primary font-bold block">
+              Inquiries
             </span>
             <h2 className="font-sans text-title-md font-bold text-on-surface mt-1">
-              {isAgent ? "Client Interest & Direct Lead Routing" : "All Client Expressions of Interest"}
+              {isAgent ? "Buyers interested in your listings" : "Buyers interested"}
             </h2>
             <p className="text-xs text-on-surface-variant mt-1">
               {isAgent 
                 ? "The following elite buyers have saved your listings and requested strategic coordination." 
-                : "Comprehensive logs of client activity across the platform portfolio."}
+                : "Everyone who has saved a listing."}
             </p>
           </div>
-          <span className="px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-[10px] tracking-wider uppercase flex items-center gap-1.5 animate-pulse">
-            <Heart className="w-3.5 h-3.5" /> LIVE RECEPTIONS ACTIVE
+          <span className="px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-[13px] flex items-center gap-1.5 animate-pulse">
+            <Heart className="w-3.5 h-3.5" /> Live
           </span>
         </div>
 
