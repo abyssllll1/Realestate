@@ -425,8 +425,8 @@ export default function PropertiesView({
       <div className="flex gap-8">
         {/* Desktop sidebar */}
         <aside className="hidden md:block w-72 flex-shrink-0">
-          <div className="surface-card rounded-3xl p-6 sticky top-24">
-            <h2 className="text-title-md font-bold text-on-surface mb-6">Refine</h2>
+          <div className="pr-2 sticky top-24">
+            <h2 className="text-title-lg font-bold text-on-surface mb-6">Refine</h2>
             {filterPanel}
           </div>
         </aside>
