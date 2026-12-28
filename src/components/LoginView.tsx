@@ -657,7 +657,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                   <button
                     type="button"
                     onClick={() => setIsRegisterMode(false)}
-                    className="text-slate-400 hover:text-slate-600 text-[10px] font-bold uppercase tracking-widest cursor-pointer"
+                    className="text-slate-400 hover:text-slate-600 text-[13px] font-bold cursor-pointer"
                   >
                     Back to Sign In
                   </button>
