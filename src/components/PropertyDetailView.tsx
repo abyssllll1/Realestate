@@ -212,27 +212,33 @@ export default function PropertyDetailView({
 
       <div className="grid lg:grid-cols-3 gap-8">
         {/* ---------------- Main column ---------------- */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Gallery */}
-          <ScrollReveal>
+        <div className="min-w-0 lg:col-span-2 space-y-6">
+          {/* Gallery: not revealed on scroll, it receives the shared cover transition */}
+          <div>
             <div className="space-y-3">
-              <div className="relative rounded-[28px] overflow-hidden">
+              <div className="relative rounded-3xl overflow-hidden [view-transition-name:property-cover]">
                 <SafeImage
                   src={gallery[activeImage]}
                   alt={property.title}
-                  fallbackLabel={property.title}
+                  fallbackLabel={activeImage === 0 ? property.title : gallery[activeImage]}
                   loading="eager"
-                  wrapperClassName="h-[300px] sm:h-[420px] lg:h-[480px] w-full"
+                  wrapperClassName="h-[300px] sm:h-[420px] lg:h-[540px] w-full"
                   className="w-full h-full object-cover"
                 />
 
+                {activeImage > 0 && (
+                  <span className="absolute bottom-5 left-5 rounded-full bg-black/65 px-3.5 py-1.5 text-[13px] font-semibold text-white">
+                    Another listing in {property.city}
+                  </span>
+                )}
+
                 <div className="absolute top-5 left-5 flex flex-wrap gap-2">
                   {property.isPremium && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-on-secondary shadow-lg">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1.5 text-[13px] font-bold text-on-secondary shadow-lg">
                       <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Premium
                     </span>
                   )}
-                  <span className="rounded-full bg-black/55 backdrop-blur-sm px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white">
+                  <span className="rounded-full bg-black/55 backdrop-blur-sm px-3.5 py-1.5 text-[13px] font-bold text-white">
                     {property.type}
                   </span>
                 </div>
@@ -241,7 +247,7 @@ export default function PropertyDetailView({
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-sm px-3.5 py-2 text-[11px] font-bold text-white transition-colors hover:bg-black/75 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-sm px-3.5 py-2 text-[13px] font-bold text-white transition-colors hover:bg-black/75 cursor-pointer"
                   >
                     <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                     {shareLabel}
@@ -250,7 +256,7 @@ export default function PropertyDetailView({
                     type="button"
                     onClick={() => onToggleInterest(property.id)}
                     aria-pressed={!!property.hasUserShowedInterest}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-bold backdrop-blur-sm transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-bold backdrop-blur-sm transition-colors cursor-pointer ${
                       property.hasUserShowedInterest
                         ? 'bg-error text-white'
                         : 'bg-black/55 text-white hover:bg-black/75'
@@ -282,6 +288,7 @@ export default function PropertyDetailView({
                     >
                       <SafeImage
                         src={image}
+                        fallbackLabel={index === 0 ? property.title : image}
                         alt=""
                         wrapperClassName="h-20 w-full"
                         className="w-full h-full object-cover"
@@ -291,14 +298,14 @@ export default function PropertyDetailView({
                 </div>
               )}
             </div>
-          </ScrollReveal>
+          </div>
 
           {/* Headline block */}
           <ScrollReveal delay={0.05}>
             <div className="surface-card rounded-3xl p-6 md:p-8">
               <div className="flex flex-wrap items-start justify-between gap-5">
                 <div className="min-w-0">
-                  <h1 className="text-headline-md md:text-headline-lg text-on-surface">{property.title}</h1>
+                  <h1 className="text-headline-md md:text-display-sm text-on-surface">{property.title}</h1>
                   <p className="mt-2 flex items-center gap-2 text-body-md text-on-surface-variant">
                     <MapPin className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
                     {property.address}
