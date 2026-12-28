@@ -561,7 +561,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
 
                 {/* Email */}
                 <div className="space-y-1 relative">
-                  <label className="text-[10px] text-slate-500 font-bold tracking-wider uppercase block">Email Address</label>
+                  <label className="text-[13px] text-slate-500 font-bold block">Email Address</label>
                   <div className="relative flex items-center">
                     <Mail className="absolute left-4 w-4 h-4 text-blue-500 flex-shrink-0" />
                     <input
