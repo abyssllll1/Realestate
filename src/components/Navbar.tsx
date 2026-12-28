@@ -340,7 +340,7 @@ export default function Navbar({
                   <button
                     type="button"
                     onClick={() => go('Login')}
-                    className="w-full rounded-full bg-primary py-3 text-xs font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-hover cursor-pointer"
+                    className="w-full rounded-full bg-primary py-3.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover cursor-pointer"
                   >
                     Sign in
                   </button>
