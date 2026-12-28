@@ -511,7 +511,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                     type="button"
                     onClick={handleResendOtp}
                     disabled={isSubmitting}
-                    className="text-blue-600 hover:text-blue-800 text-[10px] font-bold uppercase tracking-widest hover:underline cursor-pointer disabled:opacity-50"
+                    className="text-blue-600 hover:text-blue-800 text-[13px] font-bold hover:underline cursor-pointer disabled:opacity-50"
                   >
                     Resend OTP Code
                   </button>
