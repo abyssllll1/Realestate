@@ -63,7 +63,9 @@ export default function PropertiesView({
       ? initialType
       : 'All',
   );
-  const [maxPrice, setMaxPrice] = useState(MAX_PRICE_M);
+  const [maxPrice, setMaxPrice] = useState(() =>
+    initialMaxPrice ? Math.min(MAX_PRICE_M, Math.max(10, initialMaxPrice / 1_000_000)) : MAX_PRICE_M,
+  );
   const [minBeds, setMinBeds] = useState(0);
   const [premiumOnly, setPremiumOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortKey>('newest');
