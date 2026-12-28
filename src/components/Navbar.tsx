@@ -285,7 +285,7 @@ export default function Navbar({
                     <span className="block text-sm font-bold text-on-surface truncate">
                       {currentUser.name}
                     </span>
-                    <span className="block text-[10px] font-bold uppercase tracking-widest text-primary">
+                    <span className="block text-[13px] font-bold text-primary">
                       {roleLabel}
                     </span>
                   </span>
