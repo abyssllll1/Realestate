@@ -213,7 +213,7 @@ export default function AddPropertyView({
           {/* Custom image URL with layout card helpers */}
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] text-on-surface-variant font-bold tracking-wider uppercase block">COVER IMAGE URL</label>
+              <label className="text-[13px] text-on-surface-variant font-bold block">Cover image URL</label>
               <input
                 type="text"
                 value={image}
