@@ -141,7 +141,7 @@ function ProfileImageUploader({
         </span>
 
         {isUploading && (
-          <span className="absolute inset-0 grid place-items-center rounded-full bg-surface/80 text-[9px] font-bold uppercase tracking-widest text-primary">
+          <span className="absolute inset-0 grid place-items-center rounded-full bg-surface/80 text-[13px] font-bold text-primary">
             …
           </span>
         )}
