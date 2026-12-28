@@ -431,7 +431,7 @@ export default function PropertyDetailView({
                         <table className="w-full text-left border-collapse">
                           <caption className="sr-only">Recorded transactions</caption>
                           <thead>
-                            <tr className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted">
+                            <tr className="text-[13px] font-bold text-on-surface-muted">
                               <th scope="col" className="pb-3 pr-4">ID</th>
                               <th scope="col" className="pb-3 pr-4">Buyer</th>
                               <th scope="col" className="pb-3 pr-4">Seller</th>
