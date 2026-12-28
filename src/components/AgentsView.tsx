@@ -10,10 +10,11 @@ import {
   SearchX,
   Sparkles,
   Star,
+  Wallet,
 } from 'lucide-react';
 import { Agent, Property } from '../types';
 import { AGENT_SPOTLIGHTS } from '../data';
-import { initialsOf } from '../lib/format';
+import { formatPKRShort, initialsOf } from '../lib/format';
 import SafeImage from './ui/SafeImage';
 import { ScrollReveal } from './AnimatedSection';
 
