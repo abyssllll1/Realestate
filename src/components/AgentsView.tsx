@@ -284,14 +284,9 @@ export default function AgentsView({
           aria-labelledby="spotlight-heading"
           className="surface-card rounded-[32px] p-7 md:p-10 relative overflow-hidden"
         >
-          <div
-            className="absolute -top-20 right-0 w-72 h-72 rounded-full bg-secondary/10 blur-3xl pointer-events-none"
-            aria-hidden="true"
-          />
-
           <div className="relative flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-secondary">
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-bold text-secondary">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 Advisor spotlights
               </p>
