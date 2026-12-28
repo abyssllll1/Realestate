@@ -571,7 +571,7 @@ export default function PropertyDetailView({
                     <button
                       type="button"
                       onClick={() => setIsScheduled(false)}
-                      className="mt-3 text-[11px] font-bold uppercase tracking-widest text-on-success-container underline cursor-pointer"
+                      className="mt-3 text-[13px] font-bold text-on-success-container underline cursor-pointer"
                     >
                       Change slot
                     </button>
