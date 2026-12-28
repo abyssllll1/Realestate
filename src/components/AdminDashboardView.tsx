@@ -538,18 +538,14 @@ export default function AdminDashboardView({
         <div className="glass-card p-6 rounded-3xl border border-outline-variant relative overflow-hidden text-left shadow">
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase block">
-                {isAgent ? "INQUIRIES FILED ON MY LISTINGS" : "ESCROW ROUTED USERS"}
+              <span className="text-[13px] text-on-surface-variant font-bold block">
+                {isAgent ? "Interest in my listings" : "Buyer interest"}
               </span>
-              <span className="text-2xl font-extrabold text-on-surface mt-2 block font-sans">{totalInquiries} Enquiries</span>
+              <span className="text-2xl font-bold text-on-surface mt-2 block font-sans">{totalInquiries}</span>
             </div>
             <div className="p-3 rounded-2xl bg-primary/10 border border-primary/25">
               <Users className="w-5 h-5 text-primary" />
             </div>
-          </div>
-          <div className="flex items-center gap-1.5 mt-4 text-xs text-emerald-400 font-sans">
-            <ArrowUpRight className="w-4 h-4" />
-            <span>+8% High-probability ratings</span>
           </div>
         </div>
 
@@ -557,16 +553,12 @@ export default function AdminDashboardView({
         <div className="glass-card p-6 rounded-3xl border border-outline-variant relative overflow-hidden text-left shadow">
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase block">SHOWCASE ESCROW RESERVES</span>
-              <span className="text-2xl font-extrabold text-on-surface mt-2 block font-sans">14.5M PKR</span>
+              <span className="text-[13px] text-on-surface-variant font-bold block">Payments recorded</span>
+              <span className="text-2xl font-bold text-on-surface mt-2 block font-sans">{payments.length}</span>
             </div>
             <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
               <Receipt className="w-5 h-5 text-emerald-400" />
             </div>
-          </div>
-          <div className="flex items-center gap-1.5 mt-4 text-xs text-amber-400 font-sans">
-            <ArrowDownRight className="w-4 h-4" />
-            <span>Secured deposits ledger lock</span>
           </div>
         </div>
       </section>
