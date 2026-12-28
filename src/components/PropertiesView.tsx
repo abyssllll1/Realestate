@@ -213,7 +213,7 @@ export default function PropertiesView({
 
       {/* Beds */}
       <fieldset>
-        <legend className="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-muted mb-3">
+        <legend className="text-[13px] font-bold text-on-surface-muted mb-3">
           Minimum bedrooms
         </legend>
         <div className="flex flex-wrap gap-2">
