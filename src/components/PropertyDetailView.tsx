@@ -643,7 +643,7 @@ export default function PropertyDetailView({
                     <div className="flex items-baseline justify-between mb-2">
                       <label
                         htmlFor="down-payment"
-                        className="text-[10px] font-bold uppercase tracking-widest text-on-surface-muted"
+                        className="text-[13px] font-bold text-on-surface-muted"
                       >
                         Down payment
                       </label>
