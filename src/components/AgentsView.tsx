@@ -216,7 +216,7 @@ export default function AgentsView({
                     </span>
 
                     <h2 className="mt-4 text-title-lg font-bold text-on-surface">{agent.name}</h2>
-                    <span className="mt-1.5 inline-flex self-start items-center rounded-full bg-surface-container px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+                    <span className="mt-1.5 inline-flex self-start items-center rounded-full bg-surface-container px-2.5 py-1 text-[13px] font-bold text-on-surface-variant">
                       Licence {agent.license}
                     </span>
 
