@@ -137,6 +137,12 @@ export default function PropertiesView({
     [filtered, page],
   );
 
+  // Bring the first result back into view when the page changes.
+  const goToPage = (next: number) => {
+    setPage(next);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
   const activeChips = [
     cityFilter !== 'All' && { label: cityFilter, clear: () => setCityFilter('All') },
     typeFilter !== 'All' && { label: typeFilter, clear: () => setTypeFilter('All') },
