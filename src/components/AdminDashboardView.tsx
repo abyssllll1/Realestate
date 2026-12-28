@@ -720,7 +720,7 @@ export default function AdminDashboardView({
                       {new Date(iq.timestamp).toLocaleString()}
                     </td>
                     <td className="py-4 text-right">
-                      <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+                      <span className="inline-block px-3 py-1 rounded-full text-[13px] font-bold bg-primary/10 text-primary border border-primary/20">
                         Active Lead
                       </span>
                     </td>
