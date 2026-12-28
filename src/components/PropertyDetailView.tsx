@@ -597,7 +597,7 @@ export default function PropertyDetailView({
                     </div>
 
                     <div>
-                      <span className="block text-[10px] font-bold uppercase tracking-widest text-on-surface-muted mb-2">
+                      <span className="block text-[13px] font-bold text-on-surface-muted mb-2">
                         Preferred time
                       </span>
                       <div className="grid grid-cols-2 gap-2">
