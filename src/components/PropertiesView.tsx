@@ -511,7 +511,7 @@ export default function PropertiesView({
               <button
                 type="button"
                 disabled={page === totalPages}
-                onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
+                onClick={() => goToPage(Math.min(totalPages, page + 1))}
                 aria-label="Next page"
                 className="grid place-items-center w-10 h-10 rounded-full border border-outline-variant text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
