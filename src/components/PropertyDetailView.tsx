@@ -634,7 +634,7 @@ export default function PropertyDetailView({
             <ScrollReveal delay={0.15}>
               <div className="surface-card rounded-3xl p-6">
                 <h2 className="text-title-md font-bold text-on-surface">Affordability estimate</h2>
-                <p className="mt-1 text-[12px] text-on-surface-muted">
+                <p className="mt-1 text-[13px] text-on-surface-muted">
                   Indicative only, at 16% a year. Your bank's terms will differ.
                 </p>
 
