@@ -621,7 +621,7 @@ export default function PropertyDetailView({
 
                     <button
                       type="submit"
-                      className="w-full rounded-full bg-primary py-3.5 text-[11px] font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
+                      className="w-full rounded-full bg-primary py-3.5 text-[13px] font-bold text-on-primary transition-colors hover:bg-primary-hover active:scale-95 cursor-pointer"
                     >
                       Request viewing
                     </button>
