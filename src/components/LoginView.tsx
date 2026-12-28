@@ -1,26 +1,21 @@
 import { useState, FormEvent } from 'react';
-import { 
-  Fingerprint, 
-  Lock, 
-  Mail, 
-  ChevronRight, 
-  UserCheck, 
-  User, 
-  ShieldCheck, 
-  Briefcase, 
-  Phone, 
-  HelpCircle, 
-  ExternalLink,
-  Laptop,
-  CheckCircle,
+import {
+  Fingerprint,
+  Lock,
+  Mail,
+  ChevronRight,
+  User,
+  ShieldCheck,
+  Briefcase,
+  Phone,
   AlertTriangle,
-  X,
   Eye,
-  EyeOff
+  EyeOff,
 } from 'lucide-react';
 import { auth, googleProvider } from '../firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
 import { motion, AnimatePresence } from 'motion/react';
+import HouseArt from './ui/HouseArt';
 
 interface LoginViewProps {
   onLoginSuccess: (user: { name: string; email: string; role: 'admin' | 'agent' | 'client'; agentId?: string; license?: string; phone?: string }) => void;
@@ -30,7 +25,6 @@ interface LoginViewProps {
 export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) {
   // Mode toggles
   const [isRegisterMode, setIsRegisterMode] = useState(false);
-  const [showAuthGuide, setShowAuthGuide] = useState(false);
 
   // Form Fields - Login
   const [email, setEmail] = useState('elite@estateelite.pk');
@@ -263,128 +257,24 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-6 md:py-16 select-none text-left">
-      <div className="glass-card rounded-[32px] overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[620px] border border-slate-200 shadow-xl relative bg-surface">
+    <div className="max-w-6xl mx-auto px-6 py-6 md:py-16 text-left">
+      <div className="rounded-[2rem] overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[620px] border border-outline-variant relative bg-surface">
         
-        {/* Left Side: Interactive Branding & Activation Guide Panel */}
-        <div className="bg-slate-50 relative p-10 md:p-12 flex flex-col justify-between text-left overflow-hidden border-r border-slate-100 transition-all">
-          {/* Subtle elegant gradient backdrop dots */}
-          <div className="absolute top-0 left-0 w-80 h-80 bg-blue-500/5 blur-[100px] rounded-full pointer-events-none"></div>
-          <div className="absolute bottom-0 right-0 w-80 h-80 bg-sky-500/5 blur-[100px] rounded-full pointer-events-none"></div>
-          
-          <div className="relative z-10 flex items-center justify-between">
-            <span 
-              onClick={onCancel}
-              className="font-black text-2xl text-blue-600 tracking-tight font-sans block cursor-pointer select-none"
-            >
-              EstateElite
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowAuthGuide(!showAuthGuide)}
-              className="text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200/50 px-3 py-1.5 rounded-full transition-all flex items-center gap-1 cursor-pointer"
-            >
-              <HelpCircle className="w-3.5 h-3.5" />
-              {showAuthGuide ? "Show Core Intro" : "Authenticators Guide"}
-            </button>
-          </div>
-
-          <AnimatePresence mode="wait">
-            {!showAuthGuide ? (
-              <motion.div 
-                key="branding"
-                initial={{ opacity: 0, x: -15 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 15 }}
-                transition={{ duration: 0.25 }}
-                className="space-y-6 relative z-10 py-10"
-              >
-                <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-full inline-block">
-                  {isRegisterMode ? "Registry Signup Portal" : "Authority Portal"}
-                </span>
-
-                <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight font-sans">
-                  {isRegisterMode 
-                    ? "Join Pakistan's Elite Real Estate Network" 
-                    : "Gateway to Complete Portfolios"
-                  }
-                </h2>
-                <p className="text-slate-600 font-sans text-body-lg leading-relaxed">
-                  {isRegisterMode
-                    ? "Establish dynamic broker listings or buyer profiles. Access secure database sync, coordinates and instant express interest boards."
-                    : "Manage first-class luxury listings in Lahore DHA, Gulberg III & Margalla sectors. Instantly synchronize your secure buyer interests in real-time."
-                  }
-                </p>
-                <div className="pt-4 flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-ping"></div>
-                  <span className="text-xs font-bold text-slate-500 font-sans uppercase tracking-wider">
-                    Secured by Google Firebase
-                  </span>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div 
-                key="guide"
-                initial={{ opacity: 0, x: 15 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -15 }}
-                transition={{ duration: 0.25 }}
-                className="space-y-5 relative z-10 py-6"
-              >
-                <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-full inline-block">
-                  Auth Setup Guide 📐
-                </span>
-                
-                <h3 className="text-xl font-bold text-slate-800 tracking-tight">How to Enable Authentication</h3>
-                
-                <div className="space-y-3.5">
-                  <div className="flex gap-2.5">
-                    <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center font-mono text-[10px] font-bold text-blue-600 flex-shrink-0 mt-0.5">1</div>
-                    <div className="text-xs text-slate-600 leading-normal">
-                      <p className="font-bold text-slate-800">Activate in Firebase Console</p>
-                      <p className="mt-0.5">Go to the <a href="https://console.firebase.google.com/project/xerotic-totality-btpfc/authentication/providers" target="_blank" rel="noreferrer" className="text-blue-600 hover:underline font-bold inline-flex items-center gap-0.5">Firebase Auth Panel <ExternalLink className="w-3 h-3" /></a>, click <strong className="text-slate-700">Get Started</strong>, select <strong className="text-slate-700">Google</strong>, enable it &amp; save.</p>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-2.5">
-                    <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center font-mono text-[10px] font-bold text-blue-600 flex-shrink-0 mt-0.5">2</div>
-                    <div className="text-xs text-slate-600 leading-normal">
-                      <p className="font-bold text-slate-800">Resolve Iframe Popup Blocks</p>
-                      <p className="mt-0.5">This live demo runs inside an iframe. Click the <strong className="text-slate-800">"New Tab" icon ↗</strong> in the top-right corner to open the app stand-alone which allows Google popup auth to operate freely.</p>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-2.5">
-                    <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center font-mono text-[10px] font-bold text-blue-600 flex-shrink-0 mt-0.5">3</div>
-                    <div className="text-xs text-slate-600 leading-normal">
-                      <p className="font-bold text-slate-800">Bypass Authentication Anytime</p>
-                      <p className="mt-0.5">You don't need real credentials. Use our preconfigured bypass accounts inside the login form to explore immediately.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-3 bg-blue-50/50 border border-blue-100 rounded-2xl">
-                  <p className="text-[10px] text-slate-500 font-mono leading-relaxed">
-                    Firebase Project ID: <br/>{auth.app.options.projectId}
-                  </p>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <div className="relative z-10 flex gap-4 text-xs font-bold uppercase text-blue-600/70 tracking-wider font-mono">
-            <span>ISLAMABAD E-7</span>
-            <span>•</span>
-            <span>GULBERG III</span>
-            <span>•</span>
-            <span>DHA SECTORS</span>
-          </div>
+        {/* Illustrated side panel */}
+        <div className="dark relative isolate overflow-hidden bg-cobalt-deep min-h-72 p-8 md:p-12">
+          <HouseArt seed="Doorway" className="absolute inset-0 -z-10 w-full h-full" />
+          <h1 className="text-headline-lg md:text-display-sm text-white max-w-sm">
+            {isRegisterMode ? 'Join EstateElite' : 'Welcome back'}
+          </h1>
+          <p className="hidden md:block mt-3 text-body-lg text-white max-w-xs">
+            {isRegisterMode
+              ? 'Save homes as a buyer, or publish listings as an agent.'
+              : 'Your listings, shortlist and inquiries are where you left them.'}
+          </p>
         </div>
 
         {/* Right Side: Interactive Forms with Mode Switching */}
         <div className="p-8 md:p-12 flex flex-col justify-center text-left bg-surface relative">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/5 blur-[80px] rounded-full pointer-events-none"></div>
-
           {/* Mode Switcher Tabs */}
           <div className="flex border-b border-slate-100 mb-6 gap-4">
             <button
@@ -397,13 +287,13 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                 setEnteredOtp('');
                 setSandboxOtp(null);
               }}
-              className={`pb-3 font-sans text-xs font-bold tracking-wider uppercase transition-colors relative cursor-pointer ${
+              className={`pb-3 font-sans text-xs font-bold transition-colors relative cursor-pointer ${
                 !isRegisterMode 
                   ? 'text-blue-600' 
                   : 'text-slate-400 hover:text-slate-600'
               }`}
             >
-              Log In
+              Sign in
               {!isRegisterMode && <span className="absolute bottom-0 inset-x-0 h-0.5 bg-blue-600 rounded-full"></span>}
             </button>
             <button
@@ -416,13 +306,13 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                 setEnteredOtp('');
                 setSandboxOtp(null);
               }}
-              className={`pb-3 font-sans text-xs font-bold tracking-wider uppercase transition-colors relative cursor-pointer ${
+              className={`pb-3 font-sans text-xs font-bold transition-colors relative cursor-pointer ${
                 isRegisterMode 
                   ? 'text-blue-600' 
                   : 'text-slate-400 hover:text-slate-600'
               }`}
             >
-              Create Account
+              Create account
               {isRegisterMode && <span className="absolute bottom-0 inset-x-0 h-0.5 bg-blue-600 rounded-full"></span>}
             </button>
           </div>
@@ -433,17 +323,17 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="mb-5 p-4 bg-red-50 border border-red-100 text-red-600 text-xs rounded-2xl font-medium select-none text-left space-y-2"
+                className="mb-5 p-4 bg-red-50 border border-red-100 text-red-600 text-xs rounded-2xl font-medium text-left space-y-2"
               >
                 <div className="flex items-center gap-2 font-bold text-red-700">
                   <AlertTriangle className="w-4 h-4" />
-                  <span>Authentication Concern</span>
+                  <span>Could not sign you in</span>
                 </div>
                 <p className="leading-relaxed">{errorMsg}</p>
                 
                 {isPopupBlocked && (
-                  <div className="mt-2.5 p-3 bg-surface border border-red-100 rounded-xl space-y-1.5 text-[11px] text-slate-600">
-                    <p className="font-bold text-slate-800">💡 Browser Settings & Setup Tips:</p>
+                  <div className="mt-2.5 p-3 bg-surface border border-red-100 rounded-xl space-y-1.5 text-[13px] text-slate-600">
+                    <p className="font-bold text-slate-800">Browser Settings & Setup Tips:</p>
                     <ul className="list-disc pl-4 space-y-1 leading-normal text-slate-500">
                       <li>
                         Confirm Google Sign-In is <strong className="text-slate-700">Enabled</strong> in the console.
@@ -467,7 +357,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
               <form onSubmit={handleSignInSubmit} className="space-y-4">
                 {/* Username/Email Input */}
                 <div className="space-y-1.5 relative">
-                  <label htmlFor="login-email" className="text-[10px] text-slate-500 font-bold tracking-wider uppercase block">ADMIN &amp; AGENT EMAIL</label>
+                  <label htmlFor="login-email" className="text-[13px] text-slate-500 font-bold block">Email</label>
                   <div className="relative flex items-center">
                     <Mail className="absolute left-4 w-4.5 h-4.5 text-blue-500 flex-shrink-0" />
                     <input
@@ -485,7 +375,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
 
                 {/* Password Input */}
                 <div className="space-y-1.5 relative">
-                  <label htmlFor="login-password" className="text-[10px] text-slate-500 font-bold tracking-wider uppercase block">SECURE KEY (PASSWORD)</label>
+                  <label htmlFor="login-password" className="text-[13px] text-slate-500 font-bold block">Password</label>
                   <div className="relative flex items-center">
                     <Lock className="absolute left-4 w-4.5 h-4.5 text-blue-500 flex-shrink-0" />
                     <input
@@ -509,29 +399,19 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                   </div>
                 </div>
 
-                {/* Default Bypass Instructions */}
-                <div className="p-3 bg-blue-50/60 border border-blue-100 rounded-2xl select-none">
-                  <div className="flex gap-2.5 items-start">
-                    <UserCheck className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <div className="text-left">
-                      <div className="text-[10px] text-blue-700 font-extrabold uppercase tracking-wider flex items-center gap-1">
-                        <span>Instant Access Bypass Credentials</span>
-                        <span className="bg-blue-100 text-[8px] text-blue-800 font-black px-1 rounded">PRO</span>
-                      </div>
-                      <p className="text-[10.5px] text-slate-600 mt-1 leading-relaxed">
-                        Email: <strong className="text-slate-800 font-semibold">elite@estateelite.pk</strong> <br/>
-                        Password: <strong className="text-slate-800 font-semibold">elite2026</strong>
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <details className="rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
+                  <summary className="font-semibold text-slate-700 cursor-pointer">Demo admin account</summary>
+                  <p className="mt-2 select-text">
+                    elite@estateelite.pk, password <strong>elite2026</strong>
+                  </p>
+                </details>
 
                 {/* Action Rows */}
                 <div className="flex items-center justify-between pt-2">
                   <button
                     onClick={onCancel}
                     type="button"
-                    className="text-slate-400 hover:text-slate-600 text-[10px] font-bold uppercase tracking-widest hover:underline cursor-pointer"
+                    className="text-slate-400 hover:text-slate-600 text-[13px] font-bold hover:underline cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -539,15 +419,15 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-full flex items-center gap-1.5 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition-all active:scale-95 text-[11px] uppercase tracking-widest disabled:opacity-50 cursor-pointer select-none"
+                    className="bg-primary hover:bg-primary-hover text-on-primary font-bold py-2.5 px-6 rounded-full flex items-center gap-1.5 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition-all active:scale-95 text-[13px] disabled:opacity-50 cursor-pointer select-none"
                   >
                     {isSubmitting ? (
                       <>
-                        <Fingerprint className="w-3.5 h-3.5 animate-pulse text-white" /> Unlocking...
+                        <Fingerprint className="w-3.5 h-3.5 animate-pulse" /> Signing in…
                       </>
                     ) : (
                       <>
-                        Authorize <ChevronRight className="w-3.5 h-3.5" />
+                        Sign in <ChevronRight className="w-3.5 h-3.5" />
                       </>
                     )}
                   </button>
@@ -559,8 +439,8 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                 <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t border-slate-100" />
                 </div>
-                <span className="relative bg-surface px-3 text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-                  Or Secure Auth
+                <span className="relative bg-surface px-3 text-[13px] font-bold text-slate-400 ">
+                  or
                 </span>
               </div>
 
@@ -570,7 +450,7 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                   type="button"
                   onClick={handleGoogleSignIn}
                   disabled={isSubmitting}
-                  className="w-full py-2.5 px-4 border border-blue-200 hover:border-blue-300 rounded-2xl flex items-center justify-center gap-2.5 hover:bg-blue-50/30 transition-colors cursor-pointer bg-surface text-slate-700 font-bold text-[10px] uppercase tracking-widest shadow-xs"
+                  className="w-full py-2.5 px-4 border border-blue-200 hover:border-blue-300 rounded-2xl flex items-center justify-center gap-2.5 hover:bg-blue-50/30 transition-colors cursor-pointer bg-surface text-slate-700 font-bold text-[13px] shadow-xs"
                 >
                   <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -580,9 +460,6 @@ export default function LoginView({ onLoginSuccess, onCancel }: LoginViewProps) 
                   </svg>
                   Continue with Google
                 </button>
-                <p className="text-[10px] text-slate-400 text-center leading-normal">
-                  Trouble logging in? Toggle the <span className="font-bold text-blue-500 hover:underline cursor-pointer" onClick={() => setShowAuthGuide(true)}>Setup Guide</span> at the left side of this portal.
-                </p>
               </div>
             </div>
           ) : (
