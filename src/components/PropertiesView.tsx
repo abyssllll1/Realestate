@@ -561,7 +561,7 @@ export default function PropertiesView({
               <button
                 type="button"
                 onClick={() => setIsFilterDrawerOpen(false)}
-                className="mt-6 w-full rounded-full bg-primary py-3.5 text-[11px] font-bold uppercase tracking-widest text-on-primary cursor-pointer"
+                className="mt-6 w-full rounded-full bg-primary py-3.5 text-[13px] font-bold text-on-primary cursor-pointer"
               >
                 Show {filtered.length} {filtered.length === 1 ? 'result' : 'results'}
               </button>
