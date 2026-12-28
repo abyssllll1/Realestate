@@ -494,7 +494,7 @@ export default function PropertiesView({
                   <button
                     key={pageNumber}
                     type="button"
-                    onClick={() => setPage(pageNumber)}
+                    onClick={() => goToPage(pageNumber)}
                     aria-current={isCurrent ? 'page' : undefined}
                     aria-label={`Page ${pageNumber}`}
                     className={`w-10 h-10 rounded-full text-sm font-bold transition-all cursor-pointer ${
